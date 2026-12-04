@@ -4,9 +4,15 @@
 
 An independent study tool for people preparing for USMLE Step 3. Practice a clinical decision, inspect its consequences in a simulated case, and revisit missed concepts through spaced review.
 
+## Make your own study copy
+
+Please fork the trainer on GitHub and work independently in your own copy. You can tailor the lessons to your study plan. Keep personal notes and scores in your browser or a separate private repository. [Fork the trainer](https://github.com/Kays3/step3-trainer-public/fork)
+
+We welcome suggestions and collaborators. Open an issue to discuss an idea, or send a pull request from your fork when you have a lesson or correction to share. [Suggest an improvement](https://github.com/Kays3/step3-trainer-public/issues/new) · [Contribution guide](CONTRIBUTING.md)
+
 ## Start studying
 
-[Open the trainer in your browser](https://kays3.github.io/step3-trainer-public/). For offline use, choose **Code → Download ZIP**, extract the folder, and open **index.html** in a browser. Keep the assets folder beside it. Questions, cases, animations and review work offline. No account or API key is required.
+[Open the trainer in your browser](https://kays3.github.io/step3-trainer-public/). For offline use, open your fork, choose **Code → Download ZIP**, extract the folder, and open **index.html** in a browser. Keep the assets folder beside it. Questions, cases, animations and review work offline. No account or API key is required.
 
 - **Questions and Review** offer mixed or topic-specific practice, timed blocks and spaced repetition.
 - **CCS** lets you order tests, advance simulated time and review a case debrief. The acute cases record when you acted and show how the scripted patient responded.
@@ -37,10 +43,6 @@ python3 scripts/visual_tutor.py --open-browser
 ```
 
 The server binds to loopback on port 8780. **Ask GPT** sends the simulated vignette, the selected answer, model settings and your typed question to OpenAI using your API account. Keep identifying or real patient information out of questions and notes. Opening a file and opening the local server use separate browser storage.
-
-## Improve the trainer
-
-Anyone can fork the project, adapt a lesson, translate material or share a new version under the MIT license. To suggest a change to this edition, open an issue or send a pull request. [Contribution guide](CONTRIBUTING.md)
 
 ## Artwork
 
