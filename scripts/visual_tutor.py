@@ -15,6 +15,7 @@ ROUTE = "/api/visual-tutor"
 ASSETS = {
     "/": "index.html",
     "/LICENSE": "LICENSE",
+    "/assets/reef-study.webp": "assets/reef-study.webp",
     "/assets/practice-bank.js": "assets/practice-bank.js",
     "/index.html": "index.html",
     "/assets/visual-lab.css": "assets/visual-lab.css",
@@ -22,7 +23,7 @@ ASSETS = {
     "/assets/visual-lessons.js": "assets/visual-lessons.js",
     "/assets/visual-model.js": "assets/visual-model.js",
 }
-MIME = {".html": "text/html", ".css": "text/css", ".js": "text/javascript"}
+MIME = {".webp": "image/webp", ".html": "text/html", ".css": "text/css", ".js": "text/javascript"}
 SCENES = {
     "insulin-dka": "Greater insulin action shifts potassium from extracellular fluid into muscle cells.",
     "insulin-basal": "Greater basal insulin action suppresses lipolysis and hepatic ketone release during fasting.",

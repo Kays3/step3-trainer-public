@@ -27,9 +27,13 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{accent-color:var(--coffee);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
-header{background:linear-gradient(115deg,#38271f,var(--espresso) 62%,#684a37);padding:22px max(20px,calc((100% - 892px)/2));border-bottom:4px solid #c69b73}
-header h1{font:600 clamp(22px,3.5vw,32px)/1.18 Georgia,serif;color:var(--cream)}
-header p{font-size:13px;color:#edddcc;margin-top:3px}
+header{background:var(--espresso);border-bottom:4px solid #c69b73;color:var(--cream)}
+.study-header{max-width:920px;margin:auto;display:grid;grid-template-columns:minmax(190px,1fr) 1.85fr;align-items:center}
+.study-header__title{padding:18px}
+header h1{font:600 clamp(24px,4vw,36px)/1.12 Georgia,serif;color:var(--cream)}
+header p{max-width:32ch;font-size:14px;color:#edddcc;margin-top:7px}
+.study-header img{display:block;width:100%;height:auto}
+@media(max-width:600px){.study-header{display:flex;flex-direction:column-reverse;align-items:stretch}.study-header__title{padding:12px 16px}header p{max-width:none}}
 .wrap{max-width:920px;margin:0 auto;padding:14px 14px 60px}
 .tabs{display:flex;gap:6px;margin:12px 0 16px;flex-wrap:wrap;position:sticky;top:0;background:var(--paper);padding:8px 0;z-index:5}
 .tab{flex:1;min-width:96px;padding:10px 8px;background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:13.5px;font-weight:600;cursor:pointer;text-align:center}
@@ -131,8 +135,13 @@ a{color:var(--coffee)}
 </head>
 <body>
 <header>
-  <h1>Step 3 Trainer</h1>
-  <p>Independent practice questions, simulated cases and interactive physiology.</p>
+  <div class="study-header">
+    <div class="study-header__title">
+      <h1>Step 3 Trainer</h1>
+      <p>Practice clinical decisions with questions, simulated cases and interactive physiology.</p>
+    </div>
+    <img src="assets/reef-study.webp" width="2172" height="724" alt="Illustrated study desk with a microscope and notebook overlooking an Okinawan reef.">
+  </div>
 </header>
 <div class="wrap">
 <div class="tabs" id="tabs">
@@ -209,7 +218,7 @@ a{color:var(--coffee)}
 
   <div class="card">
     <h2>GitHub sync and backup</h2>
-    <p class="small">Your progress is saved in this browser. To sync between devices, enter a private repository you control and a fine-grained token with Contents read/write access to that repository. The browser stores the token on this device. Your private study notes and results will be uploaded there when you finish practice. Use backups below to transfer progress manually.</p>
+    <p class="small">Your progress is saved in this browser. To sync between devices, enter a private repository you control and a fine-grained token with Contents read/write access to that repository. <span id="tokenRetention">The browser stores the token on this device.</span> Your private study notes and results will be uploaded there when you finish practice. Use backups below to transfer progress manually.</p>
     <div class="row" id="ghFields">
       <input type="text" id="ghOwner" placeholder="Your GitHub username" style="width:160px">
       <input type="text" id="ghRepo" placeholder="Your private progress repo" style="width:170px">
@@ -688,7 +697,7 @@ a{color:var(--coffee)}
   <div class="card" style="max-width:420px;width:100%"><p id="modalText"></p><div class="row" style="margin-top:10px"><button class="btn red" id="modalYes">Yes</button><button class="btn ghost" onclick="closeModal()">Cancel</button></div></div>
 </div>
 </div>
-<footer>Independent educational project. No affiliation with or endorsement by USMLE, NBME or FSMB. Educational use only. <a href="LICENSE">MIT license</a>.</footer>
+<footer>Independent educational project. No affiliation with or endorsement by USMLE, NBME or FSMB. Educational use only. <a href="LICENSE">MIT license</a> · <a href="https://github.com/Kays3/step3-trainer-public/blob/main/CONTRIBUTING.md">Improve the trainer</a>.</footer>
 
 <script src="assets/practice-bank.js"></script>
 <script src="assets/visual-lessons.js"></script>
@@ -1296,7 +1305,10 @@ function mergeContent(docs){
 }
 // ===================== GITHUB STORE =====================
 const GHKEY="step3_public_private_sync_v1";
-function ghCfg(){try{const c=JSON.parse(localStorage.getItem(GHKEY)||"null");return c&&c.owner&&c.repo&&c.token?c:null;}catch(e){return null;}}
+const hostedTrainer=location.hostname.endsWith(".github.io");
+let tabSyncConfig=null;
+if(hostedTrainer)$("tokenRetention").textContent="On the public site, the token stays in memory until you reload, close the page or disconnect.";
+function ghCfg(){if(hostedTrainer)return tabSyncConfig;try{const c=JSON.parse(localStorage.getItem(GHKEY)||"null");return c&&c.owner&&c.repo&&c.token?c:null;}catch(e){return null;}}
 function b64e(s){const b=new TextEncoder().encode(s);let r="";for(let i=0;i<b.length;i+=0x8000)r+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(r);}
 function b64d(s){const bin=atob(s.replace(/\s/g,""));const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u);}
 function transientSyncError(error){
@@ -1396,10 +1408,10 @@ function ghConnect(){
   const old=ghCfg()||{},tok=$("ghToken").value.trim();
   const c={owner:$("ghOwner").value.trim(),repo:$("ghRepo").value.trim(),branch:$("ghBranch").value.trim()||"main",token:(tok&&tok!=="••••••••")?tok:old.token};
   if(!c.owner||!c.repo||!c.token){$("ghMsg").textContent="Fill in user, repo and token.";return;}
-  try{localStorage.setItem(GHKEY,JSON.stringify(c));}catch(e){$("ghMsg").textContent="This browser blocked storage, so the token can't be saved.";return;}
+  try{if(hostedTrainer)tabSyncConfig=c;else localStorage.setItem(GHKEY,JSON.stringify(c));}catch(e){$("ghMsg").textContent="This browser blocked storage, so the token can't be saved.";return;}
   $("ghMsg").textContent="Connecting…";initSync();
 }
-function ghDisconnect(){connectionGeneration++;try{localStorage.removeItem(GHKEY);}catch(e){}setStore(null);ghFill();$("ghMsg").textContent="Disconnected. Progress stays in this browser.";setSync("Not connected to GitHub: progress is saved in this browser only.");}
+function ghDisconnect(){connectionGeneration++;tabSyncConfig=null;try{if(!hostedTrainer)localStorage.removeItem(GHKEY);}catch(e){}setStore(null);ghFill();$("ghMsg").textContent="Disconnected. Progress stays in this browser.";setSync("Not connected to GitHub: progress is saved in this browser only.");}
 function ghSyncNow(){
   if(!db){$("ghMsg").textContent="Not connected.";return;}
   if(!syncJob.ready){db.refreshProgress?.();return;}

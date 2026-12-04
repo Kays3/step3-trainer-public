@@ -1,10 +1,12 @@
 # Step 3 Trainer
 
+![A microscope, notebook and fruit on a study desk overlooking the Okinawan reef](assets/reef-study.webp)
+
 An independent study tool for people preparing for USMLE Step 3. Practice a clinical decision, inspect its consequences in a simulated case, and revisit missed concepts through spaced review.
 
 ## Start studying
 
-Choose **Code → Download ZIP**, extract the folder, and open **index.html** in a browser. Keep the assets folder beside it. Questions, cases, animations and review work offline. No account or API key is required.
+[Open the trainer in your browser](https://kays3.github.io/step3-trainer-public/). For offline use, choose **Code → Download ZIP**, extract the folder, and open **index.html** in a browser. Keep the assets folder beside it. Questions, cases, animations and review work offline. No account or API key is required.
 
 - **Questions and Review** offer mixed or topic-specific practice, timed blocks and spaced repetition.
 - **CCS** lets you order tests, advance simulated time and review a case debrief. The acute cases record when you acted and show how the scripted patient responded.
@@ -24,7 +26,7 @@ The project is independent of USMLE, NBME and FSMB and has no endorsement from t
 
 Progress and notes stay in this browser by default. Clearing browser storage can erase them. Use **Today → GitHub sync and backup → Download progress backup** to keep a local copy. Backups contain your notes and results. Keep them private.
 
-For optional cross-device sync, create your own **private GitHub repository** with an initial commit. Create a fine-grained token restricted to that repository with Contents read/write permission. Connect under **Today → GitHub sync and backup** on each device. The trainer checks repository visibility on connection and before each write. Progress is stored in the private repository's Git history. The token is saved in the browser until you disconnect. Only connect on a device you trust. Use the same repository and branch on each device, and finish syncing before switching devices.
+For optional cross-device sync, create your own **private GitHub repository** with an initial commit. Create a fine-grained token restricted to that repository with Contents read/write permission. Connect under **Today → GitHub sync and backup** on each device. The trainer checks repository visibility on connection and before each write. Progress is stored in the private repository's Git history. On the public website, the token stays in memory for the current page session. In the downloaded version, the browser saves the token until you disconnect. Only connect on a device you trust. Use the same repository and branch on each device, and finish syncing before switching devices.
 
 ## Optional GPT tutor
 
@@ -35,6 +37,14 @@ python3 scripts/visual_tutor.py --open-browser
 ```
 
 The server binds to loopback on port 8780. **Ask GPT** sends the simulated vignette, the selected answer, model settings and your typed question to OpenAI using your API account. Keep identifying or real patient information out of questions and notes. Opening a file and opening the local server use separate browser storage.
+
+## Improve the trainer
+
+Anyone can fork the project, adapt a lesson, translate material or share a new version under the MIT license. To suggest a change to this edition, open an issue or send a pull request. [Contribution guide](CONTRIBUTING.md)
+
+## Artwork
+
+The reef-window illustration comes from the Clinical Practice page and was made with OpenAI image generation. The copy bundled here is available under this project’s MIT license. [Original artwork and provenance](https://github.com/Kays3/Kays3.github.io/blob/master/docs/clinical-practice-art.md)
 
 ## License
 
