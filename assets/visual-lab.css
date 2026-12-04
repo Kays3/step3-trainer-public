@@ -1,0 +1,97 @@
+/* The anatomy plate stays light so vessel, tissue and tracer colours remain distinct. */
+body.visual-open .wrap { max-width: 1160px; }
+.tabs .tab { min-width: 82px; }
+#tab-visual { --vl-muted: var(--muted); --vl-ink: var(--ink); --vl-line: var(--line); --vl-accent: var(--coffee); color: var(--vl-ink); }
+#tab-visual [hidden] { display: none !important; }
+#tab-visual button, #tab-visual textarea { font: inherit; }
+#tab-visual button { cursor: pointer; }
+#tab-visual button:focus-visible, #tab-visual canvas:focus-visible, #tab-visual input:focus-visible, #tab-visual summary:focus-visible { outline: 3px solid var(--coffee); outline-offset: 3px; }
+.vl-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin: 18px 0; }
+.vl-heading h2 { font-size: clamp(25px, 4vw, 34px); color: var(--espresso); font-weight: 650; letter-spacing: -.04em; line-height: 1.13; }
+.vl-heading p, .vl-score { font-size: 13px; color: var(--vl-muted); }
+.vl-heading p { margin-top: 7px; }
+.vl-score { text-align: right; white-space: nowrap; }
+.vl-models { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin-bottom: 12px; }
+.vl-models button { border: 1px solid var(--vl-line); border-radius: 8px; text-align: left; display: grid; gap: 2px; padding: 9px 15px; color: var(--ink); background: var(--card); }
+.vl-models button span { font-size: 11px; color: var(--vl-muted); }
+.vl-models button strong { font-size: 15px; line-height: 1.2; font-weight: 620; }
+.vl-models button[aria-pressed="true"] { border-color: var(--coffee); background: var(--sand); box-shadow: inset 3px 0 var(--coffee); }
+.vl-workbench { display: grid; grid-template-columns: minmax(0,1.42fr) minmax(0,1fr); gap: 12px; align-items: start; }
+.vl-atlas, .vl-question-panel, .vl-more { background: var(--card); border: 1px solid var(--vl-line); border-radius: 12px; }
+.vl-atlas { overflow: hidden; }
+.vl-plate { background-color: #f6f2e9; color: #172c37; }
+.vl-plate figcaption { padding: 18px 20px 0; }
+.vl-plate h3 { font: 600 clamp(21px,3vw,29px)/1.15 Georgia,serif; letter-spacing: -.03em; }
+.vl-plate figcaption p { margin-top: 4px; font-size: 13px; color: #465656; }
+#vl-canvas { width: 100%; height: clamp(240px,26vw,330px); display: block; touch-action: none; cursor: grab; }
+#vl-canvas:active { cursor: grabbing; }
+.vl-legend { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 16px; list-style: none; padding: 0 12px 14px; font-size: 12px; font-weight: 550; }
+.vl-legend li { display: flex; align-items: center; gap: 6px; }
+.vl-legend i { width: 9px; height: 9px; border-radius: 50%; border: 1px solid #0003; }
+.vl-instruments, .vl-question-panel { padding: 15px 18px; }
+.vl-toolbar, .vl-camera, .vl-slider-label, .vl-scale, .vl-actions { display: flex; align-items: center; }
+.vl-toolbar, .vl-scale, .vl-slider-label { justify-content: space-between; gap: 8px; }
+.vl-tool, .vl-camera button, .vl-secondary, .vl-stages button { color: var(--ink); border: 1px solid var(--border); border-radius: 6px; background: var(--inset); }
+#tab-visual .vl-tool, #tab-visual .vl-camera button, #tab-visual .vl-secondary { min-height: 35px; font-size: 13px; padding: 5px 10px; }
+.vl-camera { gap: 4px; }
+#tab-visual .vl-camera button[aria-label] { font-size: 19px; line-height: 1; min-width: 36px; }
+.vl-hint, .vl-scale { font-size: 12px; color: var(--vl-muted); }
+.vl-hint { margin: 6px 0 13px; }
+.vl-slider-label { font-size: 14px; font-weight: 600; }
+.vl-slider-label output { font-size: 12px; color: var(--vl-accent); }
+#vl-severity { width: 100%; display: block; height: 23px; accent-color: var(--coffee); cursor: pointer; }
+#vl-observation { padding: 10px 0 0; font-size: 14px; line-height: 1.45; color: var(--ink); min-height: 50px; }
+.vl-question-panel { padding: 17px 18px 14px; }
+.vl-stages { display: flex; gap: 4px; margin-bottom: 13px; border-bottom: 1px solid var(--vl-line); }
+#tab-visual .vl-stages button { background: transparent; padding: 3px 0 8px; margin-right: 13px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; font-size: 13px; color: var(--vl-muted); }
+#tab-visual .vl-stages button[aria-pressed="true"] { border-bottom-color: var(--vl-accent); color: var(--vl-accent); font-weight: 650; }
+#vl-question { font-size: 16px; font-weight: 540; letter-spacing: -.011em; line-height: 1.48; margin-bottom: 12px; }
+#vl-choices { display: grid; gap: 6px; }
+#tab-visual .vl-choice { text-align: left; display: flex; align-items: flex-start; gap: 9px; width: 100%; background: var(--card); color: var(--ink); border: 1px solid var(--border); border-radius: 7px; padding: 8px 10px; font-size: 14px; line-height: 1.4; }
+.vl-choice span:first-child { font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 1px; }
+#tab-visual .vl-choice[aria-pressed="true"] { border-color: var(--coffee); background: var(--sand); }
+#tab-visual .vl-choice.vl-correct { border-color: var(--success); background: var(--success-bg); }
+#tab-visual .vl-choice.vl-incorrect { border-color: var(--danger); background: var(--danger-bg); }
+#tab-visual .vl-primary { border: 1px solid var(--coffee); border-radius: 6px; padding: 7px 12px; font-size: 14px; font-weight: 650; color: var(--cream); background: var(--coffee); }
+#tab-visual .vl-primary:disabled { opacity: .46; cursor: default; }
+#vl-check { margin-top: 12px; }
+.vl-actions { gap: 7px; flex-wrap: wrap; }
+#vl-feedback:not(:empty) { margin: 12px 0; padding: 10px 12px; border-left: 2px solid var(--coffee); background: var(--inset); border-radius: 3px; font-size: 14px; }
+#vl-feedback strong { display: block; margin-bottom: 3px; color: var(--espresso); }
+#vl-feedback small { display: block; margin-top: 6px; color: var(--muted); }
+.vl-case { margin-top: 15px; padding-top: 10px; border-top: 1px solid var(--vl-line); }
+#tab-visual .vl-case-link { background: none; padding: 0; border: 0; color: var(--vl-accent); font-size: 14px; font-weight: 620; }
+#vl-case-note { font-size: 12px; color: var(--vl-muted); }
+.vl-more { margin-top: 10px; padding: 10px 16px; font-size: 14px; }
+.vl-more summary { cursor: pointer; font-weight: 600; }
+.vl-more p { color: var(--muted); margin: 8px 0; }
+.vl-more label { display: block; font-weight: 600; }
+#tab-visual .vl-more textarea { min-height: 62px; margin: 5px 0; resize: vertical; }
+#vl-tutor-answer { white-space: pre-wrap; }
+#vl-sources { padding: 2px 0 2px 18px; }
+#vl-sources a { color: var(--coffee); }
+@media(max-width:760px){
+  .vl-workbench { grid-template-columns: 1fr; }
+  #vl-canvas { height: clamp(215px,52vw,310px); }
+  .vl-heading { align-items: flex-start; gap: 5px; flex-direction: column; }
+  .vl-heading p { margin-top: 5px; }
+  .vl-models { gap: 5px; }
+  .vl-models button { padding: 9px; }
+  .vl-models button span { display: none; }
+  .vl-models button strong { font-size: 13px; }
+  .vl-question-panel, .vl-instruments { padding: 13px; }
+  .visual-open .tabs { position: static; }
+}
+@media(prefers-reduced-motion:reduce) { #tab-visual * { scroll-behavior: auto; } }
+
+#vl-pearl { margin-top: 8px; color: var(--ink); font-size: 14px; }
+
+.vl-jump { display: none; }
+@media(max-width:760px) {
+  #tab-visual .vl-jump { display: block; font-size: 13px; color: var(--vl-accent); border: none; border-bottom: 1px solid var(--border); padding: 4px 0; background: none; }
+  #vl-jump-model { margin-bottom: 10px; }
+}
+@media(max-width:640px) {
+  .visual-open .tabs { gap: 4px; margin: 4px 0 10px; }
+  .visual-open .tabs .tab { min-width: 72px; font-size: 12px; padding: 5px 4px; }
+}
