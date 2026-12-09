@@ -132,11 +132,13 @@ a{color:var(--coffee)}
 @media(max-width:640px){.tabs{position:static}}
 </style>
 <link rel="stylesheet" href="assets/visual-lab.css">
+<link rel="stylesheet" href="assets/study-pages.css">
 </head>
 <body>
 <header>
   <div class="study-header">
     <div class="study-header__title">
+      <a class="study-return" href="https://kays3.github.io/education/#lessons">← Education</a>
       <h1>Step 3 Trainer</h1>
       <p>Practice clinical decisions with questions, simulated cases and interactive physiology.</p>
     </div>
@@ -144,19 +146,20 @@ a{color:var(--coffee)}
   </div>
 </header>
 <div class="wrap">
-<div class="tabs" id="tabs">
-  <button class="tab active" data-t="today">Today</button>
-  <button class="tab" data-t="rev">Review <span class="badge" id="dueBadge">0</span></button>
-  <button class="tab" data-t="qs">Questions</button>
-  <button class="tab" data-t="ccs">CCS</button>
-  <button class="tab" data-t="visual">3D Lab</button>
-  <button class="tab" data-t="prog">Progress</button>
-  <button class="tab" data-t="lab">ROC &amp; 2×2</button>
-  <button class="tab" data-t="decisions">Ethics &amp; safety</button>
-  <button class="tab" data-t="insurance">Insurance</button>
-  <button class="tab" data-t="log">Error log</button>
-  <button class="tab" data-t="form">Formulas</button>
-</div>
+<label class="study-picker" for="study-section">Study section<select id="study-section"></select></label>
+<nav class="tabs" id="tabs" aria-label="Study sections">
+  <a class="tab active" href="#today" data-t="today" data-path="">Today</a>
+  <a class="tab" href="#rev" data-t="rev" data-path="review">Review <span class="badge" id="dueBadge">0</span></a>
+  <a class="tab" href="#qs" data-t="qs" data-path="questions">Questions</a>
+  <a class="tab" href="#ccs" data-t="ccs" data-path="ccs">CCS</a>
+  <a class="tab" href="#visual" data-t="visual" data-path="visual-lab">3D Lab</a>
+  <a class="tab" href="#prog" data-t="prog" data-path="progress">Progress</a>
+  <a class="tab" href="#lab" data-t="lab" data-path="roc">ROC &amp; 2×2</a>
+  <a class="tab" href="#decisions" data-t="decisions" data-path="ethics">Ethics &amp; safety</a>
+  <a class="tab" href="#insurance" data-t="insurance" data-path="insurance">Insurance</a>
+  <a class="tab" href="#log" data-t="log" data-path="error-log">Error log</a>
+  <a class="tab" href="#form" data-t="form" data-path="formulas">Formulas</a>
+</nav>
 <p class="small" id="syncLine" role="status" style="margin:-6px 0 10px"></p>
 
 <!-- ================= TODAY ================= -->
@@ -1537,7 +1540,28 @@ function retention(days){const from=addDays(ymd(),-(days-1));let n=0,ok=0;S.rlog
 function totalDue(){return dueIds("all","all").length;}
 
 // ===================== TABS =====================
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>go(b.dataset.t));
+const studyLinks = [...document.querySelectorAll("#tabs [data-t]")];
+const picker = document.getElementById("study-section");
+const baseElement = document.querySelector("base[data-trainer-root]");
+const pagesMode = !!baseElement || location.hostname.endsWith(".github.io");
+const studyRoot = new URL("./", document.baseURI);
+if (pagesMode) {
+  // Pin relative assets to the project root across same-document navigation.
+  if (!baseElement) document.head.prepend(document.createElement("base"));
+  document.querySelector("base").href = studyRoot.href;
+}
+for (const link of studyLinks) {
+  const key = link.dataset.t;
+  const label = link.firstChild.textContent.trim();
+  picker.add(new Option(label, key));
+  if (pagesMode) link.href = new URL(link.dataset.path ? link.dataset.path + "/" : "./", studyRoot).href;
+  link.addEventListener("click", event => {
+    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    go(key);
+  });
+}
+picker.onchange = () => go(picker.value);
 let curTab="today";
 let visualLab=null;
 function createTrainerLab(){
@@ -1568,13 +1592,24 @@ function createTrainerLab(){
     }
   });
 }
-function go(t,modelId,questionStage){
+function go(t,modelId,questionStage,historyMode="push"){
+  const link = studyLinks.find(item => item.dataset.t === t);
+  if (!link) return;
+  const dest = new URL(link.href);
+  if (t === "visual" && modelId) dest.hash = "visual/" + encodeURIComponent(modelId);
+  if (historyMode && dest.href !== location.href) {
+    if (historyMode === "replace") history.replaceState(null, "", dest.href);
+    else history.pushState(null, "", dest.href);
+  }
+  picker.value = t;
+  document.title = link.firstChild.textContent.trim() + " · Step 3 Trainer";
   if(curTab==="visual"&&t!==curTab)visualLab?.close();
   curTab=t;
   document.querySelectorAll(".tab").forEach(b=>{
     const selected=b.dataset.t===t;
     $("tab-"+b.dataset.t).classList.toggle("hidden",!selected);
     b.classList.toggle("active",selected);
+    if (selected) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
   });
   document.body.classList.toggle("visual-open",t==="visual");
   if(t==="visual"){
@@ -1864,8 +1899,8 @@ $("insPractice").onclick=()=>{
   const costAndNetwork=["clinical_copay","clinical_deductible","clinical_ppo","clinical_pos"].map(id=>QIDX[id]);
   begin("practice",shuffle(costAndNetwork.concat(insuranceQuestions)),"Insurance practice","insurance");
 };
-function startClinicalPractice(){
-  go("qs");
+function startClinicalPractice(updateHistory = true){
+  go("qs", undefined, undefined, updateHistory);
   begin("practice",clinicalPracticeQuestions,"Clinical and insurance practice set");
 }
 function startFromHome(mode){
@@ -2605,15 +2640,17 @@ renderDecisionCase();
 // ===================== INIT =====================
 mergeContent([practiceBank]);
 fillErrSelects();renderCaseButtons();renderToday();updateBadge();initSync();
-if(location.hash==="#clinical-practice")startClinicalPractice();
-function openStudyTabFromHash(){
-  if(location.hash==="#insurance"||location.hash==="#insurance-guide")go("insurance");
-  if(location.hash==="#today")go("today");
-  if(location.hash==="#visual"||location.hash.startsWith("#visual/"))go("visual",location.hash.split("/")[1]);
+function openStudyLocation() {
+  const [fragment, model] = location.hash.slice(1).split("/");
+  if (fragment === "clinical-practice") { startClinicalPractice(false); return; }
+  const alias = fragment === "insurance-guide" ? "insurance" : fragment;
+  const byHash = studyLinks.find(link => link.dataset.t === alias);
+  const byPath = pagesMode && studyLinks.find(link => new URL(link.href).pathname === location.pathname);
+  const target = byHash || byPath || studyLinks[0];
+  go(target.dataset.t, fragment === "visual" ? model : undefined, undefined, false);
 }
-window.addEventListener("hashchange",openStudyTabFromHash);
-openStudyTabFromHash();
-if(location.hash==="#ccs")go("ccs");
+window.addEventListener("popstate", openStudyLocation);
+openStudyLocation();
 
 </script>
 </body>

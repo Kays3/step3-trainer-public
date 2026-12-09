@@ -14,6 +14,10 @@ We welcome suggestions and collaborators. Open an issue to discuss an idea, or s
 
 [Open the trainer in your browser](https://kays3.github.io/step3-trainer-public/). For offline use, open your fork, choose **Code → Download ZIP**, extract the folder, and open **index.html** in a browser. Keep the assets folder beside it. Questions, cases, animations and review work offline. No account or API key is required.
 
+[Questions](https://kays3.github.io/step3-trainer-public/questions/) · [CCS cases](https://kays3.github.io/step3-trainer-public/ccs/) · [3D Lab](https://kays3.github.io/step3-trainer-public/visual-lab/) · [ROC & 2×2 lab](https://kays3.github.io/step3-trainer-public/roc/)
+
+Each study section has a bookmarkable GitHub Pages address. Use the section menu on phones or the sidebar on larger screens. GitHub Pages builds the section addresses with Jekyll from the shared trainer. The downloadable index remains the offline entry point.
+
 - **Questions and Review** offer mixed or topic-specific practice, timed blocks and spaced repetition.
 - **CCS** lets you order tests, advance simulated time and review a case debrief. The acute cases record when you acted and show how the scripted patient responded.
 - **3D Lab** pairs clinical decisions with rotatable models, including insulin, coronary flow and pulmonary physiology. **ROC & 2×2** lets you change the cutoff and prevalence and inspect the resulting patient counts.

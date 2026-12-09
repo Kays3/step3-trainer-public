@@ -1,0 +1,1 @@
+{% capture trainer %}{% include_relative index.html %}{% endcapture %}{{ trainer | replace_first: '<head>', '<head><base href="../" data-trainer-root>' }}
