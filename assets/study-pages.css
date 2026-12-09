@@ -1,0 +1,18 @@
+.study-return { display:inline-block; margin-bottom:.65rem; color:var(--cream); }
+.study-picker { display:none; }
+#tabs a { text-decoration:none; }
+#tabs a:hover { text-decoration:underline; }
+.study-header,.wrap,body.visual-open .wrap { max-width:1120px; }
+.study-header img { aspect-ratio:3/1; object-fit:cover; }
+@media(min-width:850px){
+  .wrap { display:grid; grid-template-columns:10.5rem minmax(0,1fr); gap:0 1.1rem; align-items:start; }
+  .wrap > section,.wrap > #syncLine { grid-column:2; min-width:0; }
+  #tabs { grid-column:1; grid-row:1 / span 3; position:sticky; top:.5rem; display:flex; flex-direction:column; gap:.15rem; margin:0; padding:.35rem; border:1px solid var(--line); border-radius:.6rem; background:var(--card); }
+  #tabs .tab { flex:none; text-align:left; padding:.42rem .65rem; border-color:transparent; }
+}
+@media(max-width:849px){
+  #tabs { display:none; }
+  .study-picker { display:flex; align-items:center; gap:.75rem; margin:0 0 1rem; font-weight:650; }
+  .study-picker select { min-height:44px; flex:1; min-width:0; font-size:1rem; }
+}
+.wrap select { max-width:100%; min-width:0; }
