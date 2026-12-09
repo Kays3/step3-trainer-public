@@ -1,4 +1,4 @@
-/* Clinical reasoning, model controls and the optional, learner-initiated tutor. */
+/* Clinical reasoning and model controls. */
 window.createVisualLab = function createVisualLab(host) {
   "use strict";
   const el = suffix => document.getElementById("vl-" + suffix);
@@ -11,7 +11,6 @@ window.createVisualLab = function createVisualLab(host) {
   let lesson = lessons[0], stage = "decision", visible = false;
   let severity = 52, yaw = 0, pitch = 0, playing = !motion.matches, pointer = null;
   let draft = null, retry = false, lastRendered, initialized = false;
-  let tutorRequest = null, tutorAvailable = false, capabilityChecked = false;
   const section = () => stage === "decision" ? lesson.decision : lesson;
   const key = () => lesson.id + "_" + stage;
   const answer = () => {
@@ -81,15 +80,6 @@ window.createVisualLab = function createVisualLab(host) {
     describeSetting();
   };
 
-  function clearTutor() {
-    tutorRequest?.abort();
-    tutorRequest = null;
-    el("send").disabled = false;
-    el("ask").value = "";
-    el("tutor-answer").textContent = "";
-    el("prompt-text").value = "";
-    el("prompt-text").hidden = true;
-  }
   function selectLesson(item) {
     lesson = item;
     stage = "decision";
@@ -120,7 +110,6 @@ window.createVisualLab = function createVisualLab(host) {
     view.setModel(lesson.id);
     rotate(0, 0);
     describeSetting();
-    clearTutor();
     renderQuestion();
     refresh();
   }
@@ -128,7 +117,6 @@ window.createVisualLab = function createVisualLab(host) {
     stage = next;
     draft = null;
     retry = false;
-    clearTutor();
     renderQuestion();
     if (focus) el("question").focus({preventScroll:true});
   }
@@ -202,7 +190,6 @@ window.createVisualLab = function createVisualLab(host) {
   el("retry").onclick = () => {
     retry = true;
     draft = null;
-    clearTutor();
     renderQuestion();
     el("choices").firstElementChild.focus({preventScroll:true});
   };
@@ -223,62 +210,6 @@ window.createVisualLab = function createVisualLab(host) {
     el("case-button").textContent = running ? "Resume active CCS case →" : "Start linked CCS case →";
     el("case-note").textContent = running ? "Your case clock is running." : minutes ? minutes + " min · orders, reassessment and disposition" : "This case is unavailable.";
   }
-
-  async function checkTutor() {
-    if (capabilityChecked) return;
-    capabilityChecked = true;
-    el("tutor-mode").textContent = "Copy a prompt for ChatGPT, or start the optional local tutor to ask here.";
-    if (location.protocol !== "http:" || !["127.0.0.1","localhost"].includes(location.hostname)) return;
-    try {
-      const response = await fetch("/api/visual-tutor", {cache:"no-store"});
-      if (!response.ok) return;
-      tutorAvailable = (await response.json()).available === true;
-      el("send").hidden = !tutorAvailable;
-      el("tutor-mode").textContent = tutorAvailable
-        ? "Ask GPT sends this vignette, model setting, selected answer and your question to OpenAI."
-        : "Copy a prompt for ChatGPT, or enable OPENAI_API_KEY in the local launcher to ask here.";
-    } catch { /* The offline prompt works on a static server as well. */ }
-  }
-  el("tutor").addEventListener("toggle", () => { if (el("tutor").open) checkTutor(); });
-  function tutorContext() {
-    const i = retry || answer() === null ? draft : answer();
-    return {modelId:lesson.id, severity, stage, vignette:section().question,
-      selection:section().choices[i]?.label || "",
-      question:el("ask").value.trim() || "Ask me one Step 3 follow-up that tests which finding would change my next step. Let me answer before explaining."};
-  }
-  el("copy").onclick = async () => {
-    const context = tutorContext();
-    const prompt = ["Tutor me for USMLE Step 3 using this simulated case.", context.vignette,
-      "Model: " + lesson.title + ". " + lesson.controlLabel + " is set to " + el("level").value.toLowerCase() + " on a qualitative scale.",
-      context.selection ? "My choice: " + context.selection : "", context.question].filter(Boolean).join("\n\n");
-    try {
-      await navigator.clipboard.writeText(prompt);
-      el("tutor-answer").textContent = "Study prompt copied.";
-    } catch {
-      el("prompt-text").value = prompt;
-      el("prompt-text").hidden = false;
-      el("prompt-text").select();
-      el("tutor-answer").textContent = "Select and copy the study prompt below.";
-    }
-  };
-  el("send").onclick = async () => {
-    if (!tutorAvailable || tutorRequest) return;
-    const request = new AbortController();
-    tutorRequest = request;
-    el("send").disabled = true;
-    el("tutor-answer").textContent = "Asking GPT…";
-    try {
-      const response = await fetch("/api/visual-tutor", {method:"POST",headers:{"Content-Type":"application/json"},
-        body:JSON.stringify(tutorContext()),signal:request.signal});
-      const result = await response.json();
-      if (!response.ok || typeof result.answer !== "string") throw new Error(result.error || "The local tutor could not answer.");
-      if (tutorRequest === request) el("tutor-answer").textContent = result.answer;
-    } catch (error) {
-      if (tutorRequest === request) el("tutor-answer").textContent = error.message + " You can also copy the study prompt.";
-    } finally {
-      if (tutorRequest === request) { tutorRequest = null; el("send").disabled = false; }
-    }
-  };
 
   return {
     open(id, questionStage) {

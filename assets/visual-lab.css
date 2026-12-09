@@ -67,7 +67,6 @@ body.visual-open .wrap { max-width: 1160px; }
 .vl-more p { color: var(--muted); margin: 8px 0; }
 .vl-more label { display: block; font-weight: 600; }
 #tab-visual .vl-more textarea { min-height: 62px; margin: 5px 0; resize: vertical; }
-#vl-tutor-answer { white-space: pre-wrap; }
 #vl-sources { padding: 2px 0 2px 18px; }
 #vl-sources a { color: var(--coffee); }
 @media(max-width:760px){

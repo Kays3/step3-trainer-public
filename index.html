@@ -124,7 +124,6 @@ a{color:var(--coffee)}
 :where(button,a,summary,input,select,textarea):focus-visible{outline:3px solid var(--coffee);outline-offset:3px}
 #todayPractice{margin:0 0 14px}
 #todayPractice[hidden]{display:none}
-#briefCard{border-left:4px solid var(--caramel)}
 @media(min-width:850px){
   .tabs{display:grid;grid-template-columns:repeat(11,minmax(0,1fr))}
   #tabs .tab{min-width:0;padding:8px 3px}
@@ -160,15 +159,17 @@ a{color:var(--coffee)}
   <a class="tab" href="#log" data-t="log" data-path="error-log">Error log</a>
   <a class="tab" href="#form" data-t="form" data-path="formulas">Formulas</a>
 </nav>
-<p class="small" id="syncLine" role="status" style="margin:-6px 0 10px"></p>
-
+<p id="storageNotice" role="status" hidden>Browser storage is unavailable. Download a progress backup before leaving.</p>
 <!-- ================= TODAY ================= -->
 <section id="tab-today">
-  <aside class="callout" aria-label="Independent study and collaboration">
-    <p><strong>Start with your own copy.</strong> Fork the trainer on GitHub, then study and adapt lessons independently in your fork. Keep personal notes and scores in your browser or a separate private repository.</p>
-    <p>We welcome suggestions and collaborators. Open an issue to share an idea, or send a pull request with a lesson or correction.</p>
-    <p><a href="https://github.com/Kays3/step3-trainer-public/fork">Fork the trainer</a> · <a href="https://github.com/Kays3/step3-trainer-public/issues/new">Suggest an improvement</a> · <a href="https://github.com/Kays3/step3-trainer-public/blob/main/CONTRIBUTING.md">Contribution guide</a></p>
-  </aside>
+  <div class="card">
+    <h2>Start practicing</h2>
+    <div class="row">
+      <button class="btn" onclick="go('qs');begin('practice',pick(Q,10),'Mixed practice')">Practice 10 questions</button>
+      <button class="btn ghost" onclick="go('ccs')">Choose a CCS case</button>
+    </div>
+    <p class="small">Practice at your own pace. Your progress stays in this browser.</p>
+  </div>
   <div class="grid4" style="margin-bottom:14px">
     <div class="stat"><b id="cd1">0</b><span>practice questions</span></div>
     <div class="stat"><b id="cd2">0</b><span>simulated cases</span></div>
@@ -177,12 +178,6 @@ a{color:var(--coffee)}
   </div>
 
   <button class="btn" id="todayPractice" hidden></button>
-
-  <div class="card hidden" id="briefCard" style="border-color:var(--coffee)">
-    <h2>Today's update in the supplemental bank</h2>
-    <p class="small" id="briefMeta"></p>
-    <div id="briefText" style="white-space:pre-wrap;font-size:14.5px"></div>
-  </div>
 
   <div class="card">
     <h2 id="todayTitle">Today's plan</h2>
@@ -200,14 +195,13 @@ a{color:var(--coffee)}
       <details style="margin:6px 0"><summary id="carrySummary">Preview schedule</summary><ul id="carryDates" class="small"></ul></details>
     </div>
     <div class="row">
-      <button type="button" class="btn green" id="finishChecklist">Finish checklist &amp; sync</button>
+      <button type="button" class="btn green" id="finishChecklist">Finish checklist</button>
       <span class="small" role="status" id="checklistStatus"></span>
     </div>
     <div class="row" style="margin-top:8px">
       <button class="btn amber" onclick="go('rev');startReview('all')">Do my reviews</button>
       <button class="btn green" onclick="quickStart('mixed')">20 Q timed block</button>
       <button class="btn" onclick="quickStart('weakest')">20 Q from weakest areas</button>
-      <button class="btn ghost" onclick="go('ccs')">Run a CCS case</button>
       <button class="btn ghost" onclick="go('visual')">Practice a 3D case</button>
     </div>
     <h3>Notes for today</h3>
@@ -224,30 +218,18 @@ a{color:var(--coffee)}
     <div id="logiList"></div>
   </div>
 
-  <div class="card">
-    <h2>GitHub sync and backup</h2>
-    <p class="small">Your progress is saved in this browser. To sync between devices, enter a private repository you control and a fine-grained token with Contents read/write access to that repository. <span id="tokenRetention">The browser stores the token on this device.</span> Your private study notes and results will be uploaded there when you finish practice. Use backups below to transfer progress manually.</p>
-    <div class="row" id="ghFields">
-      <input type="text" id="ghOwner" placeholder="Your GitHub username" style="width:160px">
-      <input type="text" id="ghRepo" placeholder="Your private progress repo" style="width:170px">
-      <input type="text" id="ghBranch" placeholder="Branch (main)" style="width:110px">
-    </div>
-    <div class="row">
-      <input type="password" id="ghToken" placeholder="Fine-grained token (github_pat_…)" style="flex:1;min-width:220px">
-      <button class="btn sm green" id="ghConnectButton" onclick="ghConnect()">Connect</button>
-      <button class="btn sm ghost" onclick="ghSyncNow()">Sync now</button>
-      <button class="btn sm ghost" onclick="ghDisconnect()">Disconnect</button>
-    </div>
-    <p class="small" id="ghMsg"></p>
+  <details class="card">
+    <summary>Manage saved progress</summary>
+    <p class="small">Download a backup to move your notes and results to another browser.</p>
     <button class="btn sm ghost" onclick="downloadProgress()">Download progress backup</button>
     <button class="btn sm ghost" onclick="$('backupFile').click()">Restore backup file</button>
     <input type="file" id="backupFile" accept=".json,application/json" hidden onchange="restoreProgressFile(this)">
     <button class="btn sm ghost" onclick="copyState()">Copy progress JSON</button>
     <button class="btn sm ghost" onclick="$('impBox').classList.toggle('hidden')">Paste progress JSON</button>
-    <button class="btn sm red" onclick="askReset()">Reset everything</button>
+    <button class="btn sm red" onclick="askReset()">Reset local progress</button>
     <div id="impBox" class="hidden"><textarea id="impText" placeholder="Paste a copied progress JSON here"></textarea><button class="btn sm" onclick="importState()">Import</button></div>
-    <p class="small" id="bkMsg"></p>
-  </div>
+    <p class="small" id="bkMsg" role="status"></p>
+  </details>
 </section>
 
 <!-- ================= REVIEW ================= -->
@@ -466,18 +448,6 @@ a{color:var(--coffee)}
       </div>
     </section>
   </div>
-  <details class="vl-more" id="vl-tutor">
-    <summary>Ask GPT about this model</summary>
-    <p id="vl-tutor-mode"></p>
-    <label for="vl-ask">Your exam question</label>
-    <textarea id="vl-ask" rows="2" maxlength="600" placeholder="Which finding would change my next step?"></textarea>
-    <div class="vl-actions">
-      <button type="button" id="vl-send" class="vl-primary" hidden>Ask GPT</button>
-      <button type="button" id="vl-copy" class="vl-secondary">Copy study prompt</button>
-    </div>
-    <p id="vl-tutor-answer" role="status"></p>
-    <textarea id="vl-prompt-text" rows="4" aria-label="Study prompt to copy" readonly hidden></textarea>
-  </details>
   <details class="vl-more" id="vl-evidence">
     <summary>Model notes and clinical sources</summary>
     <p>The slider shows qualitative changes in anatomy, flow or transport. Insulin scenarios are original practice aligned with the public USMLE outline. Particle counts illustrate relative movement and cannot be used to calculate a dose or a patient’s laboratory values.</p>
@@ -710,7 +680,7 @@ a{color:var(--coffee)}
 <script src="assets/practice-bank.js"></script>
 <script src="assets/visual-lessons.js"></script>
 <script src="assets/visual-model.js"></script>
-<script src="assets/visual-lab.js"></script>
+<script src="assets/visual-lab.js?v=2"></script>
 <script>
 // ===================== TOPICS =====================
 const TOPICS={biostat:"Biostatistics",epi:"Epidemiology & study design",ethics:"Ethics & law",safety:"Patient safety & QI",insurance:"Insurance",prev:"Screening & prevention",acm:"Management (ambulatory/inpatient)",emerg:"Emergency",obped:"OB/GYN & Pediatrics",psych:"Psychiatry & substance use"};
@@ -1163,7 +1133,7 @@ let QIDX={}, CIDX={};
 function reindex(){QIDX={};Q.forEach(q=>QIDX[q.id]=q);CIDX={};C.concat(visualCards).forEach(c=>CIDX[c.id]=c);}
 reindex();
 
-// ===================== STORAGE + SYNC =====================
+// ===================== LOCAL STORAGE =====================
 const KEY="step3_public_progress_v1";
 const calendarStart=()=>addDays(ymd(),-20), calendarEnd=()=>addDays(ymd(),7);
 const $=id=>document.getElementById(id);
@@ -1187,104 +1157,22 @@ function migrate(x){
 }
 function loadLocal(){try{return JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){return null;}}
 let S=migrate(loadLocal());
-let db=null,syncJob=null,brief=null,pendSecs=0,lastAct=Date.now();
-function setSync(m){
-  $("syncLine").textContent=m;
-  renderChecklistAction();
-}
-function setStore(store){
-  if(syncJob) clearTimeout(syncJob.timer);
-  db=store;
-  // Each connection owns its timers and writes, including after a reconnect.
-  syncJob=store?{store,timer:null,writing:false,again:false,dirty:false,ready:store.kind!=="github",confirmed:-1,retryMs:3000}:null;
-}
-function schedulePush(delay){
-  if(!syncJob)return;
-  clearTimeout(syncJob.timer);
-  syncJob.timer=setTimeout(push,delay);
-}
+// Retire saved connection settings from older offline installations.
+try { localStorage.removeItem("step3_public_private_sync_v1"); } catch {}
+let pendSecs=0,lastAct=Date.now();
 let localProgressStored=true;
 function storeLocalProgress(){
   try{localStorage.setItem(KEY,JSON.stringify(S));localProgressStored=true;}
   catch(e){localProgressStored=false;}
 }
-function save({immediate=false}={}){
+function save(){
   if(pendSecs){day().secs+=pendSecs;pendSecs=0;}
   try{S.summary=summary();}catch(e){}
   S.updated=Math.max(Date.now(),(Number(S.updated)||0)+1);
   storeLocalProgress();
-  if(!syncJob)return;
-  syncJob.dirty=true;
-  if(immediate)push();
-  else schedulePush(db.kind==="github"?60000:1500);
+  $("storageNotice").hidden=localProgressStored;
 }
-function loadRemoteProgress(remote){
-  S=migrate(remote);
-  storeLocalProgress();
-  rerender();
-}
-async function push(){
-  const job=syncJob;
-  if(!job)return;
-  clearTimeout(job.timer);
-  job.timer=null;
-  if(!job.dirty)return;
-  if(job.writing){job.again=true;return;}
-  if(navigator.onLine===false){setSync("Offline · progress queued for sync when you reconnect.");return;}
-  if(!job.ready){job.store.refreshProgress?.();return;}
-  job.writing=true;
-  job.again=false;
-  const body=JSON.parse(JSON.stringify(S));
-  setSync(job.store.kind==="github"?"Syncing progress to GitHub…":"Syncing progress…");
-  try{
-    await job.store.doc("progress/main").set(body);
-    if(job!==syncJob)return;
-    job.confirmed=Math.max(job.confirmed,body.updated);
-    job.retryMs=3000;
-    job.dirty=S.updated>job.confirmed;
-    if(!job.dirty){
-      clearTimeout(job.timer);job.timer=null;
-      const time=new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
-      setSync("✓ Synced "+time+(job.store.kind==="github"?" · committed to GitHub":" · progress shared across your devices"));
-    }else setSync("Newer progress is queued for sync.");
-  }catch(error){
-    if(job!==syncJob)return;
-    if(error.code==="newer"&&error.remote){
-      // Another completion may have happened since this request started.
-      const latest=Number(error.remote.updated);
-      job.confirmed=Math.max(job.confirmed,latest);
-      if(latest>S.updated){
-        loadRemoteProgress(error.remote);
-        job.dirty=false;
-        clearTimeout(job.timer);job.timer=null;
-        setSync("✓ Loaded newer progress from another device");
-      }else{
-        job.dirty=true;
-        job.again=true;
-      }
-    }else{
-      const retry=transientSyncError(error);
-      job.again=false;
-      if(retry){
-        setSync("Progress queued · sync will retry automatically.");
-        if(navigator.onLine!==false){
-          schedulePush(Math.max(job.retryMs,error.retryMs||0));
-          job.retryMs=Math.min(job.retryMs*2,60000);
-        }
-      }else{
-        const message=error.hint||"Check the connection under Today → GitHub sync and backup.";
-        setSync("Sync paused. "+message);
-        $("ghMsg").textContent=message;
-      }
-    }
-  }finally{
-    job.writing=false;
-    if(job===syncJob){
-      renderChecklistAction();
-      if(job.again&&job.dirty)push();
-    }
-  }
-}
+
 function cleanText(v,max){return typeof v==="string"?v.slice(0,max||4000):"";}
 function mergeContent(docs){
   const q=BASEQ.slice(),c=BASEC.slice(),cs=CCS.slice(),seenQ=new Set(q.map(x=>x.id)),seenC=new Set(c.map(x=>x.id));
@@ -1311,194 +1199,11 @@ function mergeContent(docs){
   });
   Q=q;C=c;CASES=cs;reindex();
 }
-// ===================== GITHUB STORE =====================
-const GHKEY="step3_public_private_sync_v1";
-const hostedTrainer=location.hostname.endsWith(".github.io");
-let tabSyncConfig=null;
-if(hostedTrainer)$("tokenRetention").textContent="On the public site, the token stays in memory until you reload, close the page or disconnect.";
-function ghCfg(){if(hostedTrainer)return tabSyncConfig;try{const c=JSON.parse(localStorage.getItem(GHKEY)||"null");return c&&c.owner&&c.repo&&c.token?c:null;}catch(e){return null;}}
-function b64e(s){const b=new TextEncoder().encode(s);let r="";for(let i=0;i<b.length;i+=0x8000)r+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(r);}
-function b64d(s){const bin=atob(s.replace(/\s/g,""));const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u);}
-function transientSyncError(error){
-  return error instanceof TypeError||error.code==="unavailable"||error.code==="rate limit"||error.status===429;
-}
-async function githubError(response){
-  let detail="";
-  try{const info=await response.json();detail=String(info.message||info.error||"");}catch(e){}
-  const status=response.status, error=new Error("GitHub HTTP "+status);
-  error.status=status;
-  const retryAfter=Number(response.headers.get("Retry-After"))||0;
-  if(status===429||(status===403&&(response.headers.get("X-RateLimit-Remaining")==="0"||retryAfter>0||/rate limit|abuse detection/i.test(detail)))){
-    error.code="rate limit";
-    const reset=Number(response.headers.get("X-RateLimit-Reset"))||0;
-    error.retryMs=Math.max(0,retryAfter*1000,reset*1000-Date.now());
-    error.hint="GitHub's rate limit was reached. The trainer will retry.";
-  }else if(status===401){
-    error.code="authentication";
-    error.hint="GitHub rejected the saved token (401). Enter a valid token under Today → GitHub sync and backup.";
-  }else if(status===403){
-    error.code="access denied";
-    if(/saml|single sign.on|sso/i.test(detail))error.hint="GitHub requires single sign-on authorization for this repository (403).";
-    else if(/personal access token|resource not accessible/i.test(detail))error.hint="GitHub rejected the token permissions (403). Grant it access to this repository with Contents read and write, then reconnect.";
-    else error.hint="GitHub denied the request (403). Check the token's repository selection, Contents permission and any organization restrictions.";
-  }else if(status===404){
-    error.code="not found";
-    error.hint="GitHub could not find the progress file, or this login cannot see the repository and branch (404).";
-  }else{
-    error.code=status>=500?"unavailable":"HTTP "+status;
-    error.hint=status>=500?"The connection to GitHub is temporarily unavailable.":"GitHub returned HTTP "+status+". Check the repository settings.";
-  }
-  return error;
-}
-function ghDB(cfg){
-  const br=cfg.branch||"main",repoUrl="https://api.github.com/repos/"+encodeURIComponent(cfg.owner)+"/"+encodeURIComponent(cfg.repo);
-  const fileUrl=p=>repoUrl+"/contents/"+p;
-  const shas={},watchers=[];
-  let refreshProgress=()=>{};
-  const hdr={"Authorization":"Bearer "+cfg.token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"};
-  async function checkPrivate(){
-    const response=await fetch(repoUrl,{headers:hdr,cache:"no-store",redirect:"error"});
-    if(!response.ok)throw await githubError(response);
-    if((await response.json()).visibility!=="private"){
-      const error=new Error("Private repository required");
-      error.hint="Choose a private GitHub repository to sync study progress.";
-      throw error;
-    }
-  }
-  async function getFile(p){
-    const r=await fetch(fileUrl(p)+"?ref="+encodeURIComponent(br)+"&t="+Date.now(),{headers:hdr,cache:"no-store"});
-    if(r.status===404){
-      if(p!=="data/progress/main.json")return null;
-      {
-        // Private repositories also return 404 when this token cannot see them.
-        // Only initialize a missing file after checking the parent branch is readable.
-        const root=await fetch(repoUrl+"/contents/?ref="+encodeURIComponent(br),{headers:hdr,cache:"no-store"});
-        if(root.ok){delete shas[p];return null;}
-        throw await githubError(root);
-      }
-    }
-    if(!r.ok)throw await githubError(r);
-    const j=await r.json();shas[p]=j.sha;
-    if(j.content)return JSON.parse(b64d(j.content));
-    const raw=await fetch(fileUrl(p)+"?ref="+encodeURIComponent(br),{headers:Object.assign({},hdr,{"Accept":"application/vnd.github.raw+json"}),cache:"no-store"});
-    if(!raw.ok)throw await githubError(raw);return JSON.parse(await raw.text());
-  }
-  async function putFile(p,obj,msg){
-    for(let attempt=0;attempt<2;attempt++){
-      await checkPrivate();
-      const body={message:msg,content:b64e(JSON.stringify(obj,null,1)+"\n"),branch:br};if(shas[p])body.sha=shas[p];
-      const r=await fetch(fileUrl(p),{method:"PUT",headers:Object.assign({"Content-Type":"application/json"},hdr),body:JSON.stringify(body)});
-      if(r.ok){const j=await r.json();shas[p]=j.content&&j.content.sha;return;}
-      if((r.status===409||r.status===422)&&attempt===0){
-        const remote=await getFile(p);
-        if(remote&&JSON.stringify(remote)===JSON.stringify(obj))return;
-        if(remote&&Number(remote.updated)>Number(obj.updated)){const e=new Error("remote newer");e.code="newer";e.remote=remote;throw e;}
-        continue;
-      }
-      throw await githubError(r);
-    }
-  }
-  const snap=(d)=>({exists:d!=null,data:()=>d,metadata:{fromCache:false,hasPendingWrites:false}});
-  function doc(path){const p="data/"+path+".json";return{
-    set:(obj)=>{const d=S.days[ymd()]||{};return putFile(p,obj,"progress "+ymd()+": "+(d.q||0)+" Q, "+(d.rv||0)+" reviews, "+(d.ccs||0)+" CCS");},
-    onSnapshot:(cb,onErr)=>{
-      let pending=null;
-      const run=()=>pending||(pending=getFile(p).then(d=>cb(snap(d))).catch(e=>onErr&&onErr(e)).finally(()=>{pending=null;}));
-      if(path==="progress/main")refreshProgress=run;
-      watchers.push(run);run();
-    }
-  };}
-  return{doc,checkPrivate,refresh:()=>watchers.forEach(f=>f()),refreshProgress:()=>refreshProgress(),kind:"github"};
-}
-function ghFill(){const c=ghCfg()||{};["Owner","Repo","Branch"].forEach(k=>{const el=$("gh"+k);if(el)el.value=c[k.toLowerCase()]||"";});if($("ghToken"))$("ghToken").value=c.token?"••••••••":"";}
-let connectionGeneration=0;
-function ghConnect(){
-  const old=ghCfg()||{},tok=$("ghToken").value.trim();
-  const c={owner:$("ghOwner").value.trim(),repo:$("ghRepo").value.trim(),branch:$("ghBranch").value.trim()||"main",token:(tok&&tok!=="••••••••")?tok:old.token};
-  if(!c.owner||!c.repo||!c.token){$("ghMsg").textContent="Fill in user, repo and token.";return;}
-  try{if(hostedTrainer)tabSyncConfig=c;else localStorage.setItem(GHKEY,JSON.stringify(c));}catch(e){$("ghMsg").textContent="This browser blocked storage, so the token can't be saved.";return;}
-  $("ghMsg").textContent="Connecting…";initSync();
-}
-function ghDisconnect(){connectionGeneration++;tabSyncConfig=null;try{if(!hostedTrainer)localStorage.removeItem(GHKEY);}catch(e){}setStore(null);ghFill();$("ghMsg").textContent="Disconnected. Progress stays in this browser.";setSync("Not connected to GitHub: progress is saved in this browser only.");}
-function ghSyncNow(){
-  if(!db){$("ghMsg").textContent="Not connected.";return;}
-  if(!syncJob.ready){db.refreshProgress?.();return;}
-  if(pendSecs)save();
-  if(syncJob.dirty)push();
-  else if(db.refresh)db.refresh();
-}
-function attachDB(d,label){
-  setStore(d);
-  const job=syncJob;
-  const timer=setTimeout(()=>{
-    if(job===syncJob)setSync("Waiting for saved progress. You can keep studying in this browser.");
-  },10000);
-  d.doc("progress/main").onSnapshot(sn=>{
-    if(job!==syncJob)return;
-    if(!sn.metadata.fromCache)clearTimeout(timer);
-    if(sn.metadata.hasPendingWrites)return;
-    if(!sn.metadata.fromCache)job.ready=true;
-    const remote=sn.exists?sn.data():null;
-    const revision=remote?(Number(remote.updated)||0):-1;
-    if(!sn.metadata.fromCache)job.confirmed=Math.max(job.confirmed,revision);
-    if(remote&&revision>S.updated){
-      loadRemoteProgress(remote);
-      job.dirty=false;
-      clearTimeout(job.timer);job.timer=null;
-      setSync("✓ Loaded progress from "+label);
-    }else if(!sn.metadata.fromCache){
-      if(S.updated>job.confirmed){
-        job.dirty=true;
-        if(!job.writing&&!job.timer)schedulePush(800);
-      }else if(revision===S.updated){
-        job.dirty=false;
-        clearTimeout(job.timer);job.timer=null;
-        setSync("✓ Synced with "+label);
-      }
-    }
-    if($("ghMsg")&&d.kind==="github")$("ghMsg").textContent="Connected to "+label+".";
-  },error=>{
-    clearTimeout(timer);
-    if(job!==syncJob)return;
-    job.ready=false;
-    clearTimeout(job.timer);job.timer=null;
-    const message=error.hint||"Check the connection and try Sync now.";
-    setSync("Could not load online progress. "+message);
-    $("ghMsg").textContent=message;
-    if(transientSyncError(error)&&navigator.onLine!==false&&d.refreshProgress){
-      job.timer=setTimeout(()=>{job.timer=null;if(job===syncJob)d.refreshProgress();},Math.max(job.retryMs,error.retryMs||0));
-      job.retryMs=Math.min(job.retryMs*2,60000);
-    }
-  });
-}
-async function initSync(){
-  const generation=++connectionGeneration;
-  ghFill();
-  setStore(null);
-  const cfg=ghCfg();
-  if(!cfg){setSync("Progress is saved in this browser.");return;}
-  const store=ghDB(cfg);
-  try{
-    await store.checkPrivate();
-    if(generation===connectionGeneration)attachDB(store,"your private GitHub repository");
-  }catch(error){
-    if(generation!==connectionGeneration)return;
-    const message=error.hint||"Could not verify private repository access.";
-    setSync(message);$("ghMsg").textContent=message;
-  }
-}
-
 // activity time (flushed on the next real save)
 ["click","keydown","touchstart"].forEach(ev=>document.addEventListener(ev,()=>{lastAct=Date.now();},{passive:true}));
 setInterval(()=>{if(document.visibilityState==="visible"&&Date.now()-lastAct<120000)pendSecs+=15;},15000);
 document.addEventListener("visibilitychange",()=>{
-  if(document.visibilityState==="hidden"){if(pendSecs>=60)save();if(db?.kind==="github"&&syncJob.dirty)push();}
-  else if(db&&db.refresh){db.refresh();}
-});
-
-window.addEventListener("online",()=>{
-  if(syncJob?.dirty)push();
-  else if(db?.refresh)db.refresh();
+  if(document.visibilityState==="hidden" && pendSecs)save();
 });
 
 function summary(){const st=topicStats(),r=retention(7),last=S.alog.slice(-100);const tp={};Object.keys(st).forEach(k=>tp[k]={answered:st[k].n,correct:st[k].c,acc:st[k].n?Math.round(st[k].c/st[k].n*100):null,srsItems:st[k].items,securePct:st[k].items?Math.round(st[k].secure/st[k].items*100):null});
@@ -1577,7 +1282,7 @@ function createTrainerLab(){
         if(!S.errors.some(entry=>entry.visualId===key))
           S.errors.unshift({d:ymd(),topic:lesson.topic||"emerg",rule:item.reviewAnswer,visualId:key});
       }
-      save({immediate:true});
+      save();
       updateBadge();
     },
     caseInfo(lesson){
@@ -1640,7 +1345,6 @@ function phaseFor(date){
   return {p:"Daily practice",t:[...WKDAY,"Focused review: "+topics[new Date(date+"T12:00:00").getDay()]+"."]};
 }
 function briefTasksFor(date){
-  if(brief?.date===date&&Array.isArray(brief.tasks))return brief.tasks.slice(0,8).map(x=>cleanText(x,300));
   return S.days[date]?.rollover?.briefTasks||[];
 }
 function carryKey(text){return "carry:"+text.replace(/^★\s*/,"").trim().replace(/\s+/g," ");}
@@ -1698,12 +1402,7 @@ function renderPlanTasks(d,box){
 }
 
 // ===================== TODAY =====================
-function renderBrief(){
-  const ok=brief&&typeof brief.text==="string";$("briefCard").classList.toggle("hidden",!ok);if(!ok)return;
-  const stale=brief.date!==ymd();
-  $("briefMeta").textContent=(stale?"Last update ("+cleanText(brief.date,20)+"). Today's has not arrived yet.":"For "+cleanText(brief.date,20))+(brief.added?" · "+cleanText(String(brief.added),80):"");
-  $("briefText").textContent=cleanText(brief.text,3000);
-}
+
 function checklistCounts(date){
   const tasks=tasksFor(date);
   return {checked:tasks.filter(task=>taskDone(date,task)).length,total:tasks.length};
@@ -1739,17 +1438,11 @@ function renderChecklistAction(){
   $("carryDates").replaceChildren(...moves.map(move=>{
     const li=document.createElement("li");li.textContent=planDate(move.to)+" — "+move.text;return li;
   }));
-  const confirmed=finished&&syncJob?.confirmed>=saved.revision;
-  button.disabled=Boolean(finished&&(confirmed||!syncJob||syncJob.writing));
-  button.textContent=!finished?"Finish checklist & sync":confirmed?"Checklist synced":syncJob?"Sync checklist now":"Checklist finished";
+  button.disabled=finished;
+  button.textContent=finished?"Checklist finished":"Finish checklist";
   let detail=checked+" of "+total+" checked.";
   if(moves.length)detail+=" "+moves.length+(moves.length===1?" item":" items")+(finished?" scheduled.":" will move when you finish.");
-  if(finished){
-    if(confirmed)detail+=db?.kind==="github"?" Confirmed by GitHub.":" Online sync confirmed.";
-    else if(!syncJob)detail+=localProgressStored?" Saved in this browser. Connect in GitHub sync and backup to upload.":" Browser storage is unavailable. Connect sync before closing.";
-    else if(syncJob.writing)detail+=" Uploading progress…";
-    else detail+=" "+($("syncLine").textContent||"Waiting for online confirmation.");
-  }
+  if(finished)detail+=localProgressStored?" Saved in this browser.":" Download a backup to keep your progress.";
   status.textContent=detail;
 }
 $("carryMode").onchange=()=>{$("carryMode").dataset.edited="1";renderChecklistAction();};
@@ -1757,16 +1450,14 @@ $("finishChecklist").onclick=()=>{
   const date=ymd();
   if($("todayTasks").dataset.date!==date){renderToday();return;}
   const {mode,moves,checked,total,saved,finished}=checklistSchedule(date);
-  if(finished){
-    if(syncJob&&syncJob.confirmed<saved.revision)push();
-  }else{
+  if(!finished){
     clearTimeout(noteSaveTimer);
     S.notes[date]=$("todayNote").value;
     const record=day(date),now=Date.now();
     record.rollover={mode,briefTasks:briefTasksFor(date),moves};
     record.checklist={finishedAt:now,revision:Math.max(now,(Number(S.updated)||0)+1),checked,total};
     delete $("carryMode").dataset.edited;
-    save({immediate:true});renderPlanTasks(date,$("todayTasks"));
+    save();renderPlanTasks(date,$("todayTasks"));
   }
   renderChecklistAction();
 };
@@ -1795,7 +1486,7 @@ function renderToday(){
     clearTimeout(noteSaveTimer);noteSaveTimer=setTimeout(save,800);
     renderChecklistAction();
   };
-  renderBrief();renderLogi();
+  renderLogi();
 }
 function renderLogi(){const box=$("logiList");box.innerHTML="";LOGI.forEach((x,i)=>{const done=!!S.logi[i];const el=document.createElement("label");el.className="task"+(done?" done":"");el.innerHTML='<input type="checkbox" '+(done?"checked":"")+"><span></span>";el.querySelector("span").textContent=x;el.querySelector("input").onchange=e=>{S.logi[i]=e.target.checked;save();el.classList.toggle("done",e.target.checked);};box.appendChild(el);});}
 
@@ -1854,7 +1545,7 @@ function rvGrade(g){
   RV.q.shift();if(g===0)RV.q.splice(Math.min(3,RV.q.length),0,id);
   RV.flipped=false;RV.ans=null;RV.perm=null;save();updateBadge();renderRv();
 }
-function endReview(){if(!RV)return;if(RV.n>0)save({immediate:true});$("revPlay").classList.add("hidden");$("revDone").classList.remove("hidden");
+function endReview(){if(!RV)return;if(RV.n>0)save();$("revPlay").classList.add("hidden");$("revDone").classList.remove("hidden");
   $("rvDoneScore").textContent=RV.n+" reviews · "+(RV.n?Math.round(RV.ok/RV.n*100):0)+"% recalled";
   const left=totalDue();$("rvDoneNote").textContent=left?left+" still due today. Come back to them later today.":"Everything due today is done. Tomorrow's load is shown on the forecast.";RV=null;}
 
@@ -1978,7 +1669,7 @@ function finishSession(force){
   let score=0;sess.list.forEach((q,i)=>{if(sess.ans[i]===q.a)score++;});
   const n=sess.list.length,pct=Math.round(score/n*100),mins=Math.round((Date.now()-sess.start)/60000);
   if(sess.mode==="block"){S.scores.push({d:ymd(),src:"Trainer: "+sess.label.replace("Timed block · ",""),pct,n});S.scores.sort((a,b)=>a.d<b.d?-1:1);}
-  save({immediate:true});
+  save();
   $("qQuiz").classList.add("hidden");$("qResult").classList.remove("hidden");
   $("qScore").textContent="Score: "+score+" / "+n+" ("+pct+"%)"+(sess.mode==="block"?" · "+mins+" min":"");
   $("qScoreNote").textContent=pct>=75?"Solid. Your misses are already in Review, so they will come back today.":pct>=60?"Workable. Each miss below is now an error-log line and a review due today.":"This block found a gap, which is its job. Do the misses in Review tonight, then protect sleep.";
@@ -2385,7 +2076,7 @@ function recordCaseCompletion(pct,harmful,missed,r){
   r.best=Math.max(r.best,pct);r.runs++;r.harm=harm>0;r.last=ymd();r.hist=(r.hist||[]).concat([[ymd(),pct,harm]]).slice(-10);S.ccs[ccsCur.title]=r;
   harmful.forEach(h=>S.errors.unshift({d:ymd(),topic:"emerg",rule:"CCS "+(ccsCur.title.split(" — ")[1]||ccsCur.title)+": avoid “"+h+"”"}));
   missed.forEach(f=>{const rule="CCS "+(ccsCur.title.split(" — ")[1]||ccsCur.title)+(ccsCur.dynamic?" · ":" final orders: ")+f;if(!S.errors.some(e=>e.rule===rule))S.errors.unshift({d:ymd(),topic:"acm",rule});});
-  day().ccs++;save({immediate:true});
+  day().ccs++;save();
 }
 function backToCases(){clearInterval(ccsInt);acuteRun=null;$("ccsPlay").classList.add("hidden");$("ccsList").classList.remove("hidden");renderCaseButtons();}
 
@@ -2528,8 +2219,8 @@ function previewRestore(text){
       return Object.keys(x.qh).length+" questions, "+x.rlog.length+" review grades, "+Object.keys(x.visualPractice).length+" 3D answers, "+Object.values(x.ccs).reduce((n,r)=>n+(Number(r.runs)||0),0)+" CCS runs; saved "+stamp;
     };
     const current=counts(S),incoming=counts(next);
-    ask("Replace current progress ("+current+") with this backup ("+incoming+")? "+(db?"The restored progress will sync to the connected repository.":""),()=>{
-      S=next;save({immediate:true});$("bkMsg").textContent="Progress restored.";$("impBox").classList.add("hidden");rerender();
+    ask("Replace current progress ("+current+") with this backup ("+incoming+")?",()=>{
+      S=next;save();$("bkMsg").textContent="Progress restored.";$("impBox").classList.add("hidden");rerender();
     });
   }catch(e){$("bkMsg").textContent="Choose a valid Step 3 trainer progress backup.";}
 }
@@ -2538,7 +2229,7 @@ async function restoreProgressFile(input){
   try{previewRestore(await file.text());}catch(e){$("bkMsg").textContent="The backup could not be read.";}
 }
 function importState(){previewRestore($("impText").value);}
-function askReset(){ask("Erase all progress in this trainer on every device?",()=>{S=blank();save();rerender();$("bkMsg").textContent="Progress reset.";});}
+function askReset(){ask("Erase this trainer’s saved progress from this browser?",()=>{S=blank();save();rerender();$("bkMsg").textContent="Progress reset.";});}
 
 // ===================== KEYBOARD =====================
 document.addEventListener("keydown",e=>{
@@ -2616,7 +2307,7 @@ function renderDecisionCase(){
     b.onclick=()=>{
       if(decisionChoice!==null)return;
       decisionChoice=i;const ok=i===q.a;
-      record(QIDX[q.id],ok);grade(q.id,ok?2:0,true,false);save({immediate:true});updateBadge();renderDecisionCase();
+      record(QIDX[q.id],ok);grade(q.id,ok?2:0,true,false);save();updateBadge();renderDecisionCase();
     };
     choices.append(b);
   });
@@ -2639,7 +2330,7 @@ renderDecisionCase();
 
 // ===================== INIT =====================
 mergeContent([practiceBank]);
-fillErrSelects();renderCaseButtons();renderToday();updateBadge();initSync();
+fillErrSelects();renderCaseButtons();renderToday();updateBadge();
 function openStudyLocation() {
   const [fragment, model] = location.hash.slice(1).split("/");
   if (fragment === "clinical-practice") { startClinicalPractice(false); return; }
