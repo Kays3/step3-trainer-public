@@ -13,7 +13,6 @@ Learners, educators and developers are welcome to contribute. You can use, adapt
 
 ```sh
 node --test scripts/test*.cjs
-python3 -B -m unittest discover -s scripts -p 'test_*.py'
 ```
 
 Submit work you can share under the project’s MIT license. Include the source and reuse terms for any new artwork.

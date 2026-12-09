@@ -6,7 +6,7 @@
 .study-header img { aspect-ratio:3/1; object-fit:cover; }
 @media(min-width:850px){
   .wrap { display:grid; grid-template-columns:10.5rem minmax(0,1fr); gap:0 1.1rem; align-items:start; }
-  .wrap > section,.wrap > #syncLine { grid-column:2; min-width:0; }
+  .wrap > section,.wrap > #storageNotice { grid-column:2; min-width:0; }
   #tabs { grid-column:1; grid-row:1 / span 3; position:sticky; top:.5rem; display:flex; flex-direction:column; gap:.15rem; margin:0; padding:.35rem; border:1px solid var(--line); border-radius:.6rem; background:var(--card); }
   #tabs .tab { flex:none; text-align:left; padding:.42rem .65rem; border-color:transparent; }
 }
