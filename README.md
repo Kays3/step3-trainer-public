@@ -4,6 +4,14 @@
 
 An independent study tool for people preparing for USMLE Step 3. Practice a clinical decision, inspect its consequences in a simulated case, and revisit missed concepts through spaced review.
 
+## Version 2.0
+
+[Clinical drills](https://kays3.github.io/step3-trainer-public/clinical-drills/) · [Exam practice](https://kays3.github.io/step3-trainer-public/exam-practice/) · [High yield](https://kays3.github.io/step3-trainer-public/high-yield/) · [Research abstracts](https://kays3.github.io/step3-trainer-public/abstracts/) · [Drug ads](https://kays3.github.io/step3-trainer-public/drug-ads/) · [My mistakes](https://kays3.github.io/step3-trainer-public/error-log/)
+
+Choose a drill by topic, run a 20-question timed block, or practice five high-yield decisions at a time. Each linked retry reopens its study, ad or ROC graph. The exam practice sets draw from the trainer's original question bank. They contain no official forms.
+
+The header follows the device theme until you choose Day mode or Night mode. Pause waves freezes the scene. Reduced motion uses still art. Both scenes work offline.
+
 ## Long QT and review timing
 
 Open **3D Lab → Long QT & torsades**. Try **Treat the patient**, then compare the four lessons on medications, electrolytes, heart rate and inherited susceptibility. Freeze or replay the simulated ECG to compare traces. Orders advance a scripted case. The waveform and timing are illustrative and cannot predict a patient's response. Clinical references appear under the model.
@@ -38,7 +46,7 @@ Progress and notes stay in your browser. Clearing browser storage can erase them
 
 ## Artwork
 
-The reef-window illustration comes from the Clinical Practice page and was made with OpenAI image generation. The copy bundled here is available under this project’s MIT license. [Original artwork and provenance](https://github.com/Kays3/Kays3.github.io/blob/master/docs/clinical-practice-art.md)
+The daytime reef illustration with a sleeping cat is a variation of the Clinical Practice artwork. The night scene uses the original *Astra* twilight seascape, created with GPT Image for the H. pylori presentation, with animated water. Both scenes are distributed under this project’s MIT license. [Original artwork and provenance](https://github.com/Kays3/Kays3.github.io/blob/master/docs/clinical-practice-art.md)
 
 ## License
 

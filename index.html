@@ -129,6 +129,166 @@ a{color:var(--coffee)}
   #tabs .tab{min-width:0;padding:8px 3px}
 }
 @media(max-width:640px){.tabs{position:static}}
+#glucosePlot{width:100%;max-width:780px;background:var(--inset);border-radius:8px}#curveControls label{display:inline-grid;gap:3px;margin:6px 16px 6px 0}
+.drill-heading{margin:0 0 .75rem;font:600 1.55rem Georgia,serif;color:var(--espresso)}
+.drill-layout{display:grid;grid-template-columns:minmax(10rem,13rem) minmax(0,1fr);gap:1rem;align-items:start}
+#drillNav{display:grid;gap:.35rem}
+#drillNav a{display:block;padding:.6rem .75rem;border:1px solid var(--line);border-radius:8px;background:var(--card);text-decoration:none;color:var(--espresso);font-weight:600;line-height:1.3}
+#drillNav small{display:block;font-weight:400;font-size:.75rem;margin-bottom:.18rem}
+#drillNav a[aria-current]{background:var(--espresso);color:var(--cream)}
+.drill-layout>.card{min-width:0;scroll-margin-top:8rem}
+.drill-layout>.card[hidden]{display:none}
+@media(max-width:760px){.drill-layout{grid-template-columns:minmax(0,1fr)}#drillNav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+body:has(#tab-ads:not(.hidden)) .wrap{max-width:1460px}
+body:has(#adRun:not([hidden])):has(#tab-ads:not(.hidden)) header{display:none}
+#tab-ads [hidden]{display:none!important}
+#adMenu{max-width:840px;margin:auto}
+#adSets button{display:block;width:100%;text-align:left;margin-top:14px;padding:16px}
+#adRun,#adDialog{background:white;color:#142533;font:16px/1.48 system-ui,sans-serif;border:1px solid #bcced7}
+.adBar,.adControls{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:10px;background:#07496d;color:white}
+.adBar strong{margin-right:auto}
+#adClock{font-variant-numeric:tabular-nums;margin-right:10px}
+.adBar button,.adControls button,#adQuestion button{border:1px solid #125578;border-radius:5px;cursor:pointer;padding:8px 11px;background:#edf6fa;color:#063c59;font-weight:650}
+#tab-ads button:disabled{opacity:.5;cursor:default}
+.adSplit{display:grid;grid-template-columns:1fr 1fr;height:clamp(480px,calc(100dvh - 205px),1000px)}
+#adLeft,#adScroll{overflow:auto;overscroll-behavior:contain;padding:clamp(12px,2vw,32px)}
+#adLeft{border-right:1px solid #bacad1}
+.adNotice{background:#edf3f8;border:1px solid #7892a2;padding:9px 12px}
+#adQuestion .adChoice{display:flex;align-items:center;border-bottom:1px solid #c4d5df;padding:9px 0}
+.adChoice label{flex:1;cursor:pointer;padding:7px}
+.adChoice:has(:checked){background:#eff8ff}
+#adQuestion .adChoice button{background:none;border:none;text-decoration:line-through}
+.adChoice:has([aria-pressed=true]) label{text-decoration:line-through;color:#72818c}
+#adQuestion .adSubmit{background:#075777;color:white;margin:15px 5px 0 0}
+#adToolsBox{padding:10px;background:#f1f5f7}
+#adToolsBox input{width:105px}
+#adToolsBox textarea{min-height:45px;height:48px}
+#adDock,#adLeft{min-width:0;min-height:0}
+#adReader{display:flex;flex-direction:column;height:100%}
+.adControls{background:#fff;color:#183847;border-bottom:1px solid #cbdce4}
+.adControls button{background:#ffdf85;color:#202a32}
+#adFull{background:#af3438;color:white}
+#adDialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0}
+#adDialog::backdrop{background:#102634bd}
+#adScroll{flex:1;background:#edf1f4;padding:12px}
+#adPaper{background:white;margin:auto;max-width:74em;padding:1.1em;font-size:15px;line-height:1.45;box-shadow:0 3px 12px #1032421a}
+#adPaper .adBrand{background:linear-gradient(120deg,var(--brand),#19384c);color:white;padding:1.3em;letter-spacing:.02em}
+.adBrand strong{display:block;font:700 2.1em Georgia;letter-spacing:.07em}
+#adPaper h3{color:var(--brand);font-size:1.18em;margin:.9em 0 .4em}
+#adPaper table{width:100%;font:inherit;border-collapse:collapse}
+#adPaper th,#adPaper td{font:inherit;text-align:center;border:1px solid #bbc9d2;padding:.32em}
+#adPaper th{background:var(--brand);color:white;font-weight:bold}
+#adPaper .adWarn{padding:.8em;border:2px solid var(--brand)}
+#adPaper svg{width:100%;display:block}
+@media(max-width:760px){
+ .adSplit{display:block;height:auto}
+ #adDock{height:68dvh;border-top:2px solid #075777}
+ #adLeft{max-height:60dvh;overscroll-behavior:auto}
+ #adScroll{overscroll-behavior:auto}
+ .adBar button,.adControls button{padding:7px;font-size:13px}
+}
+body:has(#tab-abstracts:not(.hidden)) .wrap{max-width:1500px}
+body:has(#tab-abstracts:not(.hidden) #absRun:not([hidden])) header{display:none}
+#tab-abstracts [hidden]{display:none!important}
+#absMenu{max-width:840px;margin:auto}
+#absSets button{display:block;text-align:left;width:100%;margin-top:12px;padding:16px}
+#absRun{background:white;color:#102234;font:16px/1.5 system-ui,sans-serif;border:1px solid #bcced7}
+#absPosition{margin-right:auto}
+#absSplit{display:grid;grid-template-columns:1fr 1fr;height:clamp(440px,calc(100dvh - 240px),960px)}
+#absPaper,#absQuestions{min-width:0;overflow:auto;padding:clamp(12px,2vw,30px);scroll-padding-top:10px}
+#absPaper{border-right:5px solid #d3d9dc}
+#absPaper h3{font:700 1.05em system-ui;text-decoration:underline;color:inherit}
+#absPaper table{border-collapse:collapse;width:100%;font-size:.92em}
+#absPaper td,#absPaper th{border:1px solid #9baab6;padding:.45em;text-align:left;overflow-wrap:anywhere}
+#absPaper th{background:#edf3f8}
+#absQuestions article{padding:12px 8px;margin:16px 0;border-bottom:1px solid #bcced7}
+#absQuestions article.current{outline:2px dotted #346280}
+#absQuestions .absChoices{border:1px solid #07496d;border-bottom-width:5px;margin:12px 0}
+.absChoices div{display:flex;align-items:center}
+.absChoices label{flex:1;cursor:pointer;padding:11px}
+.absChoices div:has(:checked){background:#e4f4ff}
+.absChoices button{background:none;border:none;cursor:pointer;text-decoration:line-through;padding:12px;color:#51677b}
+.absChoices div:has([aria-pressed=true]) label{text-decoration:line-through;color:#657581}
+#absQuestions .btn{background:#085479;color:white}
+#absRun button:disabled{opacity:.55;cursor:default}
+#absToolsBox{padding:8px;background:#edf3f8}
+#absToolsBox input{width:95px}
+#absNotes{height:44px;min-height:44px}
+#absSplit mark{background:#ffeb53;color:#111}
+@media(max-width:760px){
+ #absSplit{display:block;height:auto}
+ #absPaper{height:42dvh;border-right:0;border-bottom:4px solid #bcced7}
+ #absQuestions{height:53dvh}
+ #absPaper table{font-size:13px;table-layout:fixed}
+ #absRun .adBar button{padding:6px}
+}
+#rocCompare{scroll-margin-top:170px}
+.pairGrid{display:grid;grid-template-columns:1fr 1.12fr;gap:20px;align-items:start}
+.pairGrid>div{min-width:0}
+#pairGraph,.pairGrid input{width:100%;accent-color:var(--success)}
+.pairGrid label{display:block;margin:10px 0 4px;font-size:14px;font-weight:600}
+#pairMode,#pairScenario{max-width:100%}
+#pairLegend{text-align:center;white-space:pre-wrap}
+#pairLogic{color:#143349}
+#rocCompare table{width:100%;font-size:14px;text-align:center}
+#rocCompare caption{font-size:13px;text-align:left;margin:6px 0}
+#pairChoices button:disabled{opacity:1;cursor:default}
+@media(max-width:700px){
+ .pairGrid{display:flex;flex-direction:column-reverse;gap:4px}
+ .pairGrid>div{width:100%}
+ #rocCompare table{font-size:12px;table-layout:fixed}
+ #rocCompare td,#rocCompare th{padding:4px 1px;overflow-wrap:anywhere}
+}
+#vectorGallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0}
+#vectorGallery button{position:relative;overflow:hidden;cursor:pointer;background:var(--inset);border:2px solid var(--line);border-radius:14px;text-align:left;padding:0 0 12px;color:var(--ink);font:inherit}
+#vectorGallery button:hover,#vectorGallery button:focus-visible{border-color:var(--coffee)}
+#vectorGallery button[data-match=yes]{border-color:var(--success)}
+#vectorGallery button[data-match=yes]::after{content:"✓";position:absolute;right:7px;top:7px;color:white;background:var(--success);padding:3px 8px;border-radius:50%}
+#vectorGallery svg{display:block;width:100%;margin-bottom:8px}
+#vectorGallery strong,#vectorGallery span{display:block;padding:1px 10px;line-height:1.35}
+#vectorGallery span{font-size:13px}
+#vectorGallery .vSway{transform-origin:150px 204px;animation:vGrass 4.3s ease-in-out infinite alternate}
+#vectorGallery .vReach{transform-origin:-18px 75px;animation:vQuest 2.6s ease-in-out infinite alternate}
+#vectorGallery .vHover{animation:vHover 5.2s ease-in-out infinite}
+#vectorGallery .vBeat{animation:vWingBeat .13s ease-in-out infinite alternate}
+#vectorGallery .vBeatBack{animation:vWingBeat .13s -.06s ease-in-out infinite alternate-reverse}
+#vectorGallery .vRipple{transform-origin:137px 181px;animation:vWater 3s linear infinite}
+#vectorGallery :is(.vSway,.vReach,.vHover,.vBeat,.vBeatBack,.vRipple){animation-play-state:var(--vector-motion,running)}
+@keyframes vGrass{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes vQuest{0%,15%{transform:rotate(-10deg)}65%{transform:rotate(7deg)}100%{transform:rotate(3deg)}}
+@keyframes vHover{0%,100%{transform:translate(0,0)}25%{transform:translate(9px,-6px)}55%{transform:translate(-6px,8px)}80%{transform:translate(-10px,-3px)}}
+@keyframes vWingBeat{from{transform:rotate(-10deg) scaleY(1)}to{transform:rotate(14deg) scaleY(.42)}}
+@keyframes vWater{from{transform:scale(.4);opacity:.95}to{transform:scale(1.65);opacity:0}}
+@media(max-width:520px){#vectorGallery{gap:6px}#vectorGallery span{font-size:12px;padding:1px 6px}}
+
+#tabs{max-height:calc(100dvh - 1rem);overflow:auto}
+.study-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.65rem;margin:.9rem 0}
+.study-choices button{background:var(--inset);color:var(--ink);border:1px solid var(--line);border-radius:12px;text-align:left;padding:.9rem;cursor:pointer;font:inherit}
+.study-choices button:hover,.study-choices button:focus-visible{border-color:#247067;box-shadow:inset 0 0 0 1px #247067}
+.study-choices strong,.study-choices span{display:block}
+.study-choices span{font-size:.87rem;line-height:1.4;margin-top:.25rem}
+#tab-skills svg{max-width:100%}
+#tab-skills .card,#rocCompare{overflow-wrap:anywhere;overflow-x:auto}
+#tab-skills [hidden],#rocCompare [hidden]{display:none!important}
+#absSets,#examSets,#gapSets{display:grid;gap:.6rem;margin-top:1rem}
+#gapSets button,#examSets button{text-align:left}
+#tab-skills .adNotice{color:#143349}
+.reef-scene{position:relative;overflow:hidden}
+.reef-scene i{pointer-events:none;position:absolute;display:block}
+.reef-motion{position:absolute;inset:0 0 auto;width:100%;height:45%;pointer-events:none}
+
+.scene-controls{display:flex;flex-wrap:wrap;gap:.5rem}
+.scene-controls button{padding:.45rem .7rem;background:transparent;color:inherit;border:1px solid currentColor;border-radius:1rem;cursor:pointer}
+.study-header #astra img{aspect-ratio:3/1;object-fit:cover;object-position:center 64%}
+.study-header .reef-scene img,.study-header #astra img{display:block}
+body.night{color-scheme:dark;--paper:#091529;--inset:#10243f;--card:#152d49;--sand:#244364;--line:#355576;--border:#6081a3;--ink:#edf4ff;--muted:#bdd0e5;--coffee:#ffcc94;--espresso:#ffe5be;--caramel:#ffd09b;--success:#82dfc3;--success-bg:#113934;--danger:#ffa299;--danger-bg:#4b2432;--warning-bg:#443219}
+.night header{background:#07172f;border-color:#df9a63}
+.night .btn:not(.ghost),.night .tab.active,.night #drillNav a[aria-current],.night .navgrid button.sel{color:#10243f}
+.night .wrap a:not(.tab):not([aria-current]){color:#99dcff}
+.night #absRun,.night #adRun,.night #adDialog,.night #pairGraph,.night #glucosePlot{color-scheme:light;--card:white;--inset:#edf3f8;--ink:#132637;--muted:#395772;--coffee:#744734;--sand:#f4ead9;--espresso:#503327;background:#fff;color:#132637}
+.night #absRun .btn:not(.ghost),.night #adRun .btn:not(.ghost){color:#fff}
+.night #absRun a,.night #adRun a{color:#14547a!important}
+@media(max-width:600px){.study-header #astra img{aspect-ratio:2.6/1}}
 </style>
 <link rel="stylesheet" href="assets/visual-lab.css?v=3">
 <link rel="stylesheet" href="assets/study-pages.css">
@@ -138,17 +298,28 @@ a{color:var(--coffee)}
   <div class="study-header">
     <div class="study-header__title">
       <a class="study-return" href="https://kays3.github.io/education/lessons/medicine/">← Education</a>
-      <h1>Step 3 Trainer</h1>
+      <h1>Step 3 Trainer 2.0</h1>
       <p>Independent study tool. No affiliation with or endorsement by USMLE, NBME or FSMB. For education only. Simulations cannot guide patient care or predict exam results.</p>
       <a class="study-return" href="https://github.com/Kays3/step3-trainer-public/releases/latest/download/Step3-Offline.zip">Download for Windows or Mac (ZIP)</a>
+      <div class="scene-controls"><button id="themeSwitch" type="button">Night mode</button>
+      <button id="seaSwitch" type="button">Pause waves</button></div>
     </div>
-    <img src="assets/reef-study.webp" width="2172" height="724" alt="Illustrated study desk with a microscope and notebook overlooking an Okinawan reef.">
+    <div class="reef-scene">
+      <img src="assets/reef-study.webp" width="2172" height="724" alt="A black cat sleeps on an indigo cushion. An open laptop shows a terminal beside a pencil and notebook on the reef-facing desk. A pink tissue slide rests on the microscope stage.">
+      <canvas class="reef-motion" aria-hidden="true"></canvas>
+    </div>
+    <div id="astra" hidden><img id="nightPainting" alt="Astra, a sailing ship beneath a crescent moon over a twilight sea."></div>
   </div>
 </header>
 <div class="wrap">
 <label class="study-picker" for="study-section">Study section<select id="study-section"></select></label>
 <nav class="tabs" id="tabs" aria-label="Study sections">
   <a class="tab active" href="#today" data-t="today" data-path="">Start here</a>
+  <a class="tab" href="#skills" data-t="skills" data-path="clinical-drills">Clinical drills</a>
+  <a class="tab" href="#exam" data-t="exam" data-path="exam-practice">Exam practice</a>
+  <a class="tab" href="#gaps" data-t="gaps" data-path="high-yield">High yield</a>
+  <a class="tab" href="#abstracts" data-t="abstracts" data-path="abstracts">Research abstracts</a>
+  <a class="tab" href="#ads" data-t="ads" data-path="drug-ads">Drug ads</a>
   <a class="tab" href="#rev" data-t="rev" data-path="review">Review <span class="badge" id="dueBadge">0</span></a>
   <a class="tab" href="#qs" data-t="qs" data-path="questions">Questions</a>
   <a class="tab" href="#ccs" data-t="ccs" data-path="ccs">CCS</a>
@@ -157,7 +328,7 @@ a{color:var(--coffee)}
   <a class="tab" href="#lab" data-t="lab" data-path="roc">ROC &amp; 2×2</a>
   <a class="tab" href="#decisions" data-t="decisions" data-path="ethics">Ethics &amp; safety</a>
   <a class="tab" href="#insurance" data-t="insurance" data-path="insurance">Insurance</a>
-  <a class="tab" href="#log" data-t="log" data-path="error-log">Error log</a>
+  <a class="tab" href="#log" data-t="log" data-path="error-log">My mistakes</a>
   <a class="tab" href="#form" data-t="form" data-path="formulas">Formulas</a>
 </nav>
 <p id="storageNotice" role="status" hidden>Browser storage is unavailable. Download a progress backup before leaving.</p>
@@ -166,6 +337,13 @@ a{color:var(--coffee)}
   <div class="card">
     <h2>Start practice</h2>
     <button class="btn green" id="continueSet" hidden onclick="go(sess.section)">Resume questions</button>
+<div class="study-choices"><button onclick="go('skills')"><strong>Clinical drills</strong><span>Insulin, vectors, pediatrics, neurology, bladder and epidemiology</span></button>
+<button onclick="go('exam')"><strong>Exam practice</strong><span>Timed Day 1 and Day 2 blocks or a short systems set</span></button>
+<button onclick="go('gaps')"><strong>High yield</strong><span>TOP_GUPS · 30 questions in six topics</span></button>
+<button onclick="go('abstracts')"><strong>Research abstracts</strong><span>Interpret a study and answer linked questions</span></button>
+<button onclick="go('ads')"><strong>Drug ads</strong><span>Check claims against trial and safety data</span></button>
+<button onclick="go('lab')"><strong>ROC & 2×2</strong><span>Compare curves, change thresholds and predict false alarms</span></button>
+</div>
     <div class="prep-grid">
       <section><h3>Day 1 · Foundations</h3>
         <p>Biostatistics, ethics and safety</p>
@@ -294,6 +472,277 @@ a{color:var(--coffee)}
 </section>
 
 <!-- ================= QUESTIONS ================= -->
+<section id="tab-abstracts" class="hidden">
+  <div class="card" id="absMenu">
+    <h2>Abstracts</h2>
+    <p>Read one study and answer three linked questions. Check the endpoint, comparison group and follow-up period before calculating.</p>
+    <label><input type="checkbox" id="absTimed"> Timed block · 4:30 per study. The timer continues across tabs and submits at zero.</label>
+    <p class="small">Untimed practice lets you reveal each answer and lock your choice. Submit the set to save your score. All studies and data are fictional.</p>
+    <div id="absSets"></div>
+  </div>
+  <div id="absRun" hidden>
+    <div class="adBar">
+      <strong id="absPosition"></strong><b id="absClock"></b>
+      <button id="absPrev">← Previous</button><button id="absNext">Next →</button>
+      <button id="absClear">Clear highlights</button><button id="absTools">Notes &amp; calculator</button>
+      <button id="absExit">Exit set</button>
+    </div>
+    <div id="absToolsBox" hidden>
+      <textarea id="absNotes" aria-label="Abstract notes" placeholder="Scratch notes for this study"></textarea>
+      <input id="absA" aria-label="First number" type="number" step="any">
+      <select id="absOp" aria-label="Operation"><option>−</option><option>+</option><option>×</option><option>÷</option></select>
+      <input id="absB" aria-label="Second number" type="number" step="any">
+      <button id="absCalc" class="btn sm">=</button> <output id="absOut"></output>
+    </div>
+    <div id="absSplit">
+      <article id="absPaper" tabindex="0" aria-label="Study abstract"></article>
+      <div id="absQuestions" tabindex="0" aria-label="Linked questions"></div>
+    </div>
+  </div>
+</section>
+<section id="tab-ads" class="hidden">
+  <div id="adMenu" class="card">
+    <h2>Drug Ad Format</h2>
+    <p>Scan the claim and graph on page 1, then check the safety information on page 2. Use the same ad for every item in a set. You can mark questions and cross out choices before submitting.</p>
+    <p class="small">Original practice · All products, patients and trial results are fictional. These exercises are for evidence appraisal only.</p>
+    <label><input id="adTimed" type="checkbox" checked> Timed practice · 90 seconds per item, shared across the set. The clock continues in other tabs and submits at zero.</label>
+    <div id="adSets"></div>
+  </div>
+  <div id="adRun" hidden>
+    <div class="adBar">
+      <strong id="adTitle"></strong><b id="adClock"></b>
+      <button id="adPrev">← Previous</button><button id="adNext">Next →</button>
+      <button id="adTools">Notes &amp; calculator</button><button id="adExit">Exit set</button>
+    </div>
+    <div id="adToolsBox" hidden>
+      <textarea id="adNotes" placeholder="Scratch notes for this set" aria-label="Scratch notes"></textarea>
+      <input id="adA" aria-label="First number" type="number" step="any">
+      <select id="adOp" aria-label="Operation"><option>−</option><option>+</option><option>×</option><option>÷</option></select>
+      <input id="adB" aria-label="Second number" type="number" step="any">
+      <button id="adCalc" class="btn sm">=</button> <output id="adOut"></output>
+    </div>
+    <div class="adSplit">
+      <div id="adLeft">
+        <div id="adStem"></div><div id="adQuestion"></div>
+      </div>
+      <div id="adDock">
+        <div id="adReader">
+          <div class="adControls">
+            <button id="adPage"></button><button id="adFull">View full screen</button>
+            <button id="adMinus" aria-label="Zoom out">−</button><span id="adZoom">100%</span><button id="adPlus" aria-label="Zoom in">+</button>
+          </div>
+          <div id="adScroll" tabindex="0" aria-label="Advertisement"><div id="adPaper"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <dialog id="adDialog" aria-label="Expanded drug advertisement"></dialog>
+</section>
+<section id="tab-skills" class="hidden">
+<h2 class="drill-heading">Clinical drills</h2>
+<div class="drill-layout">
+<nav id="drillNav" aria-label="Clinical drill topics">
+  <a href="#glucose-drill" aria-current="true"><small>Endocrinology</small>Glucose &amp; insulin</a>
+  <a href="#vector-drill"><small>Infectious disease</small>Tick vs mosquito</a>
+  <a href="#peds-drill"><small>Pediatrics</small>Fatigue &amp; lab patterns</a>
+  <a href="#antiseizure"><small>Neurology</small>Antiseizure medications</a>
+  <a href="#bladder-drill"><small>Autonomic pharmacology</small>Urinary incontinence</a>
+  <a href="#stratification"><small>Epidemiology</small>Effect modification vs confounding</a>
+  <a href="#missed-drill"><small>Personal review</small>My missed concepts</a>
+</nav>
+<div id="glucose-drill" class="card"><h2>Daily glucose and insulin</h2><p>Compare three meals at 08:00, 13:00 and 19:00. Predict which change raises glucose between meals and which mainly raises the post-meal peak.</p>
+<div id="curveControls"><label>Background insulin<select id="basalType"><option value="glargine">Glargine U-100 · long</option><option value="nph">NPH · intermediate</option><option value="degludec">Degludec · ultra-long</option></select></label><label>08:00 basal injection<select id="basal"><option value="1">Usual</option><option value="0">Missed</option></select></label><label>Lunch formulation<select id="mealType"><option value="rapid">Lispro / aspart · rapid</option><option value="regular">Regular U-100 · short</option></select></label><label>Lunch injection timing<select id="bolus"><option value="-0.5">30 minutes before</option><option selected value="0">With meal</option><option value="1">One hour late</option><option value="none">Missed</option></select></label><label>Lunch<select id="lunch"><option value="1">Eaten</option><option value="0">Skipped</option></select></label></div>
+<svg id="glucosePlot" viewBox="0 0 600 180" role="img" aria-label="Simulated glucose, usual-day reference and relative insulin activity across 24 hours"></svg>
+<p id="insulinProfile"></p><details><summary>Prediction exercise</summary><p>Keep lunch and the injection time fixed. Which formulation has the later peak? Then skip lunch while keeping the injection. Check when glucose falls. For basal insulin, compare the afternoon NPH peak with the flatter glargine profile.</p></details><p class="small">The usual-day reference uses glargine and rapid mealtime insulin. Breakfast and dinner always use rapid insulin. Earlier basal injections contribute residual activity. Timing is approximate and the model uses subcutaneous insulin. <a href="https://www.niddk.nih.gov/health-information/diabetes/overview/insulin-medicines-treatments">Insulin classes and timing</a> · <a href="https://www.usmle.org/exam-resources/step-3-materials/step-3-exam-content">USMLE Step 3 content scope</a></p><p id="curveResult" aria-live="polite"></p><p class="small">Solid brown = glucose in mg/dL. Dashed gray = usual-day glucose. Teal = relative insulin activity on a separate scale. Illustrative curves for practice only. <a href="https://diabetesjournals.org/care/article/doi/10.2337/dci26-0122/172498/">ADA/EASD consensus</a></p></div>
+<div hidden class="card" id="antiseizure">
+<h2>Antiseizure medication simulator</h2>
+<p>Select a medication, predict what will change, then apply it to the same stimulus.</p>
+<div class="row">
+  <label>Medication <select id="asmDrug"></select></label>
+  <label>Input <select id="asmInput"><option value="rapid">Rapid stimulation</option><option value="slow">Slow stimulation</option></select></label>
+</div>
+<p id="asmQuestion"></p>
+<label>My prediction <select id="asmPrediction"></select></label>
+<button class="btn" type="button" id="asmApply">Apply medication</button>
+<p class="small" id="asmMeasure"></p>
+<svg id="asmTrace" viewBox="0 0 500 100" role="img" aria-labelledby="asmMeasure" style="width:100%;max-width:680px;display:block">
+  <g fill="currentColor" font-size="14"><text x="4" y="32">Baseline</text><text x="4" y="78">After drug</text></g>
+  <path id="asmBaseline" fill="none" stroke="#675d53" stroke-width="2"/>
+  <path id="asmTreated" fill="none" stroke="#147571" stroke-width="2.5"/>
+</svg>
+<p id="asmResult" role="status"></p>
+<section aria-labelledby="asmPatientTitle">
+  <h3 id="asmPatientTitle">Patient course</h3>
+  <p id="asmPatient"></p>
+  <label>Follow-up scenario <select id="asmCourse"><option value="response">Treatment response</option><option value="persistent">Persistent seizures</option><option value="reaction">Possible adverse effect</option></select></label>
+  <button type="button" class="btn" id="asmFollow" disabled>Reassess patient</button>
+  <div aria-live="polite"><p id="asmExam"></p></div>
+  <details id="asmDebrief" hidden><summary>What should you assess or do next?</summary><p id="asmAction"></p></details>
+  <p class="small">Illustrative patient courses. The stimulation rate controls the neuron trace. <a id="asmLabel">Drug prescribing information</a>.</p>
+</section>
+<p class="small">Schematic events over equal time intervals. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4852797/">Mechanisms of antiseizure drugs</a>.</p>
+</div>
+<div id="vector-drill" hidden class="card">
+  <h2>Tick or mosquito?</h2>
+  <p>Start with the North Carolina case. Decide which finding best separates the two possibilities before you choose the vector.</p>
+  <div id="vectorSets" class="row"></div>
+  <div class="row"><button class="btn ghost" id="vectorMix">Shuffle all 9</button><button class="btn ghost" id="vectorRetry">Retry misses</button></div>
+  <h3>Same fever, different clue</h3>
+  <p class="small">Unscored practice · Fever and headache stay constant. Change the other findings and predict the route of infection.</p>
+  <label for="vectorScene">Case</label>
+  <select id="vectorScene" style="max-width:100%">
+    <option>Outdoor worker in North Carolina</option><option>Older adult in Illinois</option>
+    <option>Hiker in Arkansas</option><option>Traveler returning from the Caribbean</option>
+  </select>
+  <p id="vectorClues" class="adNotice" style="color:#143349"></p>
+  <div class="row"><span class="small" style="flex:1">Choose an illustration · Enlarged views</span><button id="vectorPause" type="button" class="btn sm ghost">Pause motion</button></div>
+  <div id="vectorGallery">
+    <button type="button" id="vectorTick" aria-label="Tick">
+      <svg viewBox="0 0 300 204" aria-hidden="true">
+        <defs>
+          <linearGradient id="vMeadow" x2=".7" y2="1"><stop stop-color="#ffefc9"/><stop offset="1" stop-color="#a5ba88"/></linearGradient>
+          <radialGradient id="vRust" cx=".33" cy=".29" r=".76"><stop stop-color="#ffbe7a"/><stop offset=".54" stop-color="#b05630"/><stop offset=".88" stop-color="#80351e"/><stop offset="1" stop-color="#522920"/></radialGradient>
+          <linearGradient id="vShell" x2=".6" y2="1"><stop stop-color="#99715a"/><stop offset=".35" stop-color="#503225"/><stop offset="1" stop-color="#241e1a"/></linearGradient>
+          <g id="vTickSide" fill="none" stroke="#41271a" stroke-linecap="round" stroke-linejoin="round">
+            <g class="vReach">
+              <path d="M-18 75L-39 60L-46 40L-64 24L-72 15" stroke-width="6"/>
+              <path d="M-20 73L-38 59L-45 39L-63 23L-71 14" stroke="#b87945" stroke-width="2" stroke-dasharray="12 5"/>
+              <path d="M-71 16l-6-3m6 3l-2-7" stroke-width="2"/>
+            </g>
+            <path d="M-22 85L-52 74L-74 78L-91 63L-97 54 M-24 97L-52 105L-65 121L-86 122L-96 116 M-22 107L-44 127L-52 148L-71 157L-80 153" stroke-width="6"/>
+            <path d="M-22 84L-52 73L-74 77L-91 62L-97 53 M-24 96L-52 104L-65 120L-86 121L-96 115 M-22 106L-44 126L-52 147L-71 156L-80 152" stroke="#b47b4c" stroke-width="2" stroke-dasharray="13 6"/>
+          </g>
+        </defs>
+        <rect width="300" height="204" fill="url(#vMeadow)"/>
+        <g fill="#fffbdc" opacity=".47"><circle cx="42" cy="40" r="26"/><circle cx="263" cy="77" r="16"/><circle cx="238" cy="22" r="7"/></g>
+        <path fill="#839b60" d="M0 204V66Q48 163 106 204M215 204Q250 111 300 90Q255 150 251 204"/>
+        <g class="vSway">
+          <path fill="#577344" d="M85 212Q122 147 145 47Q193 113 222 212"/>
+          <path fill="#9eb755" d="M12 208Q147 102 297 86Q155 140 110 208"/>
+          <path stroke="#e1e595" fill="none" stroke-width="2" d="M63 205Q156 128 285 89M148 56L159 202"/>
+          <g transform="translate(150 18) rotate(-6 0 94)">
+            <ellipse fill="#39200f" opacity=".22" cy="108" rx="38" ry="51"/>
+            <use href="#vTickSide"/><use href="#vTickSide" transform="scale(-1 1)"/>
+            <path fill="url(#vRust)" stroke="#49281c" stroke-width="2" d="M0 51C-21 51-37 78-39 109C-43 164 43 164 39 109C37 78 21 51 0 51"/>
+            <path d="M-29 101Q-32 127-16 136M29 101Q32 127 16 136M-11 110L-10 122M11 110L10 122" stroke="#612b19" stroke-width="2.5" opacity=".65" fill="none"/>
+            <path d="M-9 57L-8 40L-4 46L0 34L4 46L8 40L9 57" fill="#603721" stroke="#382016" stroke-width="2"/>
+            <path d="M-27 73Q-22 51 0 52Q22 51 27 73Q24 93 0 99Q-24 93-27 73" fill="url(#vShell)" stroke="#42241b" stroke-width="2"/>
+            <path d="M-18 69Q-16 60-7 59M-18 76Q-11 88 0 90" fill="none" stroke="#e7b48b" opacity=".53" stroke-linecap="round" stroke-width="3"/>
+          </g>
+        </g>
+      </svg>
+      <strong>Tick</strong><span>Adult · 8 legs, no wings</span><span>Reaches from vegetation</span>
+    </button>
+    <button type="button" id="vectorMosquito" aria-label="Mosquito">
+      <svg viewBox="0 0 300 204" aria-hidden="true">
+        <defs>
+          <linearGradient id="vPond" x2=".2" y2="1"><stop stop-color="#fbefd6"/><stop offset=".65" stop-color="#b8deda"/><stop offset="1" stop-color="#6eb5af"/></linearGradient>
+          <linearGradient id="vWing" x2=".1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#7fb2ba" stop-opacity=".45"/></linearGradient>
+          <g id="vVeins" fill="none" stroke="#486a73">
+            <path d="M0 0Q83 -68 108 -44Q117 -20 0 0" fill="url(#vWing)" stroke-width="1.5"/>
+            <path d="M0 0Q51 -29 108 -44M12 -4Q70 -17 99 -32M70 -33L82 -47M48 -15L63 -29M67 -21L85 -19" opacity=".7"/>
+          </g>
+        </defs>
+        <rect width="300" height="204" fill="url(#vPond)"/>
+        <circle cx="247" cy="40" r="28" fill="#fffbe7" opacity=".7"/>
+        <path d="M0 171Q75 164 164 173T300 167V204H0" fill="#448f93" opacity=".48"/>
+        <g stroke="#d3f1e6" fill="none"><path d="M18 187H90M183 181H272M95 197H208"/><ellipse class="vRipple" cx="137" cy="181" rx="42" ry="5"/></g>
+        <g class="vHover">
+          <g transform="translate(128 89)">
+            <g stroke="#303c41" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" fill="none">
+              <path d="M-6 6L-41 17L-61 57L-83 61M0 5L11 30L74 55L99 52M6 4L46 -3L102 18L128 11" opacity=".65"/>
+              <path d="M-9 4L-26 26L-35 63L-56 72M-2 8L30 37L38 66L59 76M5 5L57 13L100 48L127 43"/>
+              <path stroke="#fff7dd" d="M-28 35l-2 7M33 47l2 7M67 21l6 5M-48 31l-4 8M30 38l9 3M61 3l8 3"/>
+            </g>
+            <g transform="rotate(-15) scale(.82)"><g class="vBeatBack"><use href="#vVeins"/></g></g>
+            <g transform="rotate(-10)">
+              <path fill="#463433" d="M3 -5Q34 -2 68 -7Q92 -10 97 -4Q84 7 4 5Z"/>
+              <path d="M19 -4V5M31 -4V5M43 -5V4M55 -6V3M67 -7V2M79 -8V0" stroke="#f5d79f" stroke-width="3"/>
+            </g>
+            <g class="vBeat"><use href="#vVeins"/></g>
+            <ellipse rx="17" ry="13" fill="#383137" transform="rotate(-23)"/>
+            <path d="M-12 -4Q-3 -14 8 -9M-8 0Q1 -7 12 -5" stroke="#d9b479" stroke-width="2" fill="none"/>
+            <path d="M-26 7L-96 38M-23 2L-49 -17L-63 -19M-25 3L-56 -6M-26 6L-56 11" stroke="#382f2c" fill="none" stroke-width="1.7"/>
+            <circle cx="-22" cy="5" r="8.5" fill="#332a27"/><circle cx="-24" cy="3" r="5.5" fill="#496968"/><circle cx="-26" cy="1" r="2" fill="#d6f2dc"/>
+          </g>
+        </g>
+      </svg>
+      <strong>Mosquito</strong><span>Adult · 6 legs, 2 wings</span><span>Flies to a host</span>
+    </button>
+  </div>
+
+  <div id="vectorReason" aria-live="polite"></div>
+  <details><summary>Why the spinal fluid can mislead you</summary>
+    <p>Both RMSF and West Nile can cause fever, confusion and lymphocytes in the CSF. In the North Carolina case, weigh the distribution of petechiae and the very low platelets together. With West Nile, tremor or acute flaccid weakness would be stronger clues.</p>
+    <p>Shock with petechiae is an emergency. If RMSF and meningococcal infection are both plausible, begin resuscitation and cover both promptly. Doxycycline alone does not provide appropriate meningococcal coverage.</p>
+  </details>
+  <details><summary>CDC clinical references</summary>
+    <p>Illustration references · <a href="https://www.cdc.gov/ticks/about/index.html">Tick behavior</a> · <a href="https://www.cdc.gov/mosquitoes/about/index.html">Mosquito anatomy</a></p>
+    <p>Ticks · <a href="https://www.cdc.gov/mmwr/volumes/65/rr/rr6502a1.htm">RMSF and ehrlichiosis</a> · <a href="https://www.cdc.gov/lyme/signs-symptoms/">Lyme</a> · <a href="https://www.cdc.gov/babesiosis/hcp/clinical-overview/index.html">Babesiosis</a></p>
+    <p>Mosquitoes · <a href="https://www.cdc.gov/west-nile-virus/hcp/clinical-signs/index.html">West Nile</a> · <a href="https://www.cdc.gov/dengue/hcp/clinical-care/">Dengue</a> · <a href="https://www.cdc.gov/chikungunya/hcp/clinical-signs/">Chikungunya</a> · <a href="https://www.cdc.gov/malaria/php/surveillance/diagnosis-treatment-quick-reference.html">Malaria</a></p>
+  </details>
+</div>
+<div id="peds-drill" hidden class="card">
+  <h2>Pediatrics · The tired child</h2>
+  <p>Start with the medication history. Before choosing an answer, explain how sodium, potassium and glucose fit together.</p>
+  <div class="row">
+    <button class="btn green" id="pedStart">Steroid exposure · 3 Q</button>
+    <button class="btn" id="pedCompare">Adrenal disorders &amp; vomiting · 3 Q</button>
+    <button class="btn" id="pedOther">GI, diabetes &amp; kidney · 3 Q</button>
+  </div>
+  <div class="row"><button class="btn ghost" id="pedMixed">Mixed practice · 9 Q</button><button class="btn ghost" id="pedRetry">Retry misses</button></div>
+  <h3>Change the findings</h3>
+  <p class="small">Choose a presentation. Predict the mechanism, then reveal the comparison. These examples are unscored.</p>
+  <label>Presentation <select id="pedScene">
+    <option>Child after repeated steroid courses</option><option>Child with salt craving and darker gums</option>
+    <option>Newborn with poor feeding and dehydration</option><option>Young infant with forceful nonbilious vomiting</option>
+  </select></label>
+  <div id="pedLabs" class="explain" aria-live="polite"></div>
+  <details id="pedReveal"><summary>Check my reasoning</summary><p id="pedReason"></p></details>
+  <details><summary>Clinical references</summary>
+    <p><a href="https://cps.ca/en/documents/position/adrenal-suppression" target="_blank" rel="noopener">Canadian Paediatric Society · Adrenal suppression</a></p>
+    <p>Royal Children’s Hospital guidelines</p>
+    <ul id="pedSources"></ul>
+  </details>
+</div>
+<div id="bladder-drill" hidden class="card"><h2>Autonomic pharmacology and urinary incontinence</h2><p>Practice receptor actions, adverse effects and the choice between treating urgency and evaluating retention.</p><button class="btn" id="pharmQuiz">Pharmacology cases</button> <button class="btn" id="bladderQuiz">Incontinence cases</button><p class="small"><a href="https://www.niddk.nih.gov/health-information/urologic-diseases/bladder-control-problems/treatment">NIDDK bladder control treatments</a> · <a href="https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=bethanechol">Bethanechol prescribing information</a> · <a href="https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=pyridostigmine">Pyridostigmine prescribing information</a></p></div>
+<div id="missed-drill" hidden class="card"><h2>From my error log</h2><p id="errorSetSize"></p><button class="btn" id="errorQuiz">Practice my missed concepts</button><details><summary>Recall exercise</summary><p>For the next entry, name the decisive finding and the action it changes. Then reveal your saved rule.</p><button class="btn sm" id="nextRule">Next entry</button> <button class="btn sm" id="revealRule">Reveal rule</button><p id="recallPrompt"></p><p id="recallAnswer" hidden></p></details></div>
+  <div hidden class="card" id="stratification">
+    <h2>Effect modification vs confounding</h2>
+    <label>Simulated cohort <select id="stratCase"><option value="severity">Treatment and readmission</option><option value="age">Aspirin and Reye syndrome</option></select></label>
+    <p id="stratStory"></p>
+    <p><label for="stratMix" id="stratMixLabel"></label> <input type="range" id="stratMix" min="10" max="90" step="10"> <output id="stratPercent" for="stratMix"></output></p>
+    <p id="stratCrude"></p>
+    <details id="stratSplit"><summary>Stratify the cohort</summary>
+      <table style="width:100%;font-size:.88rem;text-align:left"><caption>Events / people in each group</caption><thead><tr><th>Stratum</th><th>Exposed</th><th>Unexposed</th><th>RR</th></tr></thead><tbody id="stratRows"></tbody></table>
+      <p id="stratAdjusted"></p>
+    </details>
+    <p>On the risk-ratio scale, which pattern does this cohort show?</p>
+    <label>My interpretation <select id="stratGuess"><option value="">Choose a pattern</option><option value="c">Confounding alone</option><option value="m">Effect modification alone</option><option value="b">Both</option><option value="n">Neither</option></select></label>
+    <button id="stratCheck" type="button" class="btn">Check reasoning</button>
+    <p id="stratFeedback" role="status"></p>
+    <p class="small">These illustrative counts are constructed to isolate the patterns. In study data, assess uncertainty and the causal role of the stratifying variable. <a href="https://www.cdc.gov/field-epi-manual/php/chapters/analyze-interpret-data.html">CDC Field Epidemiology Manual</a>.</p>
+  </div>
+</div>
+</section>
+
+<section id="tab-exam" class="hidden"><div class="card">
+<h2>Exam practice · Original NBME-style questions</h2>
+<p>Choose a timed block or work through a short set with feedback. Blocks prioritize unseen questions, then weaker topics. Review explanations after submitting.</p>
+<p class="small">Independent practice with original questions. No official NBME forms, recalled items or score predictions.</p>
+<div id="examSets">
+<button class="btn" onclick="examBlock('day1')">Day 1 · Foundations, evidence and ethics · 20 questions / 30 min</button>
+<button class="btn" onclick="examBlock('day2')">Day 2 · Management and prevention · 20 questions / 30 min</button>
+<button class="btn ghost" onclick="openDrill(shuffle(systemsSet),'Systems practice')">Health systems and safety · 5 questions</button>
+<button class="btn ghost" onclick="go('abstracts')">Research abstracts</button>
+<button class="btn ghost" onclick="go('ads')">Drug advertisements</button>
+<button class="btn ghost" onclick="go('ccs')">CCS cases</button>
+</div></div></section>
+<section id="tab-gaps" class="hidden"><div class="card">
+<h2>High yield · TOP_GUPS</h2><p>Practice five decisions per topic. Answer before opening the explanation and source. The counts show questions answered correctly at least once.</p>
+<button class="btn" onclick="openDrill(pick(topGups,10),'High yield')">10 mixed questions</button>
+<button class="btn ghost" onclick="go('log')">My mistakes</button>
+<div id="gapSets"></div></div></section>
 <section id="tab-qs" class="hidden">
   <div class="card" id="qHome">
     <h2>Question bank</h2>
@@ -568,6 +1017,45 @@ a{color:var(--coffee)}
 
 <!-- ================= LAB ================= -->
 <section id="tab-lab" class="hidden">
+  <div id="rocCompare" class="card">
+    <h2>Compare two ROC curves</h2>
+    <p class="small">Original practice · Simulated data. Predict the answer, then move the guide to test your reasoning.</p>
+    <div class="row">
+      <select id="pairScenario" aria-label="ROC scenario"></select>
+      <button class="btn sm ghost" id="pairReset">Reset guide</button>
+      <button class="btn sm" id="pairNext">Next scenario →</button>
+    </div>
+    <div class="pairGrid">
+      <div>
+        <p id="pairStem"></p>
+        <div id="pairChoices"></div>
+        <div id="pairFeedback" class="explain" role="status" hidden></div>
+      </div>
+      <div>
+        <svg id="pairGraph" viewBox="0 0 400 325" role="img" aria-label="ROC comparison"></svg>
+        <div id="pairLegend" class="small"></div>
+        <label for="pairMode">Hold constant</label>
+        <select id="pairMode"><option value="fpr">False-positive rate · vertical</option><option value="sens">Sensitivity · horizontal</option></select>
+        <label for="pairTarget" id="pairTargetLabel"></label>
+        <input type="range" min="0" max="100" id="pairTarget">
+        <label for="pairPrev">Simulated prevalence · <output id="pairPrevVal"></output></label>
+        <input type="range" min="1" max="99" id="pairPrev">
+      </div>
+    </div>
+    <details id="pairReadout"><summary>Show live comparison and patient counts</summary>
+    <p id="pairLogic" class="adNotice" aria-live="polite"></p>
+    <table><caption>Expected results per 10,000 people · counts rounded</caption>
+      <thead><tr><th>Test</th><th>Sensitivity</th><th>Specificity</th><th>True +</th><th>False +</th><th>PPV</th></tr></thead>
+      <tbody id="pairTable"></tbody>
+    </table>
+    </details>
+    <details><summary>How to read a crossing</summary>
+      <p><b>Same false-positive rate?</b> Move vertically. Higher catches more cases. A 10% false-positive rate means 10 of every 100 people without disease test positive.</p>
+      <p><b>Same sensitivity?</b> Move horizontally. Farther left means fewer false alarms. Specificity equals 100% minus the false-positive rate.</p>
+      <p><b>Which is more accurate?</b> Choose the region that matters first. At a fixed FPR in the same population, higher sensitivity also increases the fraction classified correctly. Overall accuracy depends on prevalence and the selected thresholds. The slider changes the target rate and each test may need a different cutoff.</p>
+      <p>With fixed conditional test performance, prevalence shifts predictive values while the curves stay in place. AUC measures discrimination across thresholds. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2698108/" target="_blank" rel="noopener">Review of ROC interpretation</a></p>
+    </details>
+  </div>
   <div class="card" id="rocLab">
     <h2>ROC threshold explorer</h2>
     <p>In 10,000 simulated patients, a higher score suggests disease. A result is positive when the score meets or exceeds your cutoff.</p>
@@ -1180,6 +1668,424 @@ const CCS=[
 
 // ===================== CONTENT INDEX =====================
 const BASEC=CARDS_RAW.map((c,i)=>({id:"c"+i,t:c[0],f:c[1],b:c[2]}));
+const clinicalDrills=[
+  {
+    "id": "drill_agonist",
+    "t": "acm",
+    "s": "After surgery a patient has persistent nonobstructive urinary retention from detrusor atony. Which drug directly activates muscarinic receptors to contract the bladder?",
+    "o": [
+      "Bethanechol",
+      "Tolterodine",
+      "Tamsulosin",
+      "Oxybutynin"
+    ],
+    "a": 0,
+    "e": "Bethanechol stimulates muscarinic receptors. Mechanical obstruction must be excluded."
+  },
+  {
+    "id": "drill_blockade",
+    "t": "acm",
+    "s": "After starting a bladder drug, a patient develops dry mouth, constipation and increasing residual urine. Which action explains the pattern?",
+    "o": [
+      "Increased acetylcholine release",
+      "Muscarinic receptor blockade",
+      "Nicotinic receptor activation",
+      "Alpha-1 blockade"
+    ],
+    "a": 1,
+    "e": "Antimuscarinics reduce secretions, gut motility and detrusor contraction. Worsening emptying warrants reassessment."
+  },
+  {
+    "id": "drill_nicotinic",
+    "t": "acm",
+    "s": "Pyridostigmine improves fatigable weakness but causes diarrhea. Why can one drug produce both effects?",
+    "o": [
+      "It activates beta receptors",
+      "It selectively blocks muscarinic receptors",
+      "It inhibits acetylcholinesterase at both nicotinic and muscarinic synapses",
+      "It binds only skeletal muscle receptors"
+    ],
+    "a": 2,
+    "e": "More acetylcholine supports neuromuscular transmission at nicotinic receptors and increases intestinal activity through muscarinic receptors."
+  },
+  {
+    "id": "drill_stress",
+    "t": "acm",
+    "s": "A woman leaks small amounts when jumping or coughing. She has no urgency or dysuria and empties normally. Which initial treatment fits best?",
+    "o": [
+      "Indwelling catheter",
+      "Bethanechol",
+      "Tolterodine",
+      "Pelvic-floor muscle training"
+    ],
+    "a": 3,
+    "e": "Leakage with increased abdominal pressure suggests stress incontinence. Pelvic-floor training improves support."
+  },
+  {
+    "id": "drill_urge",
+    "t": "acm",
+    "s": "A patient has sudden compelling urgency and leaks before reaching the toilet. Urinalysis is normal and residual volume is low. Which behavioral intervention addresses this pattern?",
+    "o": [
+      "Bladder training with scheduled voiding and urge suppression",
+      "Restrict all daytime fluid",
+      "Intermittent catheterization",
+      "Avoid walking"
+    ],
+    "a": 0,
+    "e": "Urgency preceding leakage suggests urgency incontinence. Bladder training can lengthen the interval between voids."
+  },
+  {
+    "id": "drill_overflow",
+    "t": "acm",
+    "s": "A man with a weak stream leaks continuously. Bladder scan after voiding shows 520 mL. What should be addressed before prescribing an antimuscarinic?",
+    "o": [
+      "Nocturnal fluid intake alone",
+      "Pelvic-floor strength alone",
+      "Retention and its underlying cause",
+      "Empiric treatment for cystitis"
+    ],
+    "a": 2,
+    "e": "A large residual points to incomplete emptying. Evaluate and relieve retention; muscarinic blockade can worsen it."
+  }
+];
+BASEQ.push(...clinicalDrills);
+const vectorGroups=[
+  {key:"source",title:"Identify the vector",items:[
+    ["carolina","emerg","A 21-year-old trail worker in North Carolina has four days of fever and severe headache. He is confused and hypotensive. A rash that began at his ankles now includes petechiae on his palms and soles. Platelets are 46,000/µL and sodium is 132 mEq/L. CSF has 22 cells/µL, mostly lymphocytes, with preserved glucose. Which exposure most likely transmitted the illness?",
+      ["Bite of an infected mosquito","Bite of an infected tick","Ingestion of contaminated water","Contact with rodent urine"],1,
+      "Fever, severe headache and an evolving acral rash with thrombocytopenia suggest Rocky Mountain spotted fever (RMSF).",
+      "Rickettsia rickettsii is tick-borne. Mild lymphocytic CSF inflammation with preserved glucose can occur in RMSF. West Nile virus can cause encephalitis, but the rash distribution and falling platelets favor RMSF. Shock and petechiae also require urgent evaluation and treatment for possible meningococcal disease."],
+    ["neuro","emerg","In August, a 73-year-old in Illinois develops fever, confusion, tremor and new asymmetric flaccid arm weakness with reduced reflexes and preserved sensation. CSF has lymphocytic pleocytosis and normal glucose. There is no rash. Which source best fits this combination?",
+      ["Contaminated food","An infected tick","An infected mosquito","A flea bite"],2,
+      "Summer encephalitis with tremor and acute flaccid weakness suggests neuroinvasive West Nile virus.",
+      "Mosquitoes are the usual vector. Motor weakness with preserved sensation suggests anterior horn involvement. The neurologic pattern carries more weight than the CSF differential alone."],
+    ["hemolysis","acm","After spending the summer on Nantucket, a man with prior splenectomy develops chills, jaundice, anemia and thrombocytopenia. LDH is high and haptoglobin is low. Intraerythrocytic parasites occasionally form tetrads. He has no recent transfusions or overseas travel. Which vector is most likely?",
+      ["Ixodes tick","Anopheles mosquito","Aedes mosquito","Body louse"],0,
+      "Hemolysis with intraerythrocytic tetrads suggests babesiosis.",
+      "Babesia can resemble malaria. Northeastern exposure, a Maltese cross on smear and the risk of severe disease after splenectomy favor babesiosis. Anopheles mosquitoes transmit malaria."]
+  ]},
+  {key:"pattern",title:"Distinguish look-alikes",items:[
+    ["cytopenias","acm","An Arkansas hiker develops fever and headache a week after clearing brush. WBC is 2,100/µL, platelets 71,000/µL and AST 146 U/L. A smear suggests morulae inside monocytes. Which diagnosis fits best?",
+      ["Dengue","Anaplasmosis","Rocky Mountain spotted fever","Ehrlichiosis"],3,
+      "Leukopenia, thrombocytopenia and elevated aminotransferases with monocytic morulae suggest ehrlichiosis.",
+      "Ehrlichia chaffeensis preferentially affects monocytes. Anaplasma typically involves granulocytes. Morulae are a clue, and their absence does not exclude the diagnosis."],
+    ["joints","acm","A traveler returns from a Caribbean outbreak with abrupt fever, diffuse rash and severe bilateral pain and swelling in the wrists, fingers and ankles. Fever resolves, but disabling joint pain persists for weeks. Which infection best explains the course?",
+      ["West Nile virus","Chikungunya","Babesiosis","Dengue"],1,
+      "Severe symmetric polyarthralgia persisting after fever favors chikungunya.",
+      "Both dengue and chikungunya are mosquito-borne. Prolonged joint symptoms favor chikungunya. Bleeding, marked thrombocytopenia or plasma leakage would raise more concern for dengue."],
+    ["expanding","acm","A Connecticut camper develops a painless red patch behind the knee that enlarges over several days to 14 cm without central clearing. Weeks later, unilateral facial weakness develops. Which illness best explains both findings?",
+      ["Chikungunya","West Nile virus","Lyme disease","Rocky Mountain spotted fever"],2,
+      "An expanding erythema migrans lesion followed by facial palsy suggests Lyme disease.",
+      "A bull’s-eye appearance is optional. A single expanding lesion differs from the disseminated macules or petechiae of RMSF. Both infections are tick-borne."]
+  ]},
+  {key:"action",title:"Choose the next step",items:[
+    ["child","obped","A 6-year-old in Tennessee has high fever, severe headache and a new wrist and ankle rash after camping. The clinician strongly suspects RMSF. No tick bite was recalled. Which RMSF-directed treatment is indicated while tests are pending?",
+      ["Start doxycycline now","Wait for convalescent antibody results","Use amoxicillin because of age","Give supportive care alone until petechiae appear"],0,
+      "Start doxycycline immediately for suspected RMSF, including in young children.",
+      "A remembered bite and a fully evolved rash are unnecessary. Early serology can be negative. Delaying treatment increases the risk of severe disease."],
+    ["defervescence","emerg","On day 5 of suspected dengue, a traveler’s fever falls. Severe abdominal pain and persistent vomiting develop. The hematocrit is rising and platelets are falling. Which action is most appropriate?",
+      ["Discharge because the fever has broken","Recommend ibuprofen and routine review","Wait for bleeding before intervening","Admit for close monitoring and carefully guided isotonic fluid therapy"],3,
+      "Dengue can worsen around defervescence. Abdominal pain and persistent vomiting are warning signs.",
+      "A rising hematocrit can reflect plasma leakage. Reassess perfusion, urine output and hematocrit frequently. Avoid NSAIDs because of bleeding risk."],
+    ["traveler","emerg","A patient develops fever, chills and headache after returning from Ghana. There is mild anemia and thrombocytopenia without rash. The fever has no clear periodic pattern. Which evaluation should be prioritized immediately?",
+      ["Wait for a characteristic fever cycle","Obtain urgent thick and thin blood smears for malaria","Order Lyme antibodies alone","Schedule outpatient testing next week"],1,
+      "Fever after travel to a malaria-endemic area requires urgent malaria evaluation.",
+      "Regular fever cycles are unnecessary. If suspicion remains high after a negative smear, repeat microscopy every 12–24 hours for a total of three sets. Do not rely on a single early negative result."]
+  ]}
+];
+for(const group of vectorGroups){
+  group.items=group.items.map(([key,t,s,o,a,rule,why])=>({id:"vector_"+key,t,s,o,a,e:"<b class='rule'>Rule: "+rule+"</b> "+why}));
+  BASEQ.push(...group.items);
+}
+const pediatricCases=[
+  ["axis","A child with inflammatory bowel disease completes a prolonged prednisone course. During a mild illness she becomes weak with low glucose and sodium, normal potassium and low morning cortisol. Which mechanism best explains this combination?",
+    ["Immune destruction of the adrenal cortex","Suppression of hypothalamic and pituitary stimulation of the adrenal cortex","Isolated loss of aldosterone production","Excess endogenous cortisol production","Osmotic diuresis from insulin deficiency"],1,
+    "Prolonged glucocorticoid exposure can suppress the HPA axis.","Negative feedback reduces CRH and ACTH, limiting endogenous cortisol production. Low cortisol can impair free-water excretion and glucose maintenance. Aldosterone is usually preserved, so potassium may stay normal. The exposure and pattern support this diagnosis without proving it."],
+  ["potassium","A child with confirmed glucocorticoid-induced adrenal suppression has low cortisol but normal potassium. Which preserved signal best explains the potassium finding?",
+    ["Pituitary release of ACTH","Increased thyroid hormone production","Renin–angiotensin regulation of aldosterone","Increased pancreatic insulin secretion","Loss of renal sodium reabsorption"],2,
+    "Aldosterone depends mainly on angiotensin II and potassium.","Central suppression reduces ACTH and cortisol. Mineralocorticoid function can remain intact, allowing renal potassium excretion. Normal potassium does not exclude serious cortisol deficiency."],
+  ["crisis","A 6-year-old with documented adrenal suppression develops vomiting during a febrile illness. He is obtunded, with BP 65/38 mm Hg and glucose 39 mg/dL. Airway support and IV access are in place. What should the emergency team do immediately?",
+    ["Await an ACTH stimulation test","Give oral maintenance steroids and observe","Restrict fluids for presumed SIADH","Give stress-dose parenteral hydrocortisone, isotonic fluid resuscitation and IV dextrose","Give fludrocortisone alone"],3,
+    "Suspected adrenal crisis requires immediate hydrocortisone and resuscitation.","Shock and hypoglycemia require urgent correction. Treat the precipitating illness in parallel. Diagnostic sampling must not delay therapy. Vomiting makes oral replacement unreliable."],
+  ["primary","A 12-year-old has months of fatigue, salt craving, weight loss and darkening of the oral mucosa. Sodium is 124 mEq/L, potassium 5.9 mEq/L and morning cortisol is low. Which hormone pattern is most likely?",
+    ["High ACTH and low aldosterone","Low ACTH and preserved aldosterone","Low ACTH and high cortisol","High cortisol and suppressed renin","Normal ACTH and isolated insulin excess"],0,
+    "Hyperpigmentation and hyperkalemia suggest primary adrenal failure.","Loss of cortisol feedback raises ACTH. Concurrent mineralocorticoid deficiency promotes sodium loss and potassium retention. Contrast this with steroid-induced central suppression."],
+  ["infant","A 13-day-old boy has vomiting, poor feeding, weight loss and dehydration. The external genitalia appear typical. Sodium is 119 mEq/L, potassium 6.8 mEq/L and glucose 43 mg/dL. Emergency treatment is underway. Which disorder should be suspected?",
+    ["Pyloric stenosis","Isolated growth hormone deficiency","Salt-wasting congenital adrenal hyperplasia","Central diabetes insipidus","Uncomplicated reflux"],2,
+    "A newborn with salt loss, hyperkalemia and low glucose may have an adrenal crisis.","Classic salt-wasting 21-hydroxylase deficiency impairs cortisol and aldosterone synthesis. Affected boys may have typical external genitalia. Gastric outlet obstruction more often causes hypochloremic alkalosis."],
+  ["pylorus","A 5-week-old has progressively forceful nonbilious vomiting after feeds and wants to feed again immediately. Growth has slowed. Sodium is 132 mEq/L, chloride 86 mEq/L, potassium 3.1 mEq/L and bicarbonate 36 mEq/L. Which mechanism explains the laboratory pattern?",
+    ["Loss of bicarbonate in stool","Gastric acid loss from pyloric obstruction","Accumulation of ketones from insulin deficiency","Renal acid retention from aldosterone deficiency","Free-water loss from diabetes insipidus"],1,
+    "Prolonged gastric losses produce hypochloremic metabolic alkalosis.","Hydrogen and chloride loss raises bicarbonate. Volume depletion contributes to potassium loss. Early pyloric stenosis can present before the classic laboratory pattern develops."],
+  ["bowel","A 10-month-old has sudden bouts of screaming and pallor followed by profound sleepiness. Between episodes the child briefly plays normally. There is vomiting without blood in the stool. After initial stabilization, which study is most appropriate for suspected intussusception?",
+    ["Upper endoscopy","Head CT","Stool culture","Abdominal ultrasound","Gastric emptying scan"],3,
+    "Episodic distress with pallor or lethargy warrants consideration of intussusception.","Ultrasound is the preferred initial study. Bloody stool may be absent early. A normal interval between attacks does not exclude bowel obstruction."],
+  ["dka","A 9-year-old with weight loss, new bedwetting and thirst develops vomiting and deep breathing. Glucose is 380 mg/dL, venous pH 7.18, bicarbonate 10 mEq/L and blood beta-hydroxybutyrate 5 mmol/L. Which process explains the acidosis?",
+    ["Insulin deficiency driving ketone production","Repeated gastric acid loss","Isolated excess water intake","Glucocorticoid withdrawal alone","Respiratory depression"],0,
+    "Hyperglycemia, ketosis and metabolic acidosis identify diabetic ketoacidosis.","The ketone concentration and low pH distinguish DKA from simple hyperglycemia. Deep breathing compensates for metabolic acidosis."],
+  ["renal","A 4-year-old has eyelid swelling on waking, increasing abdominal girth and a 2-kg weight gain. Urine dipstick shows 4+ protein and no blood. Serum albumin is 1.7 g/dL. Which syndrome best explains this presentation?",
+    ["Central adrenal suppression","Salt-wasting adrenal crisis","Diabetic ketoacidosis","Isolated allergic conjunctivitis","Nephrotic syndrome"],4,
+    "Heavy proteinuria, hypoalbuminemia and edema form the nephrotic pattern.","Urinary protein loss reduces serum albumin. The edema and rapid weight gain are consistent with fluid accumulation. Allergy alone cannot explain marked proteinuria."]
+].map(([id,s,o,a,rule,why])=>({id:"peds_"+id,t:"obped",s,o,a,e:"<b class='rule'>Rule: "+rule+"</b> "+why}));
+BASEQ.push(...pediatricCases);
+const topGups=[];
+const gapSources={
+  "bb": "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-and-pediatric-special-circumstances-of-resuscitation/",
+  "apap": "https://www.msdmanuals.com/professional/injuries-poisoning/poisoning/acetaminophen-poisoning",
+  "sal": "https://www.msdmanuals.com/professional/injuries-poisoning/poisoning/aspirin-and-other-salicylate-poisoning",
+  "alc2": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4806829/",
+  "co": "https://www.cdc.gov/carbon-monoxide/hcp/clinical-guidance/",
+  "tox": "https://www.msdmanuals.com/professional/multimedia/table/common-toxic-syndromes",
+  "coc": "https://www.msdmanuals.com/professional/special-subjects/illicit-drugs-and-intoxicants/cocaine",
+  "ser": "https://www.msdmanuals.com/professional/injuries-poisoning/heat-illness/serotonin-syndrome",
+  "wd": "https://www.msdmanuals.com/professional/special-subjects/illicit-drugs-and-intoxicants/alcohol-toxicity-and-withdrawal",
+  "ka": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+  "sep": "https://sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
+  "ana": "https://www.cdc.gov/vaccines/hcp/imz-best-practices/preventing-managing-adverse-reactions.html",
+  "peds": "https://www.cdc.gov/rocky-mountain-spotted-fever/hcp/clinical-care/",
+  "ect": "https://www.aafp.org/afp/2020/0515/p599",
+  "pre": "https://www.aafp.org/afp/2019/1115/p649.pdf#page=1",
+  "eth": "https://code-medical-ethics.ama-assn.org/sites/default/files/2022-08/2.1.1.pdf#page=1",
+  "err2": "https://code-medical-ethics.ama-assn.org/sites/default/files/2022-09/8.6%20Promoting%20Patient%20Safety%20--%20background%20reports.pdf#page=7",
+  "med": "https://psnet.ahrq.gov/primer/deprescribing-patient-safety-strategy",
+  "stat": "https://www.cebm.ox.ac.uk/resources/ebm-tools/number-needed-to-treat-nnt",
+  "ppv": "https://www.ncbi.nlm.nih.gov/books/NBK430867/",
+  "roc": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8831439/",
+  "bias": "https://www.cdc.gov/field-epi-manual/php/chapters/analyze-interpret-data.html"
+};
+const gapExtras=[
+  ["opioid","Slow breathing","After taking an unknown pill, a patient has pinpoint pupils, a strong pulse and four shallow breaths per minute. What comes first?","Assist ventilation and give naloxone","Wait for urine toxicology","Give flumazenil","Start chest compressions despite a definite pulse","Support ventilation immediately and give naloxone for suspected opioid respiratory depression.","Reassess breathing repeatedly. Sedation can recur when naloxone wears off. A positive urine test alone cannot explain shock with normal breathing.","bb"],
+  ["benzo","Mixed sedatives","A long-term alprazolam user is obtunded after a possible mixed overdose. Why avoid empiric flumazenil while supporting the airway?","It can precipitate withdrawal seizures","It prolongs opioid binding","It prevents oxygen delivery","It increases acetaminophen absorption","Dependence or a proconvulsant co-ingestion makes flumazenil hazardous.","Support breathing and check glucose. Reversal may remove seizure protection. Selected isolated procedural oversedation is a different situation.","bb"],
+  ["tca","Wide QRS after ingestion","After an amitriptyline overdose, BP is 80/46 and QRS duration is 152 ms. Which IV treatment targets the conduction defect?","Sodium bicarbonate","Magnesium sulfate","Adenosine","Physostigmine","A wide QRS after tricyclic ingestion suggests fast sodium-channel blockade.","Sodium loading and alkalinization counter cardiotoxicity. Contrast this with long-QT torsades, where magnesium helps prevent recurrence.","bb"],
+  ["beta","Bradycardic shock","After a large metoprolol ingestion, severe myocardial depression persists despite vasopressors. Which metabolic therapy supports contractility?","High-dose insulin with glucose support","Naloxone alone","Activated charcoal alone","Adenosine","Consider high-dose insulin for refractory beta-blocker shock with toxicology support.","Monitor glucose and potassium closely. Glucagon can also help. A positive opiate screen should not distract from the cardiovascular findings.","bb"],
+  ["ccb","Slow pulse and high glucose","A patient in shock after taking a relative’s pills has AV block and glucose of 330 mg/dL. An empty verapamil bottle is found. Which targeted combination fits?","IV calcium and high-dose insulin with glucose monitoring","Atropine and pralidoxime","Bicarbonate and folinic acid","Naloxone and flumazenil","Verapamil toxicity can cause bradycardia, shock and hyperglycemia.","Calcium-channel blockade impairs contractility and insulin release. Use vasopressor support as needed and monitor potassium and glucose during insulin therapy.","bb"],
+  ["apap","Early painkiller ingestion","Two hours after a single immediate-release acetaminophen overdose at a known time, the patient feels well. Results will return quickly. When is the first level usable on the nomogram?","Four hours after ingestion","Immediately at two hours","Only when ALT rises","After 24 hours","Use a level drawn at four hours or later for a single acute ingestion with reliable timing.","Earlier levels may precede peak absorption. If a potentially toxic ingestion cannot be assessed by eight hours, start acetylcysteine while awaiting results. Unknown timing requires a different assessment.","apap"],
+  ["sal","Ringing ears and tachypnea","An alert patient with aspirin poisoning has tinnitus, low PCO₂, low bicarbonate and an elevated anion gap. Kidney function is preserved. What enhances elimination?","IV sodium bicarbonate with potassium monitoring","Urinary acidification","Routine respiratory suppression","N-acetylcysteine","Salicylates cause respiratory alkalosis plus metabolic acidosis. Alkalinize the urine.","A near-normal pH can conceal both processes. Maintain compensatory ventilation and assess urgently for dialysis if neurologic decline, severe acidemia or pulmonary edema develops.","sal"],
+  ["methanol","Blurred vision","Several hours after drinking illicit spirits a patient develops snowy vision and severe anion-gap acidosis. Which drug blocks formation of further toxic metabolites?","Fomepizole","Naloxone","Pyridoxine alone","Atropine","Visual toxicity suggests methanol. Inhibit alcohol dehydrogenase promptly.","Formate damages the visual pathway. Severe acidosis or visual deficits warrant urgent hemodialysis evaluation alongside antidote and supportive care.","alc2"],
+  ["glycol","Crystals and kidney injury","Following a garage exposure a patient develops anion-gap acidosis, hypocalcemia, acute kidney injury and envelope-shaped urinary crystals. Which exposure fits best?","Ethylene glycol","Methanol","Isopropanol","Carbon monoxide","Oxalate crystals and renal injury point toward ethylene glycol.","Start fomepizole for strong suspicion and assess urgently for dialysis. Crystals can be absent. Methanol more often produces visual symptoms.","alc2"],
+  ["co","Shared headache","Three people in a cabin with a faulty heater develop headache and nausea. Conventional SpO₂ is 99%. What should the ED do immediately?","Give 100% oxygen and obtain blood co-oximetry","Wait for cyanosis","Discharge based on SpO₂","Give methylene blue first","A normal conventional pulse oximeter reading can conceal carbon monoxide poisoning.","Carboxyhemoglobin interferes with ordinary oximetry. Give oxygen while testing and assess neurologic, cardiac and pregnancy-related indications for hyperbaric consultation.","co"],
+  ["cholinergic","Wet lungs after spraying","After organophosphate exposure, a farmworker has pinpoint pupils, bronchorrhea, bradycardia and fasciculations. Alongside staff protection, decontamination and ventilation, which antidotes fit?","Atropine and early pralidoxime","Naloxone and glucose","Physostigmine alone","Sodium bicarbonate and calcium","Copious secretions with fasciculations suggest cholinesterase inhibition.","Atropine targets muscarinic bronchial secretions. Pralidoxime can restore enzyme activity before aging and help weakness. Follow ventilation and lung secretions rather than pupil size.","bb"],
+  ["dry","Dilated pupils and delirium","A delirious patient has flushed dry skin, large pupils, urinary retention and quiet bowel sounds after taking a sleep aid. Which syndrome fits?","Anticholinergic toxicity","Sympathomimetic toxicity","Opioid withdrawal","Cholinergic toxicity","Dry skin and impaired bladder and bowel emptying favor antimuscarinic effects.","Stimulant intoxication can also dilate pupils and raise temperature but typically causes sweating. Check an ECG because some antihistamines also impair conduction.","tox"],
+  ["cocaine","Sweating and hypertension","After cocaine use a patient is severely agitated, sweating, tachycardic and hypertensive. Which medication class is first-line for the agitation and sympathetic surge?","Benzodiazepines","Pure beta blockade alone","Cholinesterase inhibitors","Opioid antagonists","Benzodiazepines reduce stimulant-driven agitation and sympathetic activity.","Monitor temperature and ECG, cool hyperthermia and evaluate chest pain for ischemia. Persistent severe hypertension may need a vasodilator.","coc"],
+  ["serotonin","Clonus after a new drug","Hours after adding tramadol to an SSRI, a patient develops diarrhea, fever, inducible ankle clonus and brisk reflexes. Which action fits?","Stop serotonergic agents, give supportive care and benzodiazepines","Continue both drugs and add haloperidol","Give an antipyretic alone","Restart tramadol to prevent withdrawal","Rapid onset with clonus and hyperreflexia suggests serotonin toxicity.","Treat agitation and muscle activity, cool actively when needed and escalate severe hyperthermia to intensive care. Neuroleptic malignant syndrome more often has generalized rigidity and slower onset.","ser"],
+  ["withdraw","Tremor after admission","A daily heavy drinker develops tremor, sweating, tachycardia and visual hallucinations 20 hours after the last drink. Which therapy also reduces withdrawal seizure risk?","Benzodiazepines under monitoring","Antipsychotic monotherapy","Clonidine alone","Naloxone","Treat significant alcohol withdrawal with benzodiazepines and close reassessment.","Give thiamine and address glucose and electrolyte abnormalities. Autonomic symptom relief alone leaves seizure risk untreated.","wd"],
+  ["dka","Insulin timing","An adult with DKA has begun isotonic fluids. Potassium is 2.9 mEq/L and urine output is adequate. What comes before insulin?","Replace potassium and wait until it rises above 3.5 mEq/L","Begin insulin immediately without potassium","Give bicarbonate solely for ketones","Restrict fluids","Correct marked hypokalemia before insulin in adult DKA.","Insulin shifts potassium into cells and can precipitate a dangerous arrhythmia. Continue fluids, monitoring and electrolyte reassessment.","ka"],
+  ["sepsis","Cultures or antibiotics","A patient with suspected infection has hypotension and confusion. Blood cultures can be drawn immediately. How should these be sequenced with antibiotics?","Draw cultures now and give empiric antibiotics immediately","Await positive cultures","Defer antibiotics until CT is read","Wait for a second fever","In suspected septic shock, collect blood cultures promptly without delaying antibiotics.","Resuscitate in parallel and seek the source. A localized uncomplicated infection does not automatically require blood cultures.","sep"],
+  ["pressor","Persistent shock","Despite initial fluid resuscitation for septic shock, MAP is 54 mm Hg. Which vasopressor is first-line?","Norepinephrine","Dopamine in everyone","Phenylephrine in everyone","Dobutamine alone","Norepinephrine is the first-line pressor for septic shock.","An initial MAP goal around 65 mm Hg is common in adults. Reassess perfusion, fluid responsiveness and source control.","sep"],
+  ["anaphylaxis","Wheezing after injection","Minutes after vaccination, a patient develops stridor, wheezing and hypotension without hives. Which drug and route are first-line?","IM epinephrine in the lateral thigh","Oral diphenhydramine","IV steroid alone","Inhaled albuterol alone","Anaphylaxis can occur without a rash. Give IM epinephrine immediately.","Support airway and circulation. Bronchodilators can help wheeze but cannot reverse upper airway swelling and shock.","ana"],
+  ["rmsf","Fever after hiking","A 6-year-old in North Carolina has fever, severe headache, wrist and ankle rash spreading to the palms, and low platelets. What should happen before serology returns?","Start doxycycline","Delay therapy until IgG rises","Choose amoxicillin for age alone","Treat only with acyclovir","Treat suspected Rocky Mountain spotted fever immediately with doxycycline at any age.","A remembered tick bite is unnecessary. Early testing may be negative and delaying treatment increases severe disease risk.","peds"],
+  ["ectopic","Shock in early pregnancy","A pregnant patient with unilateral pelvic pain has BP 76/44, guarding, an empty uterus and extensive intraperitoneal fluid. What accompanies resuscitation?","Emergency gynecologic surgery","Repeat hCG in 48 hours","Outpatient methotrexate","Wait for a discriminatory hCG value","Suspected ruptured ectopic pregnancy with shock requires emergency surgery.","Support circulation and arrange blood products as needed. Serial testing is for a stable patient with uncertain location.","ect"],
+  ["eclampsia","Seizure at 35 weeks","A pregnant patient at 35 weeks has severe hypertension and a new generalized seizure. After immediate airway measures, which plan fits?","Magnesium sulfate, urgent BP control and delivery after stabilization","Observe until term","Magnesium alone until week 40","Delay treatment for a urine protein result","Eclampsia requires seizure treatment, control of severe hypertension and delivery once stable.","Magnesium prevents further seizures. It does not substitute for antihypertensive treatment. Delivery route depends on obstetric factors.","pre"],
+  ["consent","Emergency consent","An unconscious trauma patient needs immediate lifesaving surgery. There is no known directive or available surrogate. What is appropriate?","Proceed under the emergency exception and document why","Wait for written consent","Obtain a court order first","Ask a bystander to sign","Urgency, incapacity and absence of a surrogate permit necessary emergency care.","Inform the patient or surrogate as soon as possible and obtain consent for ongoing decisions. Respect any known applicable refusal.","eth"],
+  ["disclose","Medication error","A patient developed hypoglycemia after receiving someone else’s insulin. Glucose has been corrected. What communication should follow?","Explain what happened, apologize, discuss monitoring and report the event","Wait for a complaint","Report internally but avoid telling the patient","Speculate about which nurse is responsible","Disclose a harmful error promptly and explain the care plan.","Share established facts, acknowledge uncertainty and follow up with findings. Internal safety reporting serves a separate purpose.","err2"],
+  ["medrec","A hospital transfer","A transfer summary conflicts with a patient’s handwritten medication list. Neither includes recent dose changes. The clinic is closed. Which source is most useful immediately?","Contact the dispensing pharmacy for recent fills","Restart the entire old list","Estimate doses from serum levels alone","Wait until Monday","Obtain a current dispensing history and reconcile it with other sources.","A fill cannot establish actual use. Check with caregivers and assess toxicity or withdrawal in parallel, especially with lithium or sedatives.","med"],
+  ["arr","Relative versus absolute","Over one year, stroke risk is 8% in controls and 6% with treatment. How many people need treatment for one year to prevent one stroke?","50","4","13","25","NNT is the reciprocal of the absolute risk reduction.","8% minus 6% is 2 percentage points. Divide 1 by 0.02 to get 50. The relative reduction is 2 divided by 8, or 25%.","stat"],
+  ["ppv","Changing prevalence","The same test with unchanged sensitivity and specificity is used in a much lower-prevalence clinic. What happens to predictive values for this imperfect test?","PPV falls and NPV rises","Both rise","PPV rises and NPV falls","Neither changes","Lower prevalence means fewer true positives relative to false positives.","Picture the same number screened with fewer diseased people. A positive result becomes less convincing and a negative result more reassuring.","ppv"],
+  ["cells","Choose the denominator","In a study of 200 people, a = 36 true positives, b = 24 false positives, c = 4 false negatives and d = 136 true negatives. What fraction of positive tests represent disease?","60%","90%","85%","97%","PPV starts with everyone who tested positive, so use a / (a + b).","36 / 60 = 60%. Sensitivity starts with everyone with disease and gives 36 / 40 = 90%. Specificity is 136 / 160 = 85%.","ppv"],
+  ["roc","Crossing ROC curves","At a false-positive rate of 5%, test A detects 72% of cases and B detects 60%. The curves cross later. What can you conclude?","A is more sensitive at 95% specificity","A has greater total AUC by definition","B has higher specificity at this point","A always has higher PPV in every population","Fix the x-coordinate and compare heights.","One minus specificity is the false-positive rate. At the same x, higher means greater sensitivity. A single comparison cannot rank total area.","roc"],
+  ["bias","An apparent treatment effect","In a cohort, treated patients are younger. Age predicts recovery independently and precedes treatment. The apparent benefit disappears within each age group. What most likely happened?","Confounding by age","Lead-time bias","Recall bias","Effect modification with opposite effects","A baseline factor related to treatment and outcome can distort a crude association.","Similar null effects within age strata suggest confounding. Different treatment effects across strata would instead raise effect modification.","bias"]
+];
+
+const gapGroups=[
+  ["Airway and cardiotoxic drugs","emerg"],
+  ["Ingestions and inhalation","emerg"],
+  ["Toxidromes and withdrawal","psych"],
+  ["Emergency decisions","emerg","emerg","emerg","emerg","obped"],
+  ["Obstetrics, ethics and safety","obped","obped","ethics","safety","safety"],
+  ["Biostatistics and study design","biostat","biostat","biostat","biostat","epi"]
+];
+for(const [i,[key,title,s,answer,b,c,d,rule,why,source]] of gapExtras.entries()){
+  const group=Math.floor(i/5),labels=gapGroups[group];
+  const t=labels[1+i%5]||labels[1];
+  topGups.push({id:"gups_"+key,t,title,s,o:[answer,b,c,d],a:0,rule,why,group,
+    e:"<b class='rule'>"+rule+"</b> "+why+'<br><a target="_blank" rel="noopener" href="'+gapSources[source]+'">Clinical or methods reference</a>'});
+}
+const pairedROC={
+  x:[0,2,5,10,20,30,40,50,60,80,100],
+  a:[0,21,42,54,67,75,80,84,88,94,100],
+  b:[0,8,18,34,58,75,85,93,97,99,100],
+  dominant:[0,37,58,71,81,87,91,95,98,99.5,100]
+};
+function pairedRead(x,y,target){
+  const i=x.findIndex(v=>v>=target);
+  if(i===0)return y[0];
+  return y[i-1]+(target-x[i-1])*(y[i]-y[i-1])/(x[i]-x[i-1]);
+}
+function pairedArea(y){
+  const x=pairedROC.x;
+  return y.reduce((sum,v,i)=>i?sum+(x[i]-x[i-1])*(v+y[i-1])/20000:0,0);
+}
+const pairedCases=[
+  ["flu","Rapid influenza tests","fpr",10,20,
+   "A clinic reports 20% more influenza cases than last year. Two rapid tests take the same time. Which conclusion about the curves is supported?",
+   ["A detects more cases at high false-positive rates.","A produces fewer false positives at 90% sensitivity.","A detects more cases at low false-positive rates.","B produces fewer false positives at 50% sensitivity."],2,
+   "At 10% FPR both tests have 90% specificity. A detects 54% of cases versus 34% for B. Beyond the crossing B is higher. A rise in case count does not establish prevalence."],
+  ["screen","High-sensitivity screening","sens",90,10,
+   "A screening program requires at least 90% sensitivity. Which test meets that goal with fewer false alarms?",
+   ["A, because its curve rises faster near zero","B, because it reaches 90% sensitivity farther left","Either, because the curves cross","Prevalence is required to compare false-positive rates"],1,
+   "Draw a horizontal line at 90% sensitivity. B reaches it at about 46% FPR and A at about 67%. Moving left raises specificity while keeping the detection rate fixed."],
+  ["confirm","Limited follow-up capacity","fpr",5,10,
+   "A clinic can tolerate at most 5 false alarms per 100 unaffected people. Among 100 affected people, how many more true positives can the better test detect at that limit?",
+   ["5 more with B","18 more with A","24 more with A","42 more with B"],2,
+   "Five false alarms per 100 unaffected people means 5% FPR. Read up to both curves. A detects 42 of 100 cases and B detects 18. The difference is 24."],
+  ["tie","Same operating point","fpr",30,25,
+   "Both tests are used in the same population at the interior crossing. What must be true?",
+   ["They use identical numerical score cutoffs.","They have identical sensitivity and specificity there.","Both tests identify exactly the same patients.","They perform equally at every other threshold."],1,
+   "At the crossing, both have 75% sensitivity and 70% specificity. Equal rates allow different individual errors and different score scales."],
+  ["rare","Low-prevalence screening","fpr",10,1,
+   "In 10,000 people with 1% prevalence, test A operates at 10% FPR. Approximately what fraction of its positive results are true positives?",
+   ["1%","10%","54%","5%"],3,
+   "Of 100 affected people, 54 test positive. Of 9,900 unaffected people, 990 test positive. PPV = 54 ÷ (54 + 990) ≈ 5.2%. Change prevalence while keeping the operating point fixed."],
+  ["area","Overall versus local performance","fpr",60,15,
+   "The two AUCs round to the same value at three decimal places. If 60% FPR is allowed, which inference is supported?",
+   ["B has higher sensitivity at this operating point.","The tests must have equal sensitivity here.","A has higher sensitivity because it rises earlier.","AUC is the percentage of patients classified correctly."],0,
+   "At 60% FPR, B detects 97% versus 88% for A. Total area summarizes ranking across thresholds. Similar areas can conceal large differences in a particular region."],
+  ["dominance","A different pair of assays","fpr",20,30,
+   "A new pair of assays produces the curves shown. What can be concluded from these simulated data alone?",
+   ["B is better at low false-positive rates.","The curves cross inside the plot.","A has higher sensitivity at every interior matched FPR.","A is less expensive and improves survival."],2,
+   "A stays above B between the endpoints and therefore has a larger area. ROC curves alone cannot establish cost, survival benefit or statistical significance."]
+].map(([key,title,mode,target,prev,s,o,a,e])=>({id:"roc_pair_"+key,key,title,mode,target,prev,s,o,a,e,t:"biostat"}));
+
+// Original fictional exhibits. Keep these linked items out of standalone question draws.
+// Original simulated studies. Linked items require their exhibit.
+const abstractSets=[
+  {
+    name:"Cirrhosis follow-up",key:"liver",
+    question:"Does a specialist transition program reduce readmission after hospitalization for complications of cirrhosis?",
+    methods:[
+      ["Design","Parallel randomized trial with concealed allocation. Patients and staff knew the assignment. Independent reviewers assessed outcomes without knowing the assignment."],
+      ["Setting","One transplant center with a dedicated 24-hour liver team."],
+      ["Participants","400 adults discharged home after a first admission for decompensated cirrhosis. Patients without reliable telephone access were excluded."],
+      ["Intervention","Daily nurse contact with rapid specialist review for 30 days versus routine discharge instructions. Twenty patients assigned to daily calls declined them."],
+      ["Follow-up","Complete at 90 days. Participants remained in their original groups for analysis. The primary endpoint was at least one unplanned readmission."] ],
+    results:"Each group included 200 participants. The table reports the number of patients with each outcome.",
+    table:[["90-day outcome","Program","Routine care","P value"],["Readmission","40 (20%)","70 (35%)",".001"],["Death","14 (7%)","18 (9%)",".46"],["Unscheduled clinic visit","60 (30%)","40 (20%)",".021"]],
+    note:"Two-sided tests. Death and unscheduled visits were secondary outcomes without adjustment for multiple comparisons.",
+    conclusion:"Assignment to the program reduced 90-day readmission in this population. Its effect on mortality remains uncertain.",
+    items:[
+      ["biostat","A 57-year-old patient meets the eligibility criteria. Using the primary outcome, how many similar patients would need assignment to the program to prevent one readmission over 90 days? (Round up.)",["3","5","6","7","15"],3,"Use the readmission row. Absolute reduction = 0.35 − 0.20 = 0.15. The reciprocal is 6.67. Round up to 7 patients. The 15 is a percentage-point difference."],
+      ["epi","A small community hospital is considering this program. Which feature most directly limits transfer of the results to that hospital?",["Concealed assignment","Specialist coverage around the clock at one transplant center","Independent outcome review","Complete follow-up","Equal group sizes"],1,"Look at Setting. Access to specialists was part of the intervention. Reproducing that service may be difficult elsewhere. Concealment and blinded assessment strengthen internal validity."],
+      ["epi","How did investigators handle the 20 participants who declined calls?",["Excluded them from both arms","Analyzed them with routine care","Retained them in the program arm under intention-to-treat","Matched them to controls after follow-up","Censored them at refusal"],2,"The follow-up paragraph specifies original assignment. Intention-to-treat preserves the randomized comparison and estimates the effect of assigning the program."]
+    ]
+  },
+  {
+    name:"Rapid diagnostic test",key:"test",
+    question:"How accurately does a rapid assay detect infection in adults presenting with fever?",
+    methods:[
+      ["Design","Prospective diagnostic accuracy study in four urgent care clinics."],
+      ["Patients","Consecutive adults with fever of less than 72 hours. All 500 participants received both tests at presentation."],
+      ["Index test","Rapid assay with a threshold set before enrollment. Higher readings favor infection."],
+      ["Reference standard","Independent laboratory testing. Each test was interpreted without knowledge of the other result. No indeterminate tests occurred."]],
+    results:"The reference standard identified infection in 100 participants. Results at the prespecified threshold are shown below.",
+    table:[["Rapid assay","Infection present","Infection absent","Total"],["Positive","90","40","130"],["Negative","10","360","370"],["Total","100","400","500"]],
+    note:"Counts represent participants. Columns show the reference diagnosis.",
+    conclusion:"Both missed infections and false alarms occurred. The investigators did not measure outcomes after treatment.",
+    items:[
+      ["biostat","A patient from this clinic has a positive assay. Based on the table, what is the approximate probability that infection is present?",["20%","69%","80%","90%","97%"],1,"Condition on the positive test row. The positive predictive value is 90 / (90 + 40) = 69%. Dividing by 100 instead gives sensitivity."],
+      ["biostat","A clinician wants to update pretest odds after a positive result. What is the positive likelihood ratio?",["0.11","0.90","2.25","9","36"],3,"Sensitivity is 90/100 and specificity is 360/400. LR+ = sensitivity / (1 − specificity) = 0.90 / 0.10 = 9. Raw counts of true and false positives have different denominators."],
+      ["biostat","Another clinic has a 5% prevalence of infection. Assuming the same sensitivity and specificity, which positive predictive value is expected there?",["5%","18%","32%","69%","90%"],2,"Imagine 1,000 patients. Among 50 infected patients, 45 test positive. Among the other 950, 95 test positive. PPV = 45 / 140 ≈ 32%. Lower prevalence reduces PPV."]
+    ]
+  },
+  {
+    name:"Rehabilitation outcomes",key:"rehab",
+    question:"Does supervised rehabilitation reduce recurrent falls compared with written advice alone?",
+    methods:[
+      ["Design","Multicenter randomized trial with central allocation and blinded outcome assessment."],
+      ["Participants","1,000 adults aged 65 years or older after a fall. Half had impaired mobility at baseline. Randomization was stratified by mobility."],
+      ["Interventions","Twelve weeks of supervised exercise or written advice. Each treatment arm included 250 participants in each mobility stratum."],
+      ["Analysis","All participants completed six months of follow-up. The primary outcome was at least one further fall. A prespecified interaction test compared risk ratios across mobility strata."]],
+    results:"The interaction test gave P = .0006. Risk ratios compare rehabilitation with advice.",
+    table:[["Population","Rehab","Advice","RR (95% CI)"],["Overall","105/500","150/500","0.70 (0.56–0.87)"],["Impaired mobility","50/250","100/250","0.50 (0.37–0.67)"],["Preserved mobility","55/250","50/250","1.10 (0.78–1.55)"]],
+    note:"The rows below Overall describe mutually exclusive baseline subgroups. The null value for a risk ratio is 1.",
+    conclusion:"Fewer participants assigned to rehabilitation fell again overall. The size of this effect varied with baseline mobility.",
+    items:[
+      ["epi","Which interpretation of baseline mobility is best supported?",["It necessarily confounds treatment assignment.","It modifies the treatment effect on the risk-ratio scale.","It is a mediator caused by exercise.","It causes differential loss to follow-up.","It makes randomization impossible."],1,"The prespecified interaction test compares treatment effects directly (P = .0006). Report the stratum-specific effects. Different significance levels within strata alone would not establish interaction."],
+      ["biostat","A 72-year-old woman with preserved mobility asks how certain the study is that her risk will increase. Which response fits the results?",["The risk definitely increases by 10 percentage points.","There is proof of no difference.","The overall estimate applies equally to both groups.","Her subgroup had a significant decrease.","The interval allows either a decrease or an increase."],4,"The preserved mobility interval spans 1. A risk ratio of 1.10 is a 10% relative increase at the point estimate, while 22% versus 20% differs by only 2 percentage points."],
+      ["biostat","In participants with impaired mobility, what was the absolute reduction in six-month risk?",["9 percentage points","10 percentage points","20 percentage points","30 percentage points","50 percentage points"],2,"Within the impaired stratum, risk fell from 100/250 to 50/250. Subtract 20% from 40% to obtain 20 percentage points. The relative reduction is 50%."]
+    ]
+  }
+];
+for(const study of abstractSets){
+  study.items=study.items.map(([t,s,o,a,e],i)=>({id:"abstract_"+study.key+"_"+i,t,s,o,a,e}));
+}
+
+const drugSets=[
+  {
+    name:"Urelva",tag:"Rediscover quieter nights",area:"Urinary symptoms",color:"#075676",
+    patient:"A 68-year-old man with bothersome nocturia, a weak stream and erectile dysfunction brings this ad to his office visit. His prostate is smoothly enlarged. Urinalysis is normal. He takes atorvastatin and uses sublingual nitroglycerin for stable angina about once per month. Blood pressure is 128/76 mm Hg. He asks about taking the higher dose.",
+    claim:"Two doses. One daily routine. See the difference by week 4.",
+    trial:"600 men with symptomatic BPH and erectile dysfunction were randomly assigned to daily treatment or placebo, double blind. The primary endpoint was change in a urinary symptom score at week 12. Positive values indicate relief. Erectile function was not assessed.",
+    metric:"Mean urinary symptom improvement (points)",unit:"Week",x:[0,2,4,8,12],
+    lines:[["Placebo",0,1,1.6,2,2],["Low dose",0,1.5,2,2.5,3],["High dose",0,3,5,5.5,6]],
+    note:"Week 12 difference vs placebo (95% CI) · high dose +4 (+2 to +6), low dose +1 (−1 to +3). No direct comparison between doses was tested.",
+    safety:"This simulated PDE5 inhibitor must not be combined with organic nitrates, even when taken intermittently. Profound hypotension may occur. Assess cardiovascular history and other blood pressure medications.",
+    events:[["Headache",12,4],["Flushing",9,3],["Dizziness",6,2]],arm:"High dose",
+    items:[
+      ["safety","Which response best addresses his request?",
+        ["Try the low dose on days without chest pain.","Start the higher dose because his resting pressure is normal.","Avoid Urelva while he uses nitroglycerin and discuss alternatives.","Replace nitroglycerin with Urelva for exertional symptoms."],2,
+        "Page 2 excludes even occasional nitrate use. Normal resting pressure and a lower dose do not remove the interaction. The ad offers no evidence for treating angina."],
+      ["biostat","Which conclusion does the figure support at week 12?",
+        ["The high dose improved erectile function by six points.","The high dose improved urinary symptoms by four points more than placebo on average.","The high dose was statistically superior to the low dose.","The low dose met a prespecified equivalence margin versus placebo."],1,
+        "Page 1 measures urinary relief. Subtract the placebo change from the high-dose change, 6 − 2 = 4. The interval excludes zero. Neither a dose comparison nor equivalence was established."]
+    ]
+  },
+  {
+    name:"Vascora",tag:"Half the risk. More time for life.",area:"Recurrent stroke",color:"#80364b",
+    patient:"A 63-year-old woman with a prior ischemic stroke asks whether the headline means 50 of every 100 patients avoid another stroke. She resembles patients in the trial and has no bleeding history. She wants to compare benefit and harm over one year.",
+    claim:"50% fewer recurrent strokes over one year",
+    trial:"In a blinded trial, 2,000 adults with a previous ischemic stroke received standard care plus Vascora or placebo in equal groups. All participants completed follow-up. The primary endpoint was first recurrent stroke within 12 months.",
+    metric:"Cumulative stroke risk (%)",unit:"Month",x:[0,3,6,9,12],
+    lines:[["Placebo",0,1,2,3,4],["Vascora",0,0.5,1,1.5,2]],
+    note:"At 12 months, 20 of 1,000 vs 40 of 1,000 had a stroke. Risk ratio 0.50 (95% CI 0.29–0.85). Mortality was not a trial endpoint.",
+    safety:"Active bleeding precludes use in this simulation. The investigators excluded anyone with a recent major bleed. Both groups received the same background care.",
+    events:[["Major bleeding",1.5,0.5],["Bruising",12,7],["Nausea",6,5]],arm:"Vascora",
+    items:[
+      ["biostat","Which statement translates the headline into absolute terms for patients like her?",
+        ["50 fewer strokes per 100 treated.","4 fewer strokes per 100 treated.","2 fewer strokes per 1,000 treated.","20 fewer strokes per 1,000 treated."],3,
+        "Page 1 shows 4% versus 2%. The absolute reduction is 2 percentage points or 20 per 1,000. Dividing 2% by 4% gives the advertised 50% relative reduction."],
+      ["biostat","Using the point estimates, how many patients would need treatment for one year to prevent one recurrent stroke?",
+        ["25","50","100","200"],1,
+        "Use the reciprocal of the absolute risk reduction over the stated period. One divided by 0.02 gives 50. Using the control risk alone gives 25."],
+      ["biostat","How many patients would need treatment for one year for one additional major bleed, using the observed rates?",
+        ["100","67","50","10"],0,
+        "Page 2 shows an excess of 1.5% − 0.5% = 1 percentage point. NNH = 1 / 0.01 = 100. Using the treated rate alone ignores background bleeding."]
+    ]
+  },
+  {
+    name:"Aerivue",tag:"Take a deeper breath",area:"Asthma trial",color:"#116353",
+    patient:"A 42-year-old woman who smokes and has asthma asks whether the advertised add-on therapy will keep her out of the emergency department. She had two urgent visits last year. She is especially interested in the claim about patients younger than 50.",
+    claim:"Better airflow. A promising signal in younger adults.",
+    trial:"A double-blind trial randomized 400 nonsmoking adults with asthma equally to add-on therapy or placebo. The prespecified primary outcome was change in FEV₁ at week 12. All participants were analyzed as assigned.",
+    metric:"Mean FEV₁ gain (mL)",unit:"Week",x:[0,4,8,12],
+    lines:[["Placebo",0,30,40,50],["Aerivue",0,70,110,150]],
+    note:"Week 12 mean difference +100 mL (95% CI +40 to +160). Secondary outcome of any emergency visit, risk ratio 0.82 (95% CI 0.56–1.20).",
+    safety:"Current smokers were excluded. In 20 exploratory subgroup analyses, emergency visits favored treatment under age 50 (P = .04) but not in older adults (P = .38). No multiplicity adjustment was made. Age-by-treatment interaction P = .52.",
+    events:[["Hoarseness",8,4],["Cough",6,4],["Headache",4,5]],arm:"Aerivue",
+    items:[
+      ["biostat","Which statement best answers her question about emergency visits?",
+        ["The study proves an 18% reduction.","The study rules out any benefit.","The estimate is compatible with both fewer and more visits.","The FEV₁ improvement establishes fewer visits."],2,
+        "Page 1 reports an emergency visit risk ratio with a confidence interval crossing 1. Better airflow alone cannot establish fewer emergency visits."],
+      ["epi","What most directly limits application of the results to this patient?",
+        ["Current smokers were excluded.","The trial used a placebo.","Participants were analyzed as assigned.","Both arms included 200 people."],0,
+        "Page 2 shows that her smoking status falls outside the study population. This limits generalizability even if the randomized comparison is internally valid."],
+      ["epi","How should the age-specific claim be interpreted?",
+        ["A significant result in only one group proves effect modification.","The interaction test proves identical effects.","Age confounded the randomized comparison.","The subgroup result is exploratory and age modification remains unproven."],3,
+        "Compare effects across groups using the interaction test. P = .52 gives insufficient evidence of a difference. Multiple unplanned comparisons also increase false-positive risk."]
+    ]
+  }
+];
+drugSets.forEach(set=>{
+  set.items=set.items.map(([t,s,o,a,e],i)=>({id:"drugad_"+set.name+"_"+i,t,s,o,a,e}));
+});
+
+
+const systemsSet=[
+ ["Two wards use different names for the same insulin concentration. Staff rotate across wards. Which change best addresses the source of selection errors?","Standardize labels and order entries across both wards","Add annual arithmetic training","Assign a different color to every shift","Ask patients to remind staff","Standardize the choice at the point of ordering. Training alone leaves conflicting names in place."],
+ ["A discharge team shortens its checklist to speed transfers. Which balancing measure could reveal harm from this change?","Rate of omitted follow-up instructions","Average time to discharge","Number of checklist fields","Number of units using the new list","A balancing measure looks for an unintended consequence. Transfer time is the intended outcome."],
+ ["A lab wants to prevent missed critical results after the covering clinician changes. Which workflow closes the loop?","Require acknowledgment and escalate unconfirmed results to named backup staff","Send an email to a group inbox","Publish a monthly list of delays","Record the time the result was sent","Sending a message cannot establish that a responsible clinician received it."],
+ ["A pump redesign is proposed before rollout. Which approach prospectively identifies how the new workflow might fail?","Failure mode and effects analysis","Root cause analysis of a prior incident","A retrospective case-control study","A patient satisfaction survey","Map the proposed steps and prioritize possible failures before implementation."],
+ ["One unit reports more near misses after introducing confidential reporting. What can be concluded from the count alone?","More events were reported, but underlying risk may be unchanged","Care became less safe","Care became safer","The reporting system prevented all harm","Reporting behavior changes ascertainment. Compare independent safety outcomes and denominators."]
+].map(([s,answer,b,c,d,e],i)=>({id:"systems_v2_"+i,t:"safety",s,o:[answer,b,c,d],a:0,e}));
+BASEQ.push(...systemsSet,...topGups);
 let Q=BASEQ.slice(), C=BASEC.slice(), CASES=CCS.slice();
 // These recall cards enter Review when their corresponding lab question is missed.
 const visualCards=(window.physiologyLessons||[]).flatMap(lesson=>
@@ -1391,6 +2297,13 @@ function go(t,modelId,questionStage,historyMode="push"){
 }
 function rerender(){
   updateBadge();
+  if(curTab==="skills")refreshDrills();
+  if(curTab==="ads")drugAds.refresh();
+  if(curTab==="abstracts")abstracts.refresh();
+  if(curTab==="gaps")$("gapSets").replaceChildren(...gapGroups.map(([name],i)=>{
+    const rows=topGups.filter(q=>q.group===i);
+    return focusButton(name+" · "+rows.filter(q=>S.qh[q.id]?.c).length+"/5",()=>openDrill(shuffle(rows),name));
+  }));
   if(curTab==="today")renderToday();
   if(curTab==="visual")visualLab?.refresh();
   if(curTab==="rev"&&!RV)renderRevHome();
@@ -2250,7 +3163,7 @@ function fillErrSelects(){$("elTopic").innerHTML=Object.keys(TOPICS).map(k=>'<op
 function addErr(){const r=$("elRule").value.trim();if(!r)return;S.errors.unshift({d:ymd(),topic:$("elTopic").value,rule:r});save();$("elRule").value="";renderErrors();}
 function delErr(i){S.errors.splice(i,1);save();renderErrors();}
 function renderErrors(){const f=$("elFilter").value||"all";let h="",n=0;
-  S.errors.forEach((e,i)=>{if(f!=="all"&&e.topic!==f)return;n++;h+='<div class="err"><div><span class="pill">'+esc(TOPICS[e.topic]||e.topic)+'</span><span class="small">'+esc(e.d)+"</span><br>"+esc(e.rule)+'</div><button class="btn sm ghost" onclick="delErr('+i+')">✕</button></div>';});
+  S.errors.forEach((e,i)=>{if(f!=="all"&&e.topic!==f)return;n++;h+='<div class="err"><div><span class="pill">'+esc(TOPICS[e.topic]||e.topic)+'</span><span class="small">'+esc(e.d)+"</span><br>"+esc(e.rule)+'</div>'+(retryAction(e.qid)?'<button class="btn sm" onclick="retryAction(S.errors['+i+'].qid)()">Retry</button>':'')+'<button class="btn sm ghost" onclick="delErr('+i+')">✕</button></div>';});
   $("elList").innerHTML=n?h:'<p class="small">Empty. Misses land here automatically.</p>';$("elCount").textContent=n+" lines";}
 function copyText(t,msgEl,okMsg){navigator.clipboard.writeText(t).then(()=>{if(msgEl)msgEl.textContent=okMsg;}).catch(()=>{if(msgEl)msgEl.textContent="Copy was blocked by the browser.";});}
 function copyErrors(){copyText(S.errors.map(e=>e.d+"\t"+(TOPICS[e.topic]||e.topic)+"\t"+e.rule).join("\n"),$("elCount"),"Copied "+S.errors.length+" lines");}
@@ -2398,6 +3311,708 @@ $("decisionNext").onclick=()=>{
 };
 renderDecisionCase();
 
+function focusButton(label,fn,style="ghost"){
+  const b=document.createElement("button");
+  b.type="button";b.className="btn sm "+style;b.textContent=label;b.onclick=fn;
+  return b;
+}
+const pairLab=(()=>{
+  const select=$("pairScenario"),mode=$("pairMode"),target=$("pairTarget"),prev=$("pairPrev"),graph=$("pairGraph");
+  const pct=n=>Number(n.toFixed(1))+"%";
+  let current;
+  function draw(){
+    const vertical=mode.value==="fpr",limit=Number(target.value),p=Number(prev.value);
+    const x=v=>50+325*v/100,y=v=>275-255*v/100;
+    const tests=[current.key==="dominance"?pairedROC.dominant:pairedROC.a,pairedROC.b];
+    const points=tests.map(series=>{
+      const fpr=vertical?limit:pairedRead(series,pairedROC.x,limit);
+      const se=vertical?pairedRead(pairedROC.x,series,limit):limit;
+      return {fpr,se,tp:p*se,fp:(100-p)*fpr};
+    });
+    let svg='<g fill="currentColor" font-size="13" text-anchor="middle">';
+    for(let n=0;n<=100;n+=20){
+      svg+='<path d="M50 '+y(n)+'H375 M'+x(n)+' 20V275" stroke="currentColor" opacity=".16"/>'+
+        '<text x="'+x(n)+'" y="293">'+n+'%</text><text text-anchor="end" x="44" y="'+(y(n)+4)+'">'+n+'%</text>';
+    }
+    svg+='<text x="210" y="318">False-positive rate (1 − specificity)</text><text transform="translate(12 150) rotate(-90)">Sensitivity</text></g>'+
+      '<path d="M50 20V275H375" stroke="currentColor" fill="none"/><path d="M50 275L375 20" stroke="currentColor" opacity=".35" stroke-dasharray="4 5"/>';
+    svg+='<path stroke="currentColor" stroke-width="1.6" d="'+(vertical?'M'+x(limit)+' 20V275':'M50 '+y(limit)+'H375')+'"/>';
+    tests.forEach((series,i)=>{
+      const color=i?"#c52560":"#087997";
+      svg+='<polyline points="'+series.map((v,j)=>x(pairedROC.x[j])+","+y(v)).join(" ")+'" fill="none" stroke="'+color+'" stroke-width="3.8" stroke-linejoin="round" stroke-dasharray="'+(i?"8 5":"none")+'"/>';
+      svg+='<circle cx="'+x(points[i].fpr)+'" cy="'+y(points[i].se)+'" r="'+(i?4:7)+'" fill="'+color+'" stroke="white" stroke-width="1.5"/>';
+    });
+    graph.innerHTML=svg;
+    $("pairLegend").textContent="A · solid blue · AUC "+pairedArea(tests[0]).toFixed(3)+"     B · dashed pink · AUC "+pairedArea(tests[1]).toFixed(3);
+    $("pairTargetLabel").textContent=(vertical?"False-positive rate":"Sensitivity")+" · "+limit+"%";
+    $("pairPrevVal").value=p+"%";
+    const values=points.map(pt=>vertical?pt.se:pt.fpr);
+    const diff=values[0]-values[1],winner=vertical?diff>0:diff<0;
+    const reading=(vertical?"Read up at ":"Read across at ")+limit+(vertical?"% FPR. Sensitivity":"% sensitivity. FPR")+
+      " is "+pct(values[0])+" for A and "+pct(values[1])+" for B. ";
+    $("pairLogic").textContent=reading+(Math.abs(diff)<1e-7?"Both tests match here.":(winner?"A":"B")+(vertical?" catches more cases for the same false-positive rate.":" gives fewer false positives for the same sensitivity."));
+    graph.setAttribute("aria-label","ROC comparison. "+reading);
+    $("pairTable").innerHTML=points.map(({se,fpr,tp,fp},i)=>'<tr><th>'+("AB"[i])+'</th><td>'+pct(se)+'</td><td>'+pct(100-fpr)+'</td><td>'+Math.round(tp)+'</td><td>'+Math.round(fp)+'</td><td>'+(tp+fp?pct(100*tp/(tp+fp)):"—")+'</td></tr>').join("");
+  }
+  function reset(){
+    mode.value=current.mode;target.value=current.target;prev.value=current.prev;draw();
+  }
+  function load(q){
+    current=q;select.value=q.id;$("pairReadout").open=false;
+    $("pairStem").textContent=q.s;$("pairFeedback").hidden=true;
+    const buttons=q.o.map((option,i)=>{
+      const b=document.createElement("button");
+      b.className="opt";b.textContent="ABCD"[i]+". "+option;
+      b.onclick=()=>{
+        if(b.disabled)return;
+        buttons.forEach(el=>el.disabled=true);
+        buttons[q.a].classList.add("right");
+        if(i!==q.a)b.classList.add("wrong");
+        reset();
+        $("pairReadout").open=true;$("pairFeedback").hidden=false;
+        $("pairFeedback").textContent=(i===q.a?"Correct. ":"Best answer · "+"ABCD"[q.a]+". ")+q.e;
+        record(q,i===q.a);save({immediate:true});
+      };
+      return b;
+    });
+    $("pairChoices").replaceChildren(...buttons);reset();
+  }
+  pairedCases.forEach((q,i)=>select.add(new Option((i+1)+" · "+q.title,q.id)));
+  select.onchange=()=>load(pairedCases[select.selectedIndex]);
+  $("pairNext").onclick=()=>load(pairedCases[(select.selectedIndex+1)%pairedCases.length]);
+  $("pairReset").onclick=reset;
+  target.oninput=prev.oninput=mode.onchange=()=>{$("pairReadout").open=true;draw();};
+  load(pairedCases[0]);
+  return {retry(q){go("lab");load(q);$("rocCompare").scrollIntoView({block:"start"});}};
+})();
+
+function openDrill(rows,label){if(rows.length){go("qs");begin("practice",rows,label);}}
+const stratCases = {
+  severity: {names:["Severe","Mild"],factor:"severe cases", arm:1000, unexposedMix:20, start:80,
+    exposed:[.30,.05], unexposed:[.30,.05],
+    story:"A clinic compares 30-day readmission after two care pathways. Baseline severity influences pathway assignment and readmission risk. The exposed group received the new pathway. Severe cases make up 20% of the comparison group."},
+  age: {names:["Children","Adults"],factor:"children", arm:1000000, unexposedMix:50, start:50,
+    exposed:[.00008,.00001], unexposed:[.00002,.00001],
+    story:"A hypothetical cohort compares Reye syndrome after viral illness with and without aspirin exposure. Half the unexposed group are children. The event rates are invented for practice."}
+};
+function renderStrata(check=false) {
+  const cohort=stratCases[$("stratCase").value];
+  const mix=Number($("stratMix").value);
+  $("stratStory").textContent=cohort.story;
+  $("stratMixLabel").textContent="Share of "+cohort.factor+" among exposed people";
+  $("stratPercent").textContent=mix+"%";
+  let exposedEvents=0, controlEvents=0;
+  $("stratRows").replaceChildren();
+  const ratios=cohort.names.map((name,i)=>{
+    const n=Math.round(cohort.arm*(i ? 100-mix : mix)/100);
+    const m=Math.round(cohort.arm*(i ? 100-cohort.unexposedMix : cohort.unexposedMix)/100);
+    const a=Math.round(n*cohort.exposed[i]), b=Math.round(m*cohort.unexposed[i]);
+    exposedEvents+=a; controlEvents+=b;
+    const rr=(a/n)/(b/m);
+    const row=$("stratRows").insertRow();
+    for (const value of [name,a+" / "+n.toLocaleString(),b+" / "+m.toLocaleString(),rr.toFixed(2)]) row.insertCell().textContent=value;
+    return rr;
+  });
+  const crude=exposedEvents/controlEvents; // Equal-sized exposure groups.
+  const adjusted=(cohort.exposed[0]+cohort.exposed[1])/(cohort.unexposed[0]+cohort.unexposed[1]);
+  $("stratCrude").textContent="Pooled RR = "+crude.toFixed(2)+" ("+exposedEvents+" exposed events versus "+controlEvents+" unexposed events in equally sized groups).";
+  $("stratAdjusted").textContent="Standardized RR = "+adjusted.toFixed(2)+". This compares risks after giving each stratum 50% weight in both groups.";
+  $("stratFeedback").textContent="";
+  if (!check) return;
+  const guess=$("stratGuess").value;
+  if (!guess) { $("stratFeedback").textContent="Choose a pattern first."; return; }
+  $("stratSplit").open=true;
+  const modified=Math.abs(ratios[0]-ratios[1])>1e-8;
+  const confounded=mix!==cohort.unexposedMix;
+  const key=modified ? (confounded?"b":"m") : (confounded?"c":"n");
+  const report=modified ? "The stratum RRs differ. Report both. Effect modification describes variation in an effect on the chosen scale and is not itself a bias." :
+    "The two stratum RRs agree. A common adjusted RR summarizes the comparison.";
+  const composition=confounded ? "Unequal proportions of "+cohort.factor+" also distort the pooled comparison here. Match the slider to the comparison group and watch the pooled RR change." :
+    "Both exposure groups have the same composition, so this variable does not confound the comparison here.";
+  const label=$("stratGuess").querySelector('option[value="'+key+'"]').textContent;
+  $("stratFeedback").textContent=(guess===key?"Correct. ":"Look again. ")+label+". "+report+" "+composition;
+}
+function resetStratCase() {
+  $("stratMix").value=stratCases[$("stratCase").value].start;
+  $("stratSplit").open=false;
+  $("stratGuess").value="";
+  renderStrata();
+}
+$("stratCase").onchange=resetStratCase;
+$("stratMix").oninput=()=>{ $("stratGuess").value=""; renderStrata(); };
+$("stratGuess").onchange=()=>{ $("stratFeedback").textContent=""; };
+$("stratCheck").onclick=()=>renderStrata(true);
+resetStratCase();
+
+const asmEffects = {
+  frequency:"More frequent chloride-channel openings",
+  duration:"Longer chloride-channel openings",
+  vesicles:"Fewer release events through SV2A modulation",
+  mixed:"Less repetitive firing plus greater GABA availability",
+  bursts:"Fewer thalamic rebound bursts",
+  sodium:"Less repetitive firing through Na⁺ channel inactivation",
+  calcium:"Less transmitter release through α2δ binding"
+};
+const asmDrugs = [
+  ["Benzodiazepines","frequency","GABAₐ channel open state","With GABA present, benzodiazepines increase how often the chloride channel opens. Count the separate openings."],
+  ["Phenobarbital","duration","GABAₐ channel open state","Phenobarbital prolongs each chloride-channel opening. Compare the width of each plateau with baseline."],
+  ["Levetiracetam","vesicles","Presynaptic release events","Levetiracetam binds the synaptic vesicle protein SV2A and modulates vesicular transmitter release. A complete block of vesicle fusion would overstate the evidence."],
+  ["Valproic acid","mixed","Axonal action potentials","Valproate has multiple proposed actions, including limiting repetitive Na⁺-dependent firing and increasing GABA availability. Reduced GABA breakdown may contribute. The trace shows the firing component."],
+  ["Ethosuximide","bursts","Thalamic rebound bursts","Ethosuximide reduces low-threshold T-type Ca²⁺ current in thalamic neurons. This dampens the rhythmic bursts associated with absence seizures."],
+  ["Phenytoin","sodium","Axonal action potentials","Phenytoin stabilizes inactivated voltage-gated Na⁺ channels. During rapid firing, less time is available for recovery between spikes. Compare rapid and slow stimulation."],
+  ["Carbamazepine","sodium","Axonal action potentials","Carbamazepine also favors inactivated Na⁺ channels. Its use-dependent action preferentially limits sustained high-frequency firing."],
+  ["Gabapentin","calcium","Presynaptic release events","Gabapentin binds the α2δ auxiliary subunit of voltage-gated Ca²⁺ channels and reduces excitatory transmitter release. Ethosuximide acts on a different calcium-channel target in the thalamus."]
+];
+const asmPatients = {
+  "Benzodiazepines": {
+    baseline:"ED · An adult has had continuous generalized convulsions for six minutes. The team gives IV lorazepam while supporting airway and circulation.",
+    response:"Minutes later, convulsions stop. Breathing is regular and responsiveness is improving.",
+    review:"Monitor ventilation and recurrence, investigate the cause and plan ongoing seizure control.",
+    persistent:"Convulsions continue despite adequate first-line benzodiazepine treatment.",
+    escalate:"Continue airway support and promptly escalate per the status epilepticus protocol to an appropriate second-line IV antiseizure medication.",
+    reaction:"Convulsions stop, but respirations fall to 6/min and chest excursion is poor.",
+    safety:"Recognize hypoventilation. Support the airway and assist ventilation immediately while reassessing oxygenation and ongoing seizure activity.",
+    label:"5a02c97d-637d-43f7-803c-afe4381ccc59"},
+  "Phenobarbital": {
+    baseline:"Clinic · An adult starting phenobarbital for recurrent tonic-clonic seizures records two events in the preceding month.",
+    response:"At one month the diary shows no further convulsions. Alertness and walking are unchanged.",
+    reaction:"At follow-up the patient sleeps through daytime activities and feels unsteady.",
+    safety:"Assess sedation, gait and other CNS depressants. Review the regimen and fall and driving safety.",
+    label:"037c7532-7688-44fd-8c76-d25e8adf5fb5"},
+  "Levetiracetam": {
+    baseline:"Clinic · An adolescent with focal impaired-awareness seizures starts levetiracetam. Family members document four spells in the preceding four weeks.",
+    response:"Four weeks later, the family recorded one brief spell and the patient reports usual mood.",
+    reaction:"The diary shows fewer seizures, but the family describes new irritability and aggressive outbursts.",
+    safety:"Ask the patient and family about behavioral change, mood and immediate safety. Review the timing relative to starting levetiracetam.",
+    label:"02e237ff-a3e0-40fe-a3d0-9d8802855c71"},
+  "Valproic acid": {
+    baseline:"Clinic · A man with focal impaired-awareness seizures starts valproate after three spells in four weeks.",
+    response:"At the four-week visit he reports one spell and his partner confirms the change.",
+    reaction:"Several weeks later he develops severe persistent upper abdominal pain radiating to the back, with vomiting.",
+    safety:"Suspect acute pancreatitis. Arrange urgent evaluation including serum lipase. If pancreatitis is diagnosed, discontinue valproate and arrange alternative seizure coverage.",
+    label:"4fc8ffdd-8b79-44de-80d0-6bcc8058f4e1"},
+  "Ethosuximide": {
+    baseline:"Pediatrics · A child with typical absence epilepsy has about ten brief staring spells per school day and starts ethosuximide.",
+    response:"After titration, the teacher and family observe no staring spells over a week.",
+    reaction:"During titration, the child develops mild nausea and reduced appetite after taking the medication.",
+    safety:"Assess oral intake, weight and adherence. GI intolerance can interfere with treatment even when the staring spells improve.",
+    label:"8a5cc930-0b36-48a8-9ad0-de633b208742"},
+  "Phenytoin": {
+    baseline:"Clinic · An adult with focal-to-bilateral tonic-clonic seizures starts maintenance phenytoin after two seizures in the preceding month.",
+    response:"No further seizures are witnessed during the next month. Gait is steady.",
+    reaction:"After a dose increase, the patient develops gaze-evoked nystagmus, slurred speech and an unsteady gait.",
+    safety:"Suspect concentration-related toxicity. Check a phenytoin concentration and review dose changes, interactions and albumin. A free level helps when protein binding is altered.",
+    label:"3580e6a8-f7c3-44a0-a1eb-2a84ae589d21"},
+  "Carbamazepine": {
+    baseline:"Clinic · An older adult starts carbamazepine for weekly focal seizures. Baseline serum sodium is 139 mmol/L.",
+    response:"Four weeks later, the patient reports one seizure and remains alert.",
+    reaction:"At follow-up the patient is confused and unsteady. Serum sodium is now 122 mmol/L.",
+    safety:"Recognize symptomatic hyponatremia and arrange urgent monitored evaluation. Carbamazepine can cause SIADH. Review the drug and other contributors.",
+    label:"f3465f71-8931-43b6-baea-eac7046a4400"},
+  "Gabapentin": {
+    baseline:"Clinic · An adult has four focal seizures in a month despite maintenance therapy. Gabapentin is added.",
+    response:"The next month’s diary lists two seizures. The patient remains alert and ambulatory.",
+    reaction:"After titration, dizziness and daytime sleepiness lead to a near fall. Kidney function has recently declined.",
+    safety:"Assess gait and sedation, review renal function and check whether the prescribed regimen is appropriate for renal clearance.",
+    label:"97e47698-97c9-4eb5-a108-5850c2aa2818"}
+};
+function asmPatientCase() {
+  return asmPatients[asmDrugs[Number($("asmDrug").value)][0]];
+}
+function clearAsmFollowup() {
+  $("asmExam").textContent="";
+  $("asmAction").textContent="";
+  $("asmDebrief").open=false;
+  $("asmDebrief").hidden=true;
+}
+$("asmCourse").onchange=clearAsmFollowup;
+$("asmFollow").onclick=()=>{
+  const patient=asmPatientCase(), course=$("asmCourse").value;
+  const findings=patient[course] || "At follow-up, seizures continue at the baseline frequency despite the prescribed regimen.";
+  const actions={
+    response:patient.review || "Compare the diary with baseline over the same interval. Check adherence, adverse effects and any residual events before judging seizure control.",
+    persistent:patient.escalate || "Clarify event type and adherence, review triggers and interactions, and reassess the treatment plan before escalating therapy.",
+    reaction:patient.safety
+  };
+  $("asmExam").textContent=findings;
+  $("asmAction").textContent=actions[course];
+  $("asmDebrief").open=false;
+  $("asmDebrief").hidden=false;
+};
+for (const [index, drug] of asmDrugs.entries()) $("asmDrug").add(new Option(drug[0],index));
+$("asmPrediction").add(new Option("Explore without predicting",""));
+for (const [key,label] of Object.entries(asmEffects)) $("asmPrediction").add(new Option(label,key));
+
+function renderAsm(applied) {
+  const [name,effect,measure,reason] = asmDrugs[Number($("asmDrug").value)];
+  const patient=asmPatientCase();
+  $("asmPatient").textContent=patient.baseline;
+  $("asmLabel").href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid="+patient.label;
+  $("asmFollow").disabled=!applied;
+  clearAsmFollowup();
+  const rapid = $("asmInput").value === "rapid";
+  const count = rapid ? 8 : 4;
+  const gate = effect === "frequency" || effect === "duration";
+  function trace(after, y) {
+    let path = "M90 "+y;
+    for (let i=0;i<count;i++) {
+      const x = 98+i*384/count;
+      const skip = after && !gate && (effect==="sodium" || effect==="mixed"
+        ? rapid && i%3!==0 : i%2===1);
+      if (skip) continue;
+      if (gate) {
+        const width = after && effect==="duration" ? 19 : 8;
+        path += " H"+x+" v-15 h"+width+" v15";
+        if (after && effect==="frequency") path += " h10 v-15 h8 v15";
+      } else {
+        const spikes = effect==="bursts" ? 3 : 1;
+        for (let j=0;j<spikes;j++) path += " H"+(x+j*7)+" l2,-16 3,16";
+      }
+    }
+    return path+" H492";
+  }
+  $("asmMeasure").textContent = measure+" over time →";
+  $("asmQuestion").textContent = "What changes when you apply "+name.toLowerCase()+"?";
+  $("asmBaseline").setAttribute("d",trace(false,32));
+  $("asmTreated").setAttribute("d",applied ? trace(true,78) : "");
+  const guess = $("asmPrediction").value;
+  const feedback = !guess ? "" : guess===effect ? "Correct. " : "Review this target. ";
+  $("asmResult").textContent = applied ? feedback+reason : "";
+  const line = $("asmTreated");
+  if (line.getAnimations) line.getAnimations().forEach(animation=>animation.cancel());
+  if (applied && line.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const length = line.getTotalLength();
+    line.animate([{strokeDasharray:String(length),strokeDashoffset:length},{strokeDasharray:String(length),strokeDashoffset:0}],{duration:850});
+  }
+}
+$("asmApply").onclick = () => renderAsm(true);
+$("asmDrug").onchange = () => { $("asmCourse").value="response"; $("asmPrediction").value=""; renderAsm(false); };
+$("asmInput").onchange = $("asmPrediction").onchange = () => renderAsm(false);
+renderAsm(false);
+const vectorDrill=(()=>{
+  const all=vectorGroups.flatMap(g=>g.items);
+  const misses=()=>all.filter(q=>S.errors.some(e=>e.qid===q.id&&!e.reviewed));
+  const start=group=>openDrill(group.items,"Vector cases · "+group.title);
+  vectorGroups.forEach((g,i)=>$("vectorSets").append(focusButton(g.title+" · 3 Q",()=>start(g),i?"":"green")));
+  $("vectorMix").onclick=()=>openDrill(shuffle(all),"Vector cases · mixed");
+  $("vectorRetry").onclick=()=>openDrill(misses(),"Vector cases · retry");
+  const scenes=[
+    ["Petechiae on palms and soles, platelets 46,000/µL, mild lymphocytic CSF inflammation and preserved CSF glucose.","Tick","RMSF is favored by the rash and thrombocytopenia. Lymphocytic CSF does not establish a viral cause."],
+    ["Summer confusion, tremor, asymmetric flaccid weakness and lymphocytic CSF inflammation.","Mosquito","Neuroinvasive West Nile virus fits the motor findings. The CSF overlaps with the first case."],
+    ["Low white count, falling platelets, elevated aminotransferases and inclusions in monocytes.","Tick","Ehrlichiosis fits the monocyte finding. The low white count helps distinguish this pattern from classic RMSF."],
+    ["A rash and severe symmetric joint pain that continues long after the fever resolves.","Mosquito","Chikungunya commonly causes prolonged joint pain. Reassess for dengue warning signs during acute illness."]
+  ];
+  const motion=matchMedia("(prefers-reduced-motion: reduce)");
+  let paused=motion.matches;
+  function updateMotion(){
+    $("vectorGallery").style.setProperty("--vector-motion",paused?"paused":"running");
+    $("vectorPause").textContent=paused?"Play motion":"Pause motion";
+  }
+  $("vectorPause").onclick=()=>{paused=!paused;updateMotion();};
+  motion.addEventListener("change",()=>{paused=motion.matches;updateMotion();});
+  updateMotion();
+  const scene=()=>scenes[$("vectorScene").selectedIndex];
+  $("vectorScene").onchange=()=>{
+    for(const b of $("vectorGallery").querySelectorAll("button"))delete b.dataset.match;
+    $("vectorClues").textContent=scene()[0];$("vectorReason").textContent="";};
+  $("vectorScene").onchange();
+  for(const choice of ["Tick","Mosquito"]){
+    $("vector"+choice).onclick=()=>{
+      const [,answer,reason]=scene();
+      $("vector"+answer).dataset.match="yes";
+      $("vectorReason").textContent=(choice===answer?"Correct. ":"More likely · "+answer+". ")+reason;
+    };
+  }
+  return {start,refresh(){
+    const n=misses().length;
+    $("vectorRetry").textContent="Retry misses · "+n;$("vectorRetry").disabled=!n;
+  }};
+})();
+const pediatricDrill=(()=>{
+  const groups=[["pedStart",0],["pedCompare",3],["pedOther",6]];
+  for(const [id,i] of groups)$(id).onclick=()=>openDrill(pediatricCases.slice(i,i+3),"Pediatric reasoning");
+  $("pedMixed").onclick=()=>openDrill(shuffle(pediatricCases),"Pediatrics · mixed");
+  const misses=()=>pediatricCases.filter(q=>S.errors.some(e=>e.qid===q.id&&!e.reviewed));
+  $("pedRetry").onclick=()=>openDrill(misses(),"Pediatrics · retry");
+  const scenes=[
+    [126,4.3,58,24,"Cortisol deficiency can coexist with normal potassium. Repeated steroid exposure suggests central suppression with preserved aldosterone."],
+    [124,5.9,54,18,"Hyperpigmentation and potassium retention favor primary adrenal insufficiency with mineralocorticoid loss."],
+    [119,6.8,43,16,"Consider salt-wasting congenital adrenal hyperplasia. This combination in an ill newborn requires emergency assessment and treatment."],
+    [132,3.1,85,36,"The elevated bicarbonate with low potassium favors prolonged gastric losses. Consider pyloric stenosis."]
+  ];
+  function scene(){
+    const [na,k,g,b,reason]=scenes[$("pedScene").selectedIndex];
+    $("pedReveal").open=false;
+    $("pedLabs").textContent="Na⁺ "+na+" · K⁺ "+k+" · HCO₃⁻ "+b+" mEq/L · Glucose "+g+" mg/dL";
+    $("pedReason").textContent=reason;
+  }
+  $("pedScene").onchange=scene;scene();
+  for(const [title,path] of [["Adrenal crisis","Adrenal_crisis_and_Acute_adrenal_insufficiency"],["Pyloric stenosis","Pyloric_Stenosis"],["Intussusception","intussusception_guideline"],["Diabetic ketoacidosis","diabetic_ketoacidosis"],["Nephrotic syndrome","Nephrotic_Syndrome"]]){
+    const li=document.createElement("li"),link=document.createElement("a");
+    link.href="https://www.rch.org.au/clinicalguide/guideline_index/"+path+"/";
+    link.target="_blank";link.rel="noopener";link.textContent=title;li.append(link);$("pedSources").append(li);
+  }
+  return {refresh(){
+    const count=misses().length;
+    $("pedRetry").disabled=!count;$("pedRetry").textContent="Retry misses · "+count;
+  }};
+})();
+$("pharmQuiz").onclick=()=>openDrill(clinicalDrills.slice(0,3),"Autonomic pharmacology");
+$("bladderQuiz").onclick=()=>openDrill(clinicalDrills.slice(3),"Urinary incontinence");
+
+function examBlock(day){go("qs");begin("block",pick(pool(day),20),day==="day1"?"Day 1 foundations":"Day 2 management");}
+function missedDrills(){return [...new Set(S.errors.map(e=>e.qid))].map(id=>QIDX[id]).filter(Boolean);}
+function retryAction(id){
+  if(QIDX[id])return ()=>openDrill([QIDX[id]],"My mistakes");
+  const roc=pairedCases.find(q=>q.id===id);
+  if(roc)return ()=>pairLab.retry(roc);
+  const study=abstractSets.find(set=>set.items.some(q=>q.id===id));
+  if(study)return ()=>abstracts.start(study);
+  const ad=drugSets.find(set=>set.items.some(q=>q.id===id));
+  if(ad)return ()=>drugAds.start(ad);
+}
+let recallIndex=0;
+function refreshDrills(){
+  vectorDrill.refresh();
+  pediatricDrill.refresh();
+
+  const rows=missedDrills();$("errorQuiz").disabled=!rows.length;
+  $("errorSetSize").textContent=rows.length+" matched questions. Each session draws up to 10 from your standalone misses. Retry linked sets in My mistakes.";
+  const entries=S.errors.filter(e=>e.rule&&!e.reviewed),entry=entries[recallIndex%entries.length];
+  $("recallPrompt").textContent=entry?(QIDX[entry.qid]?.s||((TOPICS[entry.topic]||"Clinical reasoning")+" · "+(entry.d||"")+" · recall your saved lesson")):"Your saved rules will appear here.";
+  $("recallAnswer").textContent=entry?.rule||"";$("recallAnswer").hidden=true;
+}
+$("errorQuiz").onclick=()=>openDrill(shuffle(missedDrills()).slice(0,10),"My error log");
+$("nextRule").onclick=()=>{recallIndex++;refreshDrills();};
+$("revealRule").onclick=()=>{$("recallAnswer").hidden=false;};
+// Dimensionless teaching profiles; identical daily basal area across regimens.
+const insulinProfiles={
+  rapid:[.25,1,1,4],regular:[.5,2.5,2.5,6],
+  nph:[2,7,7,16],glargine:[0,2,22,24],degludec:[0,6,36,42]
+};
+function insulinEffect(age,type){
+  const [start,top,endTop,end]=insulinProfiles[type];
+  if(age<=start||age>=end)return 0;
+  if(age<top)return (age-start)/(top-start);
+  if(age<=endTop)return 1;
+  return (end-age)/(end-endTop);
+}
+function glucoseDay(basal,lunch,delay,background="glargine",mealType="rapid"){
+  const [start,top,endTop,end]=insulinProfiles[background];
+  const basalScale=24/((end-start+endTop-top)/2);
+  const pulse=dt=>dt<=0?0:(dt/.9)*Math.exp(1-dt/.9);
+  let basalShift=0;
+  return Array.from({length:145},(_,i)=>{
+    const hour=i/6;
+    const coverage=basalScale*(insulinEffect(hour+40,background)+insulinEffect(hour+16,background)+basal*insulinEffect(hour-8,background));
+    basalShift=.98*basalShift+(1-coverage)*1.35;
+    let glucose=105+basalShift,activity=coverage*.22;
+    for(const meal of [8,13,19]){
+      const midday=meal===13,type=midday?mealType:"rapid";
+      glucose+=(!midday||lunch?85:0)*pulse(hour-meal);
+      const insulin=midday&&delay==="none"?0:insulinEffect(hour-meal-(midday?Number(delay):0),type);
+      glucose-=43*insulin;activity+=insulin;
+    }
+    return {glucose,activity};
+  });
+}
+function drawGlucose(){
+  const background=$("basalType").value,mealType=$("mealType").value;
+  const values=glucoseDay(+$("basal").value,+$("lunch").value,$("bolus").value,background,mealType),usual=glucoseDay(1,1,"0");
+  const descriptions={rapid:"Rapid analogue: onset about 15 minutes; early peak around 1 hour.",regular:"Regular insulin: onset about 30 minutes; later peak around 2–3 hours.",nph:"NPH: distinct peak about 4–12 hours after injection.",glargine:"Glargine U-100: relatively flat basal action for about a day.",degludec:"Degludec: prolonged basal coverage with carryover beyond one day."};
+  $("insulinProfile").textContent=descriptions[mealType]+" "+descriptions[background];
+  const y=g=>154-(g-50)*.48;
+  const line=(rows,fy,color,dash="")=>'<polyline fill="none" stroke="'+color+'" stroke-width="2.5" stroke-dasharray="'+dash+'" points="'+rows.map((v,i)=>(40+i*3.75)+','+fy(v).toFixed(1)).join(' ')+'"/>';
+  $("glucosePlot").innerHTML=[70,140,210,280].map(g=>'<text x="7" y="'+y(g)+'">'+g+'</text><path stroke="#bcb3a7" d="M40 '+y(g)+'h540"/>').join("")+[0,6,12,18,24].map(h=>'<text x="'+(33+h*22.5)+'" y="175">'+h+'h</text>').join("")+
+    line(values,v=>151-v.activity*29,"#246d66")+line(values,v=>y(v.glucose),"#763d25")+line(usual,v=>y(v.glucose),"#777","5 6");
+  const afternoon=values.slice(78,115).map(v=>v.glucose);
+  $("curveResult").textContent="Simulated 13:00–19:00 glucose range: "+Math.round(Math.min(...afternoon))+"–"+Math.round(Math.max(...afternoon))+" mg/dL.";
+}
+$("curveControls").onchange=drawGlucose;drawGlucose();
+const drillLinks = Array.from($("drillNav").querySelectorAll("a"));
+function openDrillTopic(link, focus) {
+  if (curTab !== "skills") go("skills");
+  for (const item of drillLinks) {
+    const active = item === link;
+    $(item.hash.slice(1)).hidden = !active;
+    if (active) item.setAttribute("aria-current","true");
+    else item.removeAttribute("aria-current");
+  }
+  const panel = $(link.hash.slice(1));
+  if (focus) {
+    const heading = panel.querySelector("h2");
+    heading.tabIndex = -1;
+    heading.focus({preventScroll:true});
+  }
+  panel.scrollIntoView({block:"start"});
+}
+for (const link of drillLinks) {
+  link.onclick = event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null,"",link.hash);
+    openDrillTopic(link,true);
+  };
+}
+for(const prefix of ["ad","abs"]){
+  $(prefix+"Tools").onclick=()=>{$(prefix+"ToolsBox").hidden=!$(prefix+"ToolsBox").hidden;};
+  $(prefix+"Calc").onclick=()=>{
+    const a=$(prefix+"A").valueAsNumber,b=$(prefix+"B").valueAsNumber;
+    const result={"−":a-b,"+":a+b,"×":a*b,"÷":a/b}[$(prefix+"Op").value];
+    $(prefix+"Out").value=Number.isFinite(result)?Number(result.toPrecision(10)):"Check inputs";
+  };
+}
+const abstracts=(()=>{
+  const run=$("absRun"),paper=$("absPaper"),pane=$("absQuestions");
+  let study,deadline,timer,done,index,cards;
+  function menu(){
+    run.hidden=true;$("absMenu").hidden=false;
+    $("absSets").replaceChildren(...abstractSets.map(d=>{
+      const count=d.items.filter(q=>S.errors.some(e=>e.qid===q.id&&!e.reviewed)).length;
+      return focusButton(d.name+" · 3 items"+(count?" · "+count+" to retry":""),()=>start(d),"");
+    }));
+  }
+  function select(i,scroll=true){
+    index=i;
+    cards.forEach((c,j)=>c.box.classList.toggle("current",i===j));
+    $("absPosition").textContent="Item "+(i+1)+" of 3 · "+cards.filter(c=>c.answer!==undefined).length+" answered";
+    $("absPrev").disabled=i===0;$("absNext").disabled=i===2;
+    if(scroll)pane.scrollTop+=cards[i].box.getBoundingClientRect().top-pane.getBoundingClientRect().top-12;
+  }
+  function reveal(c){
+    const q=c.q,ok=c.answer===q.a;
+    c.box.querySelectorAll(".absChoices input,.absChoices button").forEach(el=>el.disabled=true);
+    c.show.hidden=true;
+    c.feedback.hidden=false;
+    c.feedback.textContent=(ok?"Correct. ":c.answer===undefined?"Skipped. ":"Incorrect. ")+"Best answer · "+"ABCDE"[q.a]+". "+q.o[q.a]+" — "+q.e;
+  }
+  function question(q,i){
+    const box=document.createElement("article");
+    box.innerHTML='<label><input type="checkbox"> ⚑ Mark question</label><p><b>Item '+(i+1)+' of 3</b></p><p>'+esc(q.s)+'</p><div class="absChoices"></div>';
+    const c={box,q,feedback:document.createElement("p")};
+    c.feedback.hidden=true;c.feedback.className="adNotice";
+    c.show=focusButton("Show answer",()=>reveal(c));c.show.hidden=!!deadline;c.show.disabled=true;
+    q.o.forEach((answer,j)=>{
+      const row=document.createElement("div"),label=document.createElement("label"),input=document.createElement("input");
+      input.type="radio";input.name="abstract"+i;
+      const strike=document.createElement("button");
+      strike.textContent="ab";strike.setAttribute("aria-label","Cross out "+"ABCDE"[j]);strike.setAttribute("aria-pressed","false");
+      strike.onclick=()=>{
+        strike.setAttribute("aria-pressed",strike.getAttribute("aria-pressed")!=="true");
+        if(input.checked){input.checked=false;c.answer=undefined;c.show.disabled=true;}
+        select(i,false);
+      };
+      input.onchange=()=>{c.answer=j;c.show.disabled=false;strike.setAttribute("aria-pressed","false");select(i,false);};
+      label.append(input," "+"ABCDE"[j]+". "+answer);row.append(label,strike);box.querySelector(".absChoices").append(row);
+    });
+    box.onfocusin=()=>select(i,false);
+    box.append(c.show,c.feedback);
+    if(i<2)box.append(focusButton("Proceed to next item",()=>select(i+1)));
+    pane.append(box);return c;
+  }
+  function start(d){
+    if(!run.hidden&&!done&&!confirm("Discard this unfinished abstract?"))return;
+    clearInterval(timer);study=d;done=false;run.hidden=false;$("absMenu").hidden=true;
+    $("absToolsBox").hidden=true;$("absExit").textContent="Exit set";
+    for(const id of ["absNotes","absA","absB","absOut"])$(id).value="";
+    go("abstracts");
+    deadline=$("absTimed").checked?Date.now()+270000:0;
+    paper.innerHTML='<small>Simulated study · Select text in either pane to highlight.</small><h3>Question</h3><p>'+d.question+'</p><h3>Methods</h3>'+
+      d.methods.map(([label,value])=>'<p><b>'+label+'</b> · '+value+'</p>').join("")+
+      '<h3>Main results</h3><p>'+d.results+'</p><table>'+d.table.map((row,i)=>'<tr>'+row.map(v=>i?'<td>'+v+'</td>':'<th scope="col">'+v+'</th>').join("")+'</tr>').join("")+
+      '</table><p><small>'+d.note+'</small></p><h3>Conclusion</h3><p>'+d.conclusion+'</p>';
+    pane.innerHTML='<div id="absSummary" class="adNotice">Use this abstract for all three items.</div>';
+    cards=d.items.map(question);
+    const submit=focusButton("Submit set",()=>finish(false),"");submit.id="absSubmit";pane.append(submit);
+    paper.scrollTop=pane.scrollTop=0;select(0,false);
+    if(deadline)timer=setInterval(tick,250);
+    tick();
+  }
+  function tick(){
+    const seconds=Math.ceil((deadline-Date.now())/1000);
+    $("absClock").textContent=deadline?fmt(seconds):"Untimed";
+    if(deadline&&seconds<=0)finish(true);
+  }
+  function finish(expired){
+    if(done)return;
+    const skipped=cards.filter(c=>c.answer===undefined).length;
+    if(!expired&&skipped&&!confirm(skipped+" unanswered. Submit and count these as missed?"))return;
+    done=true;clearInterval(timer);
+    let score=0;
+    for(const c of cards){
+      const ok=c.answer===c.q.a;
+      if(ok)score++;
+      record(c.q,ok);reveal(c);
+    }
+    S.scores.push({d:ymd(),src:"Abstract · "+study.name,pct:Math.round(score*100/3),n:3});
+    save({immediate:true});
+    $("absClock").textContent=expired?"Time expired":"Submitted";
+    $("absExit").textContent="All abstracts";$("absSubmit").remove();
+    $("absSummary").textContent=score+" / 3 correct. "+(score<3?"Retry the study from your error log.":"All correct.");
+    pane.append(focusButton("Repeat study",()=>start(study)),focusButton("All abstracts",menu));
+    select(0,false);pane.scrollTop=0;
+  }
+  // Wrap each selected text fragment separately to keep table cells and controls intact.
+  $("absSplit").onpointerup=()=>{
+    const selection=window.getSelection();
+    if(!selection.rangeCount||selection.isCollapsed)return;
+    const range=selection.getRangeAt(0);
+    const root=[paper,pane].find(el=>el.contains(range.commonAncestorContainer));
+    if(!root)return;
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),parts=[];
+    while(walker.nextNode()){
+      const node=walker.currentNode;
+      if(!range.intersectsNode(node)||node.parentElement.closest("mark,button"))continue;
+      const part=document.createRange();
+      part.setStart(node,node===range.startContainer?range.startOffset:0);
+      part.setEnd(node,node===range.endContainer?range.endOffset:node.length);
+      if(part.toString().trim())parts.push(part);
+    }
+    selection.removeAllRanges();
+    for(const part of parts)part.surroundContents(document.createElement("mark"));
+  };
+  $("absClear").onclick=()=>$("absSplit").querySelectorAll("mark").forEach(m=>m.replaceWith(...m.childNodes));
+  $("absNext").onclick=()=>select(index+1);
+  $("absPrev").onclick=()=>select(index-1);
+  $("absExit").onclick=()=>{if(done||confirm("Discard this unfinished abstract?")){clearInterval(timer);menu();}};
+  menu();
+  return {start,refresh(){if(run.hidden)menu();}};
+})();
+
+const drugAds=(()=>{
+  let set,answers,marks,cuts,item,page,zoom,deadline,timer,done;
+  const button=(label,fn)=>{
+    const b=document.createElement("button");b.textContent=label;b.onclick=fn;return b;
+  };
+  function menu(){
+    $("adRun").hidden=true;$("adMenu").hidden=false;
+    $("adSets").replaceChildren(...drugSets.map(d=>{
+      const n=d.items.length,misses=d.items.filter(q=>S.errors.some(e=>e.qid===q.id&&!e.reviewed)).length;
+      const b=button(d.area+" · "+n+" items · "+fmt(n*90)+" target"+(misses?" · "+misses+" to retry":""),()=>start(d));
+      b.className="btn";return b;
+    }));
+  }
+  function start(d){
+    if(!$("adRun").hidden&&!done&&!confirm("Discard the current ad set?"))return;
+    clearInterval(timer);
+    set=d;answers=[];marks=[];cuts=d.items.map(()=>new Set());item=0;page=1;zoom=100;done=false;
+    $("adMenu").hidden=true;$("adRun").hidden=false;$("adToolsBox").hidden=true;
+    for(const id of ["adNotes","adA","adB","adOut"])$(id).value="";
+    go("ads");
+    $("adStem").innerHTML='<div class="adNotice">Use this patient and ad for all '+d.items.length+' items.</div><p><b>Patient information · Office visit</b></p><p>'+d.patient+'</p>';
+    $("adExit").textContent="Exit set";
+    deadline=$("adTimed").checked?Date.now()+90000*d.items.length:0;
+    if(deadline)timer=setInterval(tick,250);
+    tick();paper();question();
+  }
+  function tick(){
+    const seconds=Math.ceil((deadline-Date.now())/1000);
+    $("adClock").textContent=deadline?fmt(seconds):"Untimed";
+    if(deadline&&seconds<=0)finish(true);
+  }
+  function graph(d){
+    const max=Math.max(...d.lines.flatMap(line=>line.slice(1)));
+    const x=i=>42+410*d.x[i]/d.x.at(-1),y=v=>180-v*150/max;
+    let svg='<svg viewBox="0 0 480 222" role="img" aria-label="'+d.metric+'. Exact values in table below." font-size="14">';
+    for(let i=0;i<=4;i++){
+      const v=max*i/4;
+      svg+='<path d="M42 '+y(v)+'H452" stroke="#c3d1d8"/><text x="36" text-anchor="end" y="'+(y(v)+5)+'">'+v+'</text>';
+    }
+    d.x.forEach((v,i)=>svg+='<text x="'+x(i)+'" y="199" text-anchor="middle">'+v+'</text>');
+    svg+='<text x="248" y="219" text-anchor="middle">'+d.unit+'</text>';
+    let legend="";
+    d.lines.forEach(([label,...values],i)=>{
+      const color=["#ac4129","#195893","#007566"][i];
+      svg+='<polyline fill="none" stroke="'+color+'" stroke-width="3" stroke-dasharray="'+["4 4","none","10 4"][i]+'" points="'+values.map((v,j)=>x(j)+","+y(v)).join(" ")+'"/>';
+      values.forEach((v,j)=>svg+='<circle fill="'+color+'" cx="'+x(j)+'" cy="'+y(v)+'" r="4"/>');
+      legend+='<b style="color:'+color+'">'+["··· ","━━ ","– – "][i]+label+'</b>　';
+    });
+    return svg+"</svg>"+legend+'<details><summary>Graph values</summary><table><tr>'+[d.unit,...d.x].map(v=>'<th>'+v+'</th>').join("")+'</tr>'+d.lines.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join("")+'</tr>').join("")+'</table></details>';
+  }
+  function paper(){
+    const d=set;
+    $("adPage").textContent="Go to page "+(3-page)+" of 2";
+    $("adPaper").style.setProperty("--brand",d.color);
+    $("adPaper").innerHTML='<div class="adBrand">'+(page===1?d.tag:"Safety & study details")+'<strong>'+d.name+'</strong>Simulated advertisement · '+page+' / 2</div>'+
+      (page===1?'<h3>'+d.claim+'</h3><p>'+d.trial+'</p><b>'+d.metric+'</b>'+graph(d)+'<p>'+d.note+'</p>':
+      '<h3>Precautions & population</h3><p class="adWarn">'+d.safety+'</p><h3>Adverse events during follow-up</h3><table><tr><th>Event</th><th>'+d.arm+' (%)</th><th>Placebo (%)</th></tr>'+
+      d.events.map(([event,a,b])=>'<tr><td>'+event+'</td><td>'+a+'</td><td>'+b+'</td></tr>').join("")+'</table><p>Percent of participants reporting each event during the study on page 1. Participants may report more than one event.</p>')+
+      '<small>Fictional data for practice only.</small>';
+    scale(0);$("adScroll").scrollTo(0,0);
+  }
+  function scale(delta){
+    zoom=Math.max(75,Math.min(200,zoom+delta));
+    $("adPaper").style.width=Math.max(100,zoom)+"%";
+    $("adPaper").style.fontSize=15*zoom/100+"px";
+    $("adZoom").textContent=zoom+"%";
+    $("adMinus").disabled=zoom===75;$("adPlus").disabled=zoom===200;
+  }
+  $("adMinus").onclick=()=>scale(-25);$("adPlus").onclick=()=>scale(25);
+  $("adPage").onclick=()=>{page=3-page;paper();};
+  const dialog=$("adDialog");
+  $("adFull").onclick=()=>{
+    if(dialog.open){dialog.close();return;}
+    dialog.append($("adReader"));$("adFull").textContent="× Close";dialog.showModal();
+  };
+  dialog.onclose=()=>{$("adDock").append($("adReader"));$("adFull").textContent="View full screen";$("adFull").focus();};
+  function question(){
+    const q=set.items[item],box=$("adQuestion"),n=set.items.length;
+    $("adTitle").textContent="Drug Ad Format · "+set.name+" · "+(item+1)+" / "+n;
+    $("adPrev").disabled=item===0;$("adNext").disabled=item===n-1;
+    box.innerHTML='<hr><label><input type="checkbox" id="adMark"> ⚑ Mark question</label><p><b>Item '+(item+1)+' of '+n+'</b> · '+q.s+'</p>';
+    $("adMark").checked=!!marks[item];$("adMark").onchange=e=>{marks[item]=e.target.checked;status();};
+    q.o.forEach((text,j)=>{
+      const row=document.createElement("div");row.className="adChoice";
+      const label=document.createElement("label"),radio=document.createElement("input");
+      radio.type="radio";radio.name="adAnswer";radio.checked=answers[item]===j;
+      const letter="ABCDE"[j];
+      label.append(radio," "+letter+". "+text);
+      const strike=button("ab",()=>{
+        if(cuts[item].has(j))cuts[item].delete(j);
+        else{cuts[item].add(j);if(radio.checked){radio.checked=false;delete answers[item];}}
+        strike.setAttribute("aria-pressed",cuts[item].has(j));status();
+      });
+      strike.setAttribute("aria-label","Cross out "+letter);strike.setAttribute("aria-pressed",cuts[item].has(j));
+      radio.onchange=()=>{answers[item]=j;cuts[item].delete(j);strike.setAttribute("aria-pressed","false");status();};
+      row.append(label,strike);box.append(row);
+    });
+    const last=item===n-1;
+    const submit=button(last?"Submit set":"Proceed to next item",()=>last?finish(false):move(1));
+    submit.className="adSubmit";box.append(submit);
+    const info=document.createElement("p");info.id="adStatus";box.append(info);
+    function status(){
+      const flagged=set.items.flatMap((_,i)=>marks[i]?[i+1]:[]);
+      info.textContent=answers.filter(Number.isInteger).length+" / "+n+" answered"+(flagged.length?" · Marked "+flagged.join(", "):"");
+    }
+    status();$("adLeft").scrollTop=0;
+  }
+  function move(step){if(!done&&set.items[item+step]){item+=step;question();}}
+  $("adPrev").onclick=()=>move(-1);$("adNext").onclick=()=>move(1);
+  function finish(expired){
+    if(done)return;
+    const n=set.items.length,missing=n-answers.filter(Number.isInteger).length;
+    expired=expired||Boolean(deadline&&Date.now()>=deadline);
+    if(!expired&&missing&&!confirm(missing+" unanswered. Submit and count these as missed?"))return;
+    done=true;clearInterval(timer);if(dialog.open)dialog.close();
+    let score=0;
+    const rows=set.items.map((q,i)=>{
+      const ok=answers[i]===q.a;record(q,ok);if(ok)score++;
+      return '<p><b>'+(marks[i]?"⚑ ":"")+(i+1)+". "+(ok?"Correct":"Review")+'</b> · '+q.s+'</p><p>Your answer · '+(q.o[answers[i]]||"Skipped")+'</p>'+(ok?"":'<p><b>Best answer · '+q.o[q.a]+'</b></p>')+'<p>'+q.e+'</p><hr>';
+    });
+    S.scores.push({d:ymd(),src:"Drug ad · "+set.name,pct:Math.round(score*100/n),n});
+    save({immediate:true});
+    $("adTitle").textContent="Review · "+set.name;
+    $("adClock").textContent=expired?"Time expired":"Submitted";
+    $("adPrev").disabled=$("adNext").disabled=true;$("adExit").textContent="All sets";
+    $("adStem").innerHTML='<div class="adNotice"><b>'+score+' / '+n+' correct</b> · '+(score===n?"Set complete":"Misses saved to Error log")+'</div>';
+    $("adQuestion").innerHTML=rows.join("")+'<p>Background reading · <a target="_blank" rel="noopener" href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-15">Cochrane on interpreting results</a>'+(set===drugSets[0]?' · <a target="_blank" rel="noopener" href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fee8c2be-ccfa-4c66-abed-5e232ec762ae">DailyMed on nitrate interactions</a>':"")+'</p>';
+    const retry=button("Repeat set",()=>start(set));retry.className="adSubmit";
+    $("adQuestion").append(retry,button("All sets",menu));$("adLeft").scrollTop=0;
+  }
+  $("adExit").onclick=()=>{if(done||confirm("Discard this unfinished set?")){clearInterval(timer);menu();}};
+  menu();
+  return {start,refresh(){if($("adRun").hidden)menu();}};
+})();
 // ===================== INIT =====================
 mergeContent([practiceBank]);
 fillErrSelects();renderCaseButtons();renderToday();updateBadge();
@@ -2414,6 +4029,8 @@ function quickSet(day, push=true){
 }
 function openStudyLocation() {
   const [fragment, model] = location.hash.slice(1).split("/");
+  const drill=drillLinks.find(link=>link.hash===location.hash);
+  if(drill){go("skills",undefined,undefined,false);openDrillTopic(drill,false);return;}
   if (fragment==="day1" || fragment==="day2") return quickSet(fragment,false);
   if (fragment === "clinical-practice") { startClinicalPractice(false); return; }
   const alias = fragment === "insurance-guide" ? "insurance" : fragment;
@@ -2425,6 +4042,302 @@ function openStudyLocation() {
 window.addEventListener("popstate", openStudyLocation);
 openStudyLocation();
 
+</script>
+<script>
+(() => {
+  const canvas = document.querySelector(".reef-motion");
+  const painting = canvas.previousElementSibling;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const turn = 2 * Math.PI;
+  const cycle = 24000;
+  let elapsed = 0, previous = null, frame = 0, visible = true;
+  // Coordinates follow the crest, shoreline and window jambs in the original painting.
+  const reefY = x => 0.178 + (x - 0.325) * 0.062 + 0.002 * Math.sin(37 * x);
+  const fade = (a, b, x) => Math.max(0, Math.min(1, (x - a) / (b - a)));
+  // Local coordinates hinge both wings at the thorax beside the hibiscus petals.
+  function drawButterfly(w, h, phase) {
+    ctx.save();
+    ctx.translate(w*(.071 + .0012*Math.sin(2*phase)), h*(.084 + .002*Math.cos(3*phase)));
+    ctx.rotate(-.46 + .06*Math.sin(phase));
+    const size = w*.0012;
+    ctx.scale(size, size);
+    const opening = .54 + .39*Math.sin(34*phase + .65*Math.sin(3*phase));
+    for (const side of [-1,1]) {
+      ctx.save();
+      ctx.scale(side * opening, 1);
+      ctx.fillStyle = "#252d30";
+      ctx.beginPath();
+      ctx.moveTo(0,-2);
+      ctx.bezierCurveTo(4,-7,12,-12,15,-10);
+      ctx.bezierCurveTo(16,-5,12,0,9,1);
+      ctx.bezierCurveTo(11,6,6,10,3,7);
+      ctx.quadraticCurveTo(0,4,0,-2);
+      ctx.fill();
+      ctx.fillStyle = "#94c9c5";
+      ctx.beginPath();
+      ctx.moveTo(2,-1);
+      ctx.quadraticCurveTo(9,-9,13,-8);
+      ctx.quadraticCurveTo(10,-3,2,-1);
+      ctx.fill();
+      ctx.fillStyle = "#d3e4c9";
+      for (const [x,y] of [[8,3],[6,5],[11,-5],[12,-6.5]]) {
+        ctx.beginPath();
+        ctx.ellipse(x,y,.85,1.15,.4,0,turn);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+    ctx.fillStyle = "#292124";
+    ctx.beginPath();
+    ctx.ellipse(0,0,.8,4,0,0,turn);
+    ctx.fill();
+    ctx.restore();
+  }
+  // Each waypoint is [image height fraction, channel center, half-width].
+  const channels = [
+    [[.215,.565,.004],[.25,.553,.012],[.281,.522,.013],[.310,.495,.009]],
+    [[.271,.620,.006],[.312,.599,.013],[.344,.581,.015],[.368,.609,.014],
+      [.397,.645,.010],[.425,.661,.013],[.439,.652,.008]],
+    [[.332,.462,.005],[.361,.451,.009],[.394,.428,.012],[.424,.409,.008]],
+  ];
+  // Pool centers and radii follow the shallow openings in the foreground reef.
+  const pools = [
+    {x:.604, y:.361, rx:.038, ry:.027, offset:.13},
+    {x:.672, y:.416, rx:.039, ry:.022, offset:.62},
+    {x:.432, y:.389, rx:.025, ry:.019, offset:.38}
+  ];
+  function drawTidepool(pool, w, h, phase) {
+    const {x,y,rx,ry,offset} = pool;
+    ctx.save();
+    ctx.translate(x*w, y*h);
+    ctx.scale(rx*w, ry*h);
+    ctx.beginPath();
+    ctx.ellipse(0,0,1,1,0,0,turn);
+    ctx.clip();
+
+    // A patch of sunlight passes over the bottom, retaining the painted texture.
+    const sun = .5 + .5*Math.cos(phase - turn*offset);
+    const light = ctx.createRadialGradient(.19*Math.sin(phase-turn*offset),0,.06,0,0,1);
+    const tint = [12+94*sun, 120+120*sun, 226-28*sun].map(Math.round).join(',');
+    light.addColorStop(0,'rgba('+tint+',.48)');
+    light.addColorStop(.62,'rgba('+tint+',.31)');
+    light.addColorStop(1,'rgba('+tint+',0)');
+    ctx.fillStyle = light;
+    ctx.fillRect(-1,-1,2,2);
+
+    // Fish clear the pool edge before wrapping. Only the tail beats.
+    for (let i=0; i<3; i++) {
+      const travel = (phase/turn*(2+i) + offset + i*.31) % 1;
+      const heading = i === 1 ? -1 : 1;
+      const fx = heading*(2.6*travel-1.3);
+      const fy = (i-1)*.32 + .12*Math.sin(turn*travel+i);
+      const tail = .095*Math.sin(phase*(40+2*i)+i);
+      ctx.save();
+      ctx.translate(fx,fy);
+      ctx.scale(heading,1);
+      ctx.fillStyle = i === 1 ? '#97682e' : '#21595d';
+      ctx.beginPath();
+      ctx.moveTo(-.068,0);
+      ctx.lineTo(-.16,tail-.093);
+      ctx.lineTo(-.15,tail+.093);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(0,0,.105,.107,0,0,turn);
+      ctx.fill();
+      ctx.fillStyle = '#a4c7b9';
+      ctx.beginPath();
+      ctx.ellipse(.016,-.047,.056,.023,0,0,turn);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Expanding broken arcs catch light above the fish and fade at the rim.
+    for (let i=0; i<3; i++) {
+      const age = (phase/turn*4 + offset + i/3) % 1;
+      ctx.beginPath();
+      ctx.ellipse(-.09,.07,.07+.93*age,.05+.79*age,-.08,i*2,i*2+1.65);
+      ctx.strokeStyle = 'rgba(225,255,243,' + (.17+.22*sun)*Math.sin(Math.PI*age) + ')';
+      ctx.lineWidth = .029;
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function render() {
+    const w = canvas.width, h = canvas.height / 0.45;
+    const phase = turn * (elapsed % cycle) / cycle;
+    const sw = painting.naturalWidth, sh = painting.naturalHeight;
+    if (!sw || !w) return;
+    ctx.drawImage(painting, 0, 0, sw, sh * 0.45, 0, 0, w, canvas.height);
+
+    // Resample opaque strips once. The stationary painting never shows through moving water.
+    function strip(left, right, row, rows, dx, dy) {
+      const x = Math.round(left * w), width = Math.round(right * w) - x;
+      if (width <= 0) return;
+      ctx.drawImage(painting, (x / w + dx) * sw, (row / h + dy) * sh,
+        width / w * sw, rows / h * sh, x, row, width, rows);
+    }
+    // Mirror the ends of a clear-sky crop to make a continuous cloud bank.
+    // The clipping path follows the headland and stops above the ocean horizon.
+    ctx.save();
+    ctx.beginPath();
+    const skyline = [[.326,0],[.800,0],[.800,.119],[.545,.119],[.524,.109],
+      [.492,.106],[.466,.093],[.441,.094],[.421,.085],[.403,.076],
+      [.384,.074],[.365,.054],[.347,.050],[.326,.052]];
+    skyline.forEach(([x,y],i) => i ? ctx.lineTo(x*w,y*h) : ctx.moveTo(x*w,y*h));
+    ctx.closePath();
+    ctx.clip();
+    const tile = Math.round(.246*w);
+    const drift = (elapsed / (8*cycle)) * 2*tile;
+    for (let i = -2; i < 3; i++) {
+      const left = Math.round(.326*w + drift + i*tile);
+      const mirrored = i % 2 !== 0;
+      ctx.save();
+      ctx.translate(left + (mirrored ? tile : 0), 0);
+      ctx.scale(mirrored ? -1 : 1, 1);
+      ctx.drawImage(painting, .550*sw, 0, .246*sw, .119*sh, 0, 0, tile, .119*h);
+      ctx.restore();
+    }
+    ctx.restore();
+    for (let row = 0; row < h * 0.205; row += 2) {
+      const y = row / h;
+      const tips = fade(0.205, 0.020, y);
+      strip(0, 0.078 + 0.132 * tips, row, 2,
+        tips * (0.00085 * Math.sin(3*phase + 6*y) + 0.00035 * Math.sin(7*phase)), 0);
+    }
+    drawButterfly(w, h, phase);
+    // Trace the open turquoise channels between the painted coral heads.
+    // Refract the water along their bends and send small sunlit ripples shoreward.
+    for (const channel of channels) {
+      const start = channel[0][0], end = channel[channel.length-1][0];
+      let segment = 1;
+      for (let row = Math.ceil(start*h); row < end*h; row++) {
+        const y = row/h;
+        while (segment < channel.length-1 && y > channel[segment][0]) segment++;
+        const [y0,x0,r0] = channel[segment-1], [y1,x1,r1] = channel[segment];
+        const u = (y-y0)/(y1-y0), center = x0+(x1-x0)*u, radius = r0+(r1-r0)*u;
+        const progress = (y-start)/(end-start);
+        const wave = turn*3*progress - 4*phase;
+        const envelope = Math.sin(Math.PI*progress);
+        strip(center-radius, center+radius, row, 1,
+          .0009*envelope*Math.sin(wave), .0028*envelope*Math.cos(wave));
+        const crest = Math.max(0, Math.cos(wave))**10;
+        if (crest < .08) continue;
+        const x = center + .29*radius*Math.sin(8*progress-phase);
+        const span = radius*(.23+.08*Math.sin(13*progress));
+        ctx.fillStyle = 'rgba(216,255,244,' + .20*envelope*crest + ')';
+        ctx.fillRect((x-span)*w, row, 2*span*w, 1);
+      }
+    }
+
+    for (const pool of pools) drawTidepool(pool, w, h, phase);
+
+    // Low swells pass shoreward from the reef crest. Broken reflections grow
+    // wider as they approach, then dissolve into the turquoise lagoon.
+    for (let lane = 0; lane < 15; lane++) {
+      const x = .342 + lane*.031;
+      for (let ripple = 0; ripple < 3; ripple++) {
+        const depth = (1 + elapsed/cycle*3 + ripple/3 + .13*Math.sin(lane*1.8)) % 1;
+        const y = reefY(x) + .013 + .055*depth;
+        const envelope = Math.sin(Math.PI*depth);
+        const center = x + .003*Math.sin(turn*depth + lane);
+        const halfWidth = .0025 + .0055*depth;
+        ctx.beginPath();
+        ctx.moveTo((center-halfWidth)*w,y*h);
+        ctx.quadraticCurveTo(center*w,(y+.004*depth)*h,(center+halfWidth)*w,(y-.001)*h);
+        ctx.strokeStyle = 'rgba(211,255,246,' + .55*envelope*envelope + ')';
+        ctx.lineWidth = Math.max(.65,h*(.0015+.0012*depth));
+        ctx.stroke();
+      }
+    }
+
+    // Short overlapping sections peel down the outer reef. Each crest steepens,
+    // spills toward shore and leaves a broader, fainter patch of broken foam.
+    ctx.lineCap = "round";
+    for (let set = 0; set < 20; set++) {
+      const start = 0.329 + set * 0.023;
+      for (let j = 0; j < 26; j++) {
+        const x = start + j * 0.00122;
+        if (x > 0.797) continue;
+        const age = (elapsed / cycle * 4 + set*0.383 - j*0.016 + 10) % 1;
+        const taper = Math.sin(Math.PI * j / 26);
+        const strength = fade(0, 0.15, age) * (1 - fade(0.22, 0.92, age)) * taper;
+        if (strength < 0.015) continue;
+        const grain = Math.sin(j*36.43 + set*12.36);
+        const y = reefY(x) + 0.009*age + 0.0015*grain;
+        ctx.strokeStyle = 'rgba(245,255,252,' + strength*(0.56 + 0.18*grain) + ')';
+        ctx.lineWidth = Math.max(0.55, h*(0.0022 + age*0.002));
+        ctx.beginPath();
+        ctx.moveTo(x*w, y*h);
+        ctx.lineTo((x + 0.0015)*w, (y + 0.0008*grain)*h);
+        ctx.stroke();
+      }
+    }
+  }
+  function tick(now) {
+    frame = 0;
+    if (previous !== null && now - previous < 1000/30) {
+      frame = requestAnimationFrame(tick);
+      return;
+    }
+    if (previous !== null) elapsed = (elapsed + now - previous) % (8*cycle);
+    previous = now;
+    render();
+    frame = requestAnimationFrame(tick);
+  }
+  function update() {
+    cancelAnimationFrame(frame);
+    previous = null;
+    const ready = painting.complete && painting.naturalWidth > 0;
+    canvas.hidden = !ready;
+    if (!canvas.hidden && !reduce.matches && visible && !document.hidden && !document.body.classList.contains("still"))
+      frame = requestAnimationFrame(tick);
+  }
+  function resize() {
+    const w = Math.min(painting.naturalWidth, Math.round(canvas.parentElement.clientWidth * devicePixelRatio));
+    if (w) {
+      canvas.width = w;
+      canvas.height = Math.round(w * painting.naturalHeight / painting.naturalWidth * 0.45);
+      render();
+    }
+    update();
+  }
+  new ResizeObserver(resize).observe(canvas.parentElement);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); }).observe(canvas.parentElement);
+  new MutationObserver(update).observe(document.body, {attributes:true, attributeFilter:["class"]});
+  document.addEventListener("visibilitychange", update);
+  reduce.addEventListener("change", update);
+  painting.addEventListener("load", resize);
+  resize();
+})();
+</script>
+<script>
+(()=>{
+  const motion=matchMedia("(prefers-reduced-motion: reduce)"),dark=matchMedia("(prefers-color-scheme: dark)");
+  const theme=document.getElementById("themeSwitch"),sea=document.getElementById("seaSwitch");
+  let choice,paused;
+  try{choice=localStorage.getItem("study-theme");paused=localStorage.getItem("study-waves")==="paused"}catch{}
+  function paint(){
+    const night=choice?choice==="night":dark.matches;
+    const still=paused||motion.matches;
+    document.body.classList.toggle("night",night);
+    document.body.classList.toggle("still",still);
+    document.querySelector(".reef-scene").hidden=night;
+    document.getElementById("astra").hidden=!night;
+    const img=document.getElementById("nightPainting");
+    if(night)img.src=still?"assets/astra-still.jpg":"assets/astra-sea.gif";
+    else img.removeAttribute("src");
+    theme.textContent=night?"Day mode":"Night mode";
+    sea.hidden=motion.matches;
+    sea.textContent=still?"Play waves":"Pause waves";
+  }
+  theme.onclick=()=>{choice=document.body.classList.contains("night")?"day":"night";paint();try{localStorage.setItem("study-theme",choice)}catch{}};
+  sea.onclick=()=>{paused=!paused;paint();try{localStorage.setItem("study-waves",paused?"paused":"playing")}catch{}};
+  motion.addEventListener("change",paint);dark.addEventListener("change",paint);paint();
+})();
 </script>
 </body>
 </html>

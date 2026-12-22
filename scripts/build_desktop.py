@@ -23,6 +23,8 @@ for asset in ('visual-lab.css','study-pages.css','practice-bank.js','visual-less
     if count != 1:
         raise ValueError('Check reference to '+asset)
 html = html.replace('assets/reef-study.webp','data:image/webp;base64,'+base64.b64encode((root/'assets/reef-study.webp').read_bytes()).decode())
+for name, mime in [('astra-sea.gif','image/gif'), ('astra-still.jpg','image/jpeg')]:
+    html = html.replace('assets/'+name,'data:'+mime+';base64,'+base64.b64encode((root/'assets'/name).read_bytes()).decode())
 if 'assets/' in html or 'step3_public_progress_v1' not in html or '/api/trainer-sync' in html:
     raise ValueError('Expected a self-contained public trainer')
 page.write_bytes(html.encode())
