@@ -130,7 +130,7 @@ a{color:var(--coffee)}
 }
 @media(max-width:640px){.tabs{position:static}}
 </style>
-<link rel="stylesheet" href="assets/visual-lab.css">
+<link rel="stylesheet" href="assets/visual-lab.css?v=3">
 <link rel="stylesheet" href="assets/study-pages.css">
 </head>
 <body>
@@ -140,6 +140,7 @@ a{color:var(--coffee)}
       <a class="study-return" href="https://kays3.github.io/education/#lessons">← Education</a>
       <h1>Step 3 Trainer</h1>
       <p>Practice clinical decisions with questions, simulated cases and interactive physiology.</p>
+      <a class="study-return" href="https://github.com/Kays3/step3-trainer-public/releases/latest/download/Step3-Offline.zip">Download for Windows or Mac (ZIP)</a>
     </div>
     <img src="assets/reef-study.webp" width="2172" height="724" alt="Illustrated study desk with a microscope and notebook overlooking an Okinawan reef.">
   </div>
@@ -242,6 +243,7 @@ a{color:var(--coffee)}
       <div class="stat"><b id="rvNew">0</b><span>new cards left today</span></div>
       <div class="stat"><b id="rvRet">—</b><span>7-day retention</span></div>
     </div>
+    <p class="small">After four successful recalls in seven days, the item rests until the oldest recall leaves that window or its usual due date, whichever comes later. A miss resets the count.</p>
     <div class="row">
       <select id="rvTopic"></select>
       <button class="btn amber" onclick="startReview('all')">Review all due</button>
@@ -404,10 +406,29 @@ a{color:var(--coffee)}
     <button type="button" class="vl-jump" id="vl-jump-question">Jump to question ↓</button>
   </div>
   <nav class="vl-models" id="vl-models" aria-label="Physiology models"></nav>
+  <div id="vl-qt-branches" role="group" aria-label="Long QT lab" hidden></div>
   <div class="vl-workbench">
     <div class="vl-atlas">
       <figure class="vl-plate">
         <figcaption><h3 id="vl-focus"></h3><p id="vl-subtitle"></p></figcaption>
+        <div id="vl-qt-panel" hidden>
+          <div id="vl-qt-modes" role="group" aria-label="Compare example with reference"></div>
+          <strong id="vl-qt-summary"></strong>
+          <svg id="vl-qt-strip" viewBox="0 0 575 124" fill="none" role="img" aria-labelledby="vl-qt-values"></svg>
+          <div id="vl-monitor" hidden>
+            <div class="ecg-head">ECG · simulated lead II <b id="vl-ecg-state"></b></div>
+            <canvas id="vl-ecg" role="img" aria-labelledby="vl-qt-summary vl-qt-values"></canvas>
+            <div class="ecg-tools">
+              <button type="button" id="vl-freeze">Freeze ECG</button>
+              <button type="button" id="vl-ecg-replay">Replay strip</button>
+              <select id="vl-ecg-scale" aria-label="ECG time window"><option value="6000">6 seconds</option><option value="3000">3 seconds</option></select>
+            </div>
+            <small id="vl-measure" role="status"></small>
+          </div>
+          <div id="vl-qt-values" aria-live="polite"></div>
+          <small id="vl-qt-key">Teal · example &nbsp; / &nbsp; Dashed · reference at 60 bpm. QTcF = QT ÷ ∛RR (RR in seconds). Illustrative intervals and ion flow only.</small>
+          <small id="vl-qt-disclaimer" hidden>Scripted case · Orders advance the case and show follow-up strips. The live sweep alone does not change the outcome.</small>
+        </div>
         <canvas id="vl-canvas" tabindex="0" role="img" aria-describedby="vl-gesture vl-observation">Interactive anatomical model. Use the controls below to explore changes.</canvas>
         <ul id="vl-legend" class="vl-legend" aria-label="Anatomical structures"></ul>
       </figure>
@@ -421,13 +442,30 @@ a{color:var(--coffee)}
           </div>
         </div>
         <p class="vl-hint" id="vl-gesture">Drag to rotate, or focus the model and use the arrow keys.</p>
+        <div id="vl-standard-setting">
         <div class="vl-slider-label"><label for="vl-severity" id="vl-control-label"></label><output id="vl-level" for="vl-severity"></output></div>
         <input type="range" id="vl-severity" min="0" max="100" step="1" value="52">
         <div class="vl-scale"><span id="vl-low"></span><span id="vl-high"></span></div>
+        </div>
         <p id="vl-observation"></p>
       </div>
     </div>
-    <section class="vl-question-panel" aria-label="Practice questions">
+    <section class="vl-question-panel" id="vl-qt-case" hidden aria-label="Treat acquired long QT">
+      <div class="row"><select id="vl-qt-start" aria-label="Starting case"><option value="risk">Prevent torsades</option><option value="refractory">Refractory runs</option></select>
+      <button type="button" class="vl-secondary" id="vl-qt-restart">Restart</button></div>
+      <p id="vl-qt-history"></p><strong id="vl-qt-labs"></strong>
+      <div id="vl-qt-outcome" role="status"></div>
+      <div id="vl-qt-orders">
+        <button data-order="hold">Hold QT drugs</button><button data-order="mag">IV magnesium</button>
+        <button data-order="k">Replete K⁺</button><button data-order="pace">Expert pacing</button>
+        <button data-order="adenosine">Adenosine</button><button data-order="extra">Add ondansetron</button>
+        <button data-order="shock">Unsynchronized shock</button>
+        <button data-order="observe" id="vl-qt-observe">Advance &amp; reassess</button>
+      </div>
+      <details><summary id="vl-qt-count"></summary><ol id="vl-qt-log"></ol></details>
+      <p class="small">Select a cause above for its graded questions. This case is ungraded and stays in this tab until reload.</p>
+    </section>
+    <section class="vl-question-panel" id="vl-questions" aria-label="Practice questions">
       <button type="button" class="vl-jump" id="vl-jump-model">View model ↑</button>
       <div class="vl-stages" role="group" aria-label="Practice focus">
         <button type="button" data-stage-key="decision">Clinical decision</button>
@@ -678,9 +716,9 @@ a{color:var(--coffee)}
 <footer>Independent educational project. No affiliation with or endorsement by USMLE, NBME or FSMB. Educational use only. <a href="LICENSE">MIT license</a> · <a href="https://github.com/Kays3/step3-trainer-public/blob/main/CONTRIBUTING.md">Improve the trainer</a>.</footer>
 
 <script src="assets/practice-bank.js"></script>
-<script src="assets/visual-lessons.js"></script>
-<script src="assets/visual-model.js"></script>
-<script src="assets/visual-lab.js?v=2"></script>
+<script src="assets/visual-lessons.js?v=3"></script>
+<script src="assets/visual-model.js?v=3"></script>
+<script src="assets/visual-lab.js?v=3"></script>
 <script>
 // ===================== TOPICS =====================
 const TOPICS={biostat:"Biostatistics",epi:"Epidemiology & study design",ethics:"Ethics & law",safety:"Patient safety & QI",insurance:"Insurance",prev:"Screening & prevention",acm:"Management (ambulatory/inpatient)",emerg:"Emergency",obped:"OB/GYN & Pediatrics",psych:"Psychiatry & substance use"};
@@ -1226,6 +1264,13 @@ function nextState(st,g,isQ){
   else if(g===1){ivl=Math.max(st.ivl+1,Math.round(st.ivl*1.2));st.ease=Math.max(1.3,st.ease-0.15);}
   else if(g===2){ivl=Math.max(st.ivl+1,Math.round(st.ivl*st.ease));}
   else{ivl=Math.max(st.ivl+2,Math.round(st.ivl*st.ease*1.3));st.ease+=0.15;}
+  // Keep a rolling window per item. Grade previews must leave saved history intact.
+  const today=ymd();
+  st.recalls=g===0?[]:[...(st.recalls||[]).filter(d=>d>=addDays(today,-6)&&d<=today),today].slice(-4);
+  if(st.recalls.length===4){
+    const resume=addDays(st.recalls[0],7);
+    while(ivl<7&&addDays(today,ivl)<resume)ivl++;
+  }
   const cap=365;st.capped=ivl>cap;ivl=Math.min(ivl,cap);
   st.ivl=ivl;st.due=addDays(ymd(),ivl);st.reps=(st.reps||0)+1;st.last=ymd();st.ease=Math.round(st.ease*100)/100;
   return st;

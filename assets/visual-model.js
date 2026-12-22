@@ -326,6 +326,48 @@
     return model;
   }
 
+  // Cutaway through a ventricular myocyte membrane during recovery.
+  function repolarization(key){
+    const model=scene();
+    for(const side of [-1,1]){
+      for(let i=-14;i<=14;i++){
+        const x=i*.12;
+        if([-1,0,1].some(c=>Math.abs(c-x)<.26))continue;
+        for(const z of [-.23,0,.23]){
+          const y=side*.15;
+          curveLine(model,t=>[x,y*t,z],"#bd936c",.043,1);
+          surface(model,(v,u)=>[x+.061*Math.sin(v*Math.PI)*Math.cos(u*TAU),
+            y+.063*Math.cos(v*Math.PI),z+.066*Math.sin(v*Math.PI)*Math.sin(u*TAU)],
+            ()=>rgb("#d8b687"),5,8);
+        }
+      }
+    }
+    const reduced=["drug","stack","k","pause","two"].includes(key)?-1:key==="one"?0:null;
+    for(const x of [-1,0,1]){
+      const sodium=x===1,blocked=x===reduced,late=key==="three"&&sodium;
+      const color=blocked?"#a64146":sodium?"#bf7538":"#406f86";
+      for(const offset of [-1,1]){
+        surface(model,(v,u)=>{
+          const w=.095+.026*Math.cos(v*TAU);
+          return [x+offset*.174+w*Math.cos(u*TAU),.65*(v-.5),.22*Math.sin(u*TAU)];
+        },()=>rgb(color),9,14);
+      }
+      if(sodium&&!late)ellipsoid(model,[x,0,0],[.12,.076,.13],rgb("#795439"));
+      if(blocked)ellipsoid(model,[x,.16,0],[.075,.055,.068],rgb("#f6c1a9"));
+      const count=sodium?(late?5:0):blocked?2:6;
+      if(count)trace(model,(i,time)=>{
+        const t=(i/count+time*.42)%1;
+        return {point:[x+.036*Math.sin(t*TAU),(.5-t)*(sodium?1:-1)*1.42,.13],
+          r:.044,angle:0,elongation:1};
+      },count,sodium?"sodium":"potassium");
+    }
+    model.labels=[
+      ["IKr · hERG",[-1,.26,.12],reduced===-1?"#a64146":"#406f86","top"],
+      ["Late Na⁺",[1,.26,.12],"#bf7538","top"],
+      ["IKs · KCNQ1",[0,-.26,.12],reduced===0?"#a64146":"#406f86","bottom"]
+    ];
+    return model;
+  }
   const builders={
     coronary,embolism,airway,
     "insulin-dka":s=>insulinTransport(s,"potassium"),
@@ -334,12 +376,14 @@
   };
   const transportCamera={yaw:-9,pitch:10,spanX:3.65,spanY:1.95};
   const cameraDefaults={
+    qt:{yaw:-10,pitch:16,spanX:3.95,spanY:1.98},
     "insulin-dka":transportCamera,"insulin-basal":transportCamera,"insulin-meal":transportCamera,
     coronary: { yaw:-16,pitch:19,spanX:4.65,spanY:2.16 },
     embolism: { yaw:-4,pitch:7,spanX:4.5,spanY:3.32 },
     airway: { yaw:-33,pitch:16,spanX:3.85,spanY:2.42 }
   };
   const tracerPaint={
+    sodium:["#8e4325","#db773c","#ffe0a0"],
     potassium:['#493865','#7661aa','#ded0fb'],
     ketone:['#76491b','#bc792a','#ffe4a2'],
     glucose:['#204f46','#357e70','#c5f6df'],
@@ -568,12 +612,15 @@
     document.addEventListener('visibilitychange',visibilityChanged);
     resize();
     return {
+      setQT(key) {
+        id="qt";model=repolarization(key);elapsed=0;dirty=true;schedule();
+      },
       setModel(value) {
         if(!Object.hasOwn(builders,value)||id===value)return;
         id=value;model=builders[id](severity);elapsed=0;dirty=true;schedule();
       },
       setSeverity(value) {
-        if(!Number.isFinite(value)) return;
+        if(id==="qt"||!Number.isFinite(value)) return;
         const next=clamp(value,0,1);
         if(next===severity) return;
         severity=next;model=builders[id](severity);dirty=true;schedule();

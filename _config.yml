@@ -4,3 +4,4 @@ exclude:
   - README.md
   - CONTRIBUTING.md
   - LICENSE
+  - dist

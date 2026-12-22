@@ -231,3 +231,139 @@ window.physiologyLessons.push(
     ccsTitles:[],sources:[insulinBlueprint,insulinExamTasks,{title:"ADA · Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises, 2026",url:"https://diabetesjournals.org/care/article/49/Supplement_1/S132/163927/6-Glycemic-Goals-Hypoglycemia-and-Hyperglycemic"}]
   }
 );
+
+// Fixed teaching examples. The ECG samples are independent of the schematic particle counts.
+window.qtExamples = {
+  normal:["Reference",60,400,"Normal recovery","During recovery, K⁺ exits through rapid and slow delayed rectifiers. The fast sodium channel has inactivated."],
+  drug:["Methadone",60,480,"IKr ↓","Methadone blocks hERG (IKr). Less outward K⁺ delays phase 3 repolarization. Check other QT drugs, recent dose changes and electrolytes."],
+  stack:["Drug + low K⁺ + slow rate",45,590,"Reduced reserve","Drug block, potassium loss and longer pauses can combine. A QTc over 500 ms is a warning sign. Review offending drugs, monitor and correct reversible factors."],
+  k:["Low K⁺",60,470,"IKr ↓","Low potassium can weaken repolarizing current and amplify drug block. A flattened T and a prominent U can mimic a very long QT. Exclude a separate U wave."],
+  mg:["Low Mg²⁺",60,400,"Trigger susceptibility ↑","Low magnesium can promote torsades even without a conspicuously long QT by itself. Look for concurrent potassium loss. The channel model shows resting reference currents for comparison."],
+  ca:["Low Ca²⁺",60,500,"ST segment ↑","Hypocalcemia prolongs the ventricular plateau, stretching the ST segment. The preserved potassium channels illustrate why direct hERG block is only one route to a long QT."],
+  slow:["Slow sinus rhythm",40,458,"RR ↑","Compare the spacing between R waves. A longer raw QT can accompany a slower rate even with similar corrected QT. Correction is approximate, especially at rate extremes."],
+  pause:["Slow rate + IKr block",40,600,"Delayed recovery","Long cycles with reduced repolarization reserve favor early afterdepolarizations. A premature beat after a pause can initiate torsades. This strip shows the vulnerable slow rhythm before any ectopy."],
+  one:["LQT1 · exercise",60,480,"IKs ↓","KCNQ1 loss of function reduces the slow K⁺ current. Exercise, especially swimming, is a classic trigger because the heart cannot adequately shorten repolarization during adrenergic stress."],
+  two:["LQT2 · sound",60,480,"IKr ↓","KCNH2 loss of function reduces hERG current. Sudden arousal or a loud alarm is a clue. Methadone affects this same current through an acquired mechanism."],
+  three:["LQT3 · sleep",60,480,"Late INa ↑","SCN5A gain of function allows inward sodium current to persist. Events classically occur during rest or sleep. Triggers suggest a genotype but cannot establish it."]
+};
+{
+  const sources=[
+    ["AHA / ACC · Prevention of torsades","https://pmc.ncbi.nlm.nih.gov/articles/PMC3057430/"],
+    ["GeneReviews · Long QT syndrome","https://www.ncbi.nlm.nih.gov/books/NBK1129/"],
+    ["SAMHSA expert panel · Methadone and QT","https://pmc.ncbi.nlm.nih.gov/articles/PMC4078896/"],
+    ["AHA · Polymorphic ventricular tachycardia","https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support"],
+    ["QT correction and rate","https://pmc.ncbi.nlm.nih.gov/articles/PMC3708047/"],
+    ["FDA · Ondansetron QT warning","https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/020103s039%2C020605s023%2C020781s023lbl.pdf#page=3"],
+    ["Hypocalcemia and ST lengthening","https://pmc.ncbi.nlm.nih.gov/articles/PMC6931885/"]
+  ].map(([title,url])=>({title,url}));
+  function prompt(question,options,correct,reviewAnswer){
+    return {question,reviewPrompt:question,reviewAnswer,
+      choices:options.map(([label,feedback],i)=>({label,feedback,correct:i===correct}))};
+  }
+  function add(id,title,examples,decision,mechanism){
+    window.physiologyLessons.push({id,title,system:"Long QT",topic:"emerg",qt:[...examples,"normal"],
+      focusLabel:"Ventricular repolarization",subtitle:"Outside above · cell interior below. Rotate the membrane and trace the ion flow.",
+      structures:[{name:"K⁺ outward",color:"#7661aa"},{name:"Late Na⁺ inward",color:"#db773c"},{name:"Reduced channel current",color:"#a64146"}],
+      controlLabel:"QT example",lowLabel:"Reference",highLabel:"Trigger",ccsTitles:[],sources,
+      ...mechanism,decision,takeaway:mechanism.reviewAnswer});
+  }
+  add("qt","Methadone",["drug","stack"],
+    prompt("After a methadone dose increase, a patient with vomiting has syncope, QTc 525 ms and K⁺ 2.9. Sinus rhythm has returned. What now?",[
+      ["Give adenosine","There is no ongoing AV node–dependent tachycardia."],
+      ["Monitor continuously, address QT drugs urgently and correct K⁺ and Mg²⁺ deficits","Syncope with marked QT prolongation warrants urgent monitored care. Review methadone dosing and alternatives with the treating team."],
+      ["Repeat the ECG at a routine visit","Waiting leaves multiple reversible risks active."]],1,"Syncope plus marked QT prolongation requires monitoring, medication review and electrolyte correction."),
+    prompt("Which current does methadone reduce to delay ventricular recovery?",[
+      ["Rapid delayed rectifier K⁺ (IKr)","hERG block reduces outward current during repolarization."],
+      ["Peak Na⁺ during phase 0","Slowed ventricular conduction primarily widens the QRS."],
+      ["Slow delayed rectifier K⁺ (IKs)","Reduced IKs is the classic LQT1 mechanism."]],0,"Methadone and LQT2 converge on IKr. A medication history and earlier ECGs help distinguish them."));
+  add("qt-salts","Electrolytes",["k","mg","ca"],
+    prompt("A patient with long QT has repeated self-terminating runs of torsades. Sinus rhythm is present now and serum magnesium is normal. Which IV drug helps prevent recurrence?",[
+      ["Adenosine","This is polymorphic ventricular tachycardia."],
+      ["Amiodarone","Further QT prolongation can worsen this long-QT rhythm."],
+      ["Magnesium sulfate","Magnesium can suppress recurrence even at a normal serum level. Correct low potassium and remove QT triggers."]],2,"Recurrent long-QT torsades calls for IV magnesium. Sustained polymorphic VT needs immediate unsynchronized shock."),
+    prompt("After thyroid surgery, a patient has perioral tingling and a long ST segment. Which result best explains both?",[
+      ["Low ionized calcium","Hypocalcemia lengthens the plateau and can cause tetany."],
+      ["High calcium","Hypercalcemia typically shortens the QT."],
+      ["Low potassium alone","Look for flat T waves and prominent U waves with low K⁺."]],0,"Low calcium stretches ST. Low potassium can accentuate U waves. Low magnesium increases torsades susceptibility."));
+  add("qt-rate","Bradycardia",["slow","pause"],
+    prompt("A long pause precedes sustained twisting polymorphic VT. The patient has a pulse but is collapsing. What is the immediate intervention?",[
+      ["Wait for a magnesium level","Persistent polymorphic VT can deteriorate into VF."],
+      ["Immediate unsynchronized shock","Changing QRS shapes make synchronization unreliable. If pulseless, start CPR and defibrillate promptly."],
+      ["Synchronized cardioversion","Synchronization may delay the shock in polymorphic VT."]],1,"Shock sustained polymorphic VT immediately. Address long QT and pause triggers after termination."),
+    prompt("At 40 beats/min, QT is 458 ms and RR is 1.5 s. What is the approximate Fridericia QTc?",[
+      ["305 ms","That divides by the whole RR."],["458 ms","That is the raw QT."],["400 ms","458 divided by the cube root of 1.5 is about 400."]],2,"A long raw QT at a slow rate can reflect rate adaptation. Pauses are especially risky when repolarization is already impaired."));
+  add("qt-genes","Inherited long QT",["one","two","three"],
+    prompt("A teenager faints while swimming. A sibling died suddenly at 16. Electrolytes are normal and repeated ECGs show QT prolongation. What is the priority?",[
+      ["Urgent cardiac evaluation for inherited arrhythmia and family assessment","Exercise-triggered syncope and sudden death in a relative are red flags. Avoid strenuous triggers pending evaluation."],
+      ["Assume vasovagal syncope","Syncope during exertion warrants evaluation."],
+      ["Reassure because there is no medication exposure","Inherited long QT can occur without an acquired trigger."]],0,"Consider LQT1 with swimming, LQT2 with sudden sound and LQT3 during rest. Confirm with specialist assessment."),
+    prompt("Which defect prolongs repolarization through extra inward current during the plateau?",[
+      ["KCNH2 loss of function","LQT2 reduces outward IKr."],["SCN5A gain of function","Persistent late Na⁺ entry opposes repolarization in LQT3."],["KCNQ1 loss of function","LQT1 reduces outward IKs."]],1,"LQT1 and LQT2 lose outward potassium current. LQT3 gains persistent inward sodium current."));
+}
+
+// Scripted outcomes for acquired long QT. No estimated event probabilities or doses.
+window.qtCase = {
+  start(refractory=false){
+    return {refractory,phase:refractory?"runs":"sinus",mag:refractory,k:refractory,held:refractory,
+      extra:false,paced:false,shocks:0,log:[]};
+  },
+  read(s){
+    const rate=s.paced?90:s.refractory?40:45;
+    const phase=s.phase;
+    const cleared=phase==="recovered";
+    const qt=cleared?400:s.refractory?600:s.extra?(s.k?590:630):s.k?550:590;
+    const rhythm={sinus:"Sinus bradycardia",runs:"Recurrent torsades · sinus rhythm now",
+      sustained:"Sustained polymorphic VT · collapsing with pulse",post:"Sinus rhythm after shock",
+      paced:"Temporary pacing · no further runs",recovered:"Follow-up · stable sinus rhythm"}[phase];
+    return {rhythm,model:cleared?"normal":s.extra||!s.k?"stack":"drug",rate:cleared?60:rate,
+      qt:phase==="sustained"||s.paced&&!cleared?null:qt};
+  },
+  act(state,action){
+    const s={...state,log:[...state.log]};
+    const record=(label,note)=>{s.log.push({label,note,phase:s.phase});return s;};
+    if(s.phase==="recovered")return state;
+    if(s.phase==="sustained"){
+      if(action!=="shock")return record("Delayed shock","The patient is collapsing. Give an unsynchronized shock immediately. Medication must not delay defibrillation.");
+      s.phase="post";s.shocks++;
+      return record("Unsynchronized shock","Sinus rhythm returns in this case. The underlying QT problem persists. Prevent recurrence and monitor continuously.");
+    }
+    if(action==="shock")return record("Shock deferred","There is no sustained VT now. Do not shock an organized perfusing rhythm.");
+    if(action==="mag"){
+      s.mag=true;
+      if(!s.refractory&&s.phase==="runs")s.phase="sinus";
+      return record("IV magnesium","Magnesium can suppress early afterdepolarizations and recurrent torsades without immediately shortening QT. Continue monitoring.");
+    }
+    if(action==="k"){
+      s.k=true;
+      return record("Potassium replaced","After monitored replacement and repeat testing, K⁺ is 4.3. Repolarization improves, but drug effects may persist.");
+    }
+    if(action==="hold"){
+      s.held=true;
+      return record("QT drugs held","With the care team, stop further QT drug exposure and arrange an alternative plan. Drug clearance takes time.");
+    }
+    if(action==="pace"){
+      if(!s.refractory)return record("Pacing consult","Correct reversible causes and treat recurrent torsades with magnesium. Expert pacing is an option for refractory pause-dependent episodes.");
+      s.paced=true;s.phase="paced";
+      return record("Expert temporary pacing","A faster paced rate prevents long pauses here. Continue telemetry while the acquired trigger clears. This is not a general treatment rule for inherited long QT.");
+    }
+    if(action==="extra"&&!s.refractory){
+      s.extra=true;s.held=false;
+      if(!s.mag)s.phase=s.phase==="runs"?"sustained":"runs";
+      return record("Additional QT drug","Simulated error. Ondansetron adds QT risk in this susceptible patient. Hold QT drugs and address reversible triggers.");
+    }
+    if(action==="adenosine"||action==="observe"){
+      const reason=action==="adenosine"?"Adenosine does not treat torsades. Treatment was delayed. ":"";
+      if(!s.mag||s.refractory&&!s.paced){
+        s.phase=s.phase==="runs"?"sustained":"runs";
+        return record(action==="observe"?"Monitor only":"Adenosine",reason+(s.phase==="runs"?"A pause triggers a self-terminating run. Check the rhythm now and prevent recurrence.":"VT persists. The patient is losing consciousness. Shock immediately."));
+      }
+      if(action==="adenosine")return record("Adenosine",reason+"Reassess the rhythm and the underlying triggers.");
+      if(s.k&&s.held){
+        s.phase="recovered";
+        return record("Later reassessment",reason+"Following monitored correction and drug clearance, the repeat ECG is reassuring in this case. Review medications and evaluate persistent or unexplained QT prolongation.");
+      }
+      return record("Reassessment",reason+"No new runs on this check. Address remaining triggers before advancing again.");
+    }
+    return state;
+  }
+};

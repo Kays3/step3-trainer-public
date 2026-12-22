@@ -4,13 +4,19 @@
 
 An independent study tool for people preparing for USMLE Step 3. Practice a clinical decision, inspect its consequences in a simulated case, and revisit missed concepts through spaced review.
 
+## Long QT and review timing
+
+Open **3D Lab → Long QT & torsades**. Try **Treat the patient**, then compare the four lessons on medications, electrolytes, heart rate and inherited susceptibility. Freeze or replay the simulated ECG to compare traces. Orders advance a scripted case. The waveform and timing are illustrative and cannot predict a patient's response. Clinical references appear under the model.
+
+Review tracks the four most recent successful grades per item locally. Four successes within seven days defer review until the earliest of those four leaves the window, preserving any longer interval. A miss clears the streak. Existing schedules stay intact and the new counts begin with your next grade.
+
 ## Start studying
 
-[Open the trainer](https://kays3.github.io/step3-trainer-public/) and select **Practice 10 questions** or **Choose a CCS case**. For offline use, [download the ZIP](https://github.com/Kays3/step3-trainer-public/archive/refs/heads/main.zip), extract it, and open **index.html** with the assets folder beside it.
+[Open the trainer](https://kays3.github.io/step3-trainer-public/) and select **Practice 10 questions** or **Choose a CCS case**. For offline use, [download the ZIP](https://github.com/Kays3/step3-trainer-public/releases/latest/download/Step3-Offline.zip), extract it, and open **Step3-Trainer.html** in your browser.
 
 [Questions](https://kays3.github.io/step3-trainer-public/questions/) · [CCS cases](https://kays3.github.io/step3-trainer-public/ccs/) · [3D Lab](https://kays3.github.io/step3-trainer-public/visual-lab/) · [ROC & 2×2 lab](https://kays3.github.io/step3-trainer-public/roc/)
 
-Each study section has a bookmarkable GitHub Pages address. Use the section menu on phones or the sidebar on larger screens. GitHub Pages builds the section addresses with Jekyll from the shared trainer. The downloadable index remains the offline entry point.
+Each study section has a bookmarkable GitHub Pages address. Use the section menu on phones or the sidebar on larger screens. GitHub Pages builds the section addresses with Jekyll from the shared trainer. The standalone HTML file remains the offline entry point.
 
 - **Questions and Review** offer mixed or topic-specific practice, timed blocks and spaced repetition.
 - **CCS** lets you order tests, advance simulated time and review a case debrief. The acute cases record when you acted and show how the scripted patient responded.
@@ -37,3 +43,9 @@ The reef-window illustration comes from the Clinical Practice page and was made 
 ## License
 
 The MIT license covers the project's software and original instructional content. You may use, modify and redistribute it under the terms in the license file. Third-party references and trademarks belong to their respective owners. [MIT license](LICENSE)
+
+## Offline desktop downloads
+
+Extract **Step3-Offline.zip** on Windows or macOS. Open **Step3-Trainer.html** directly or use **Step3-Trainer.jar** with desktop Java 17 or newer. Both open the complete trainer in a browser without a web server. Only external references require a connection. See [launch and backup instructions](scripts/desktop/START.txt).
+
+To build the downloads, put a JDK 17+ and Python 3.9+ on PATH. Run `python3 scripts/build_desktop.py` (Windows: `py -3 scripts/build_desktop.py`). The build embeds the public assets, checks JAR extraction twice in a disposable profile, and writes the HTML, JAR, ZIP and SHA-256 checksums to dist/. Release downloads are separate from the Pages site.

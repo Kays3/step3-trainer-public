@@ -1,0 +1,20 @@
+Step 3 Trainer  |  Windows and macOS
+
+Extract the ZIP first. Choose one way to launch and keep using it.
+
+1. Without Java, double-click Step3-Trainer.html. Keep this file in the same
+   folder when updating. All exercises and artwork are embedded.
+2. With desktop Java 17 or newer, double-click Step3-Trainer.jar or run
+   java -jar Step3-Trainer.jar
+   It refreshes .step3-trainer-public/index.html under your home folder and
+   opens it in the default browser. No local server or sign-in is required.
+
+The Java file is unsigned. If your computer blocks it, use the HTML file.
+Use a normal browser window. Results are saved in your browser profile when
+local file storage is available. Different file paths, browsers and devices
+may have separate progress. Download a progress backup from the original
+trainer before switching. Restore it from the backup controls in the new
+copy. Keep your backup private. External reference links require internet.
+
+Independent educational practice only. Simulated cases and scores cannot
+guide patient care or predict examination results.
