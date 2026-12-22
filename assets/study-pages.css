@@ -16,3 +16,10 @@
   .study-picker select { min-height:44px; flex:1; min-width:0; font-size:1rem; }
 }
 .wrap select { max-width:100%; min-width:0; }
+.prep-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.8rem;margin:.8rem 0}
+.prep-grid section {border:1px solid var(--line);border-top:4px solid var(--coffee);border-radius:.6rem;padding:.8rem}
+.prep-grid section+section {border-top-color:#247067}
+.prep-grid h3 {margin:0 0 .4rem}
+.prep-grid p {margin-bottom:.5rem}
+.study-header p {line-height:1.45;margin-bottom:.45rem}
+@media(max-width:600px){.study-header img {display:none}.study-header__title .study-return{margin-bottom:.2rem}}
