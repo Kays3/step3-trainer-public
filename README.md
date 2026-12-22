@@ -4,6 +4,16 @@
 
 An independent study tool for people preparing for USMLE Step 3. Practice a clinical decision, inspect its consequences in a simulated case, and revisit missed concepts through spaced review.
 
+Created and maintained by [Kaisar Dauyey](https://kays3.github.io/) ([Kays3](https://github.com/Kays3)). [Credits, project history and acknowledgements](https://kays3.github.io/step3-trainer-public/credits/) are also available offline under **About & credits**.
+
+## How it started
+
+Step 3 Trainer grew out of personal exam preparation and a simple question. How can a learner revisit a missed decision with the clinical context still in view? The [first public edition](https://github.com/Kays3/step3-trainer-public/commit/94a4ecc) appeared on 4 December 2026. Bookmarkable sections and local progress followed on 9 December. The [1.x releases](https://github.com/Kays3/step3-trainer-public/releases) added offline study, exam-day navigation and one-click practice.
+
+## Acknowledgements
+
+Thanks to the educators and researchers behind the CDC Field Epidemiology Manual, the Cochrane Handbook, AHRQ PSNet, the AMA Code of Medical Ethics and Canadian Paediatric Society guidance. The trainer links to these resources for further study. Their inclusion does not imply endorsement. OpenAI Codex assisted with development, drafting and tests.
+
 ## Version 2.0
 
 [Clinical drills](https://kays3.github.io/step3-trainer-public/clinical-drills/) · [Exam practice](https://kays3.github.io/step3-trainer-public/exam-practice/) · [High yield](https://kays3.github.io/step3-trainer-public/high-yield/) · [Research abstracts](https://kays3.github.io/step3-trainer-public/abstracts/) · [Drug ads](https://kays3.github.io/step3-trainer-public/drug-ads/) · [My mistakes](https://kays3.github.io/step3-trainer-public/error-log/)
@@ -46,7 +56,7 @@ Progress and notes stay in your browser. Clearing browser storage can erase them
 
 ## Artwork
 
-The daytime reef illustration with a sleeping cat is a variation of the Clinical Practice artwork. The night scene uses the original *Astra* twilight seascape, created with GPT Image for the H. pylori presentation, with animated water. Both scenes are distributed under this project’s MIT license. [Original artwork and provenance](https://github.com/Kays3/Kays3.github.io/blob/master/docs/clinical-practice-art.md)
+The daytime reef illustration with a sleeping cat is a variation of the Clinical Practice artwork. The night scene uses the original *Astra* twilight seascape, created with GPT Image for the *H. pylori* presentation *Genomic elements across borders and time*, with animated water. Both scenes are distributed under this project’s MIT license. [Original artwork and provenance](https://github.com/Kays3/Kays3.github.io/blob/master/docs/clinical-practice-art.md)
 
 ## License
 

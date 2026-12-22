@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Step 3 Trainer</title>
+<meta name="author" content="Kaisar Dauyey and Step 3 Trainer contributors">
 <style>
 :root{
   color-scheme:light;
@@ -289,6 +290,15 @@ body.night{color-scheme:dark;--paper:#091529;--inset:#10243f;--card:#152d49;--sa
 .night #absRun .btn:not(.ghost),.night #adRun .btn:not(.ghost){color:#fff}
 .night #absRun a,.night #adRun a{color:#14547a!important}
 @media(max-width:600px){.study-header #astra img{aspect-ratio:2.6/1}}
+#tab-credits{line-height:1.6;overflow-wrap:anywhere}
+#tab-credits p+p,#tab-credits details{margin-top:.75rem}
+#tab-credits ul{padding-left:1.25rem}
+#tab-credits li+li{margin-top:.55rem}
+#tab-credits summary{cursor:pointer;font-weight:650}
+#tab-credits pre{font:inherit;white-space:pre-wrap;font-size:.88rem;margin-top:.6rem}
+#tab-credits .history{border-left:2px solid var(--border);padding-left:1rem}
+#tab-credits a,footer a{color:var(--coffee);text-decoration:underline;text-underline-offset:.15em}
+footer p{margin-bottom:.45rem;font-size:.87rem}
 </style>
 <link rel="stylesheet" href="assets/visual-lab.css?v=3">
 <link rel="stylesheet" href="assets/study-pages.css">
@@ -330,6 +340,7 @@ body.night{color-scheme:dark;--paper:#091529;--inset:#10243f;--card:#152d49;--sa
   <a class="tab" href="#insurance" data-t="insurance" data-path="insurance">Insurance</a>
   <a class="tab" href="#log" data-t="log" data-path="error-log">My mistakes</a>
   <a class="tab" href="#form" data-t="form" data-path="formulas">Formulas</a>
+  <a class="tab" href="#credits" data-t="credits" data-path="credits">About &amp; credits</a>
 </nav>
 <p id="storageNotice" role="status" hidden>Browser storage is unavailable. Download a progress backup before leaving.</p>
 <!-- ================= TODAY ================= -->
@@ -1194,6 +1205,67 @@ body.night{color-scheme:dark;--paper:#091529;--inset:#10243f;--card:#152d49;--sa
 </section>
 
 <!-- ================= FORMULAS ================= -->
+<section id="tab-credits" class="hidden" aria-labelledby="aboutTitle">
+  <div class="card">
+    <h2 id="aboutTitle">About Step 3 Trainer</h2>
+    <p>Created and maintained by <a href="https://kays3.github.io/">Kaisar Dauyey</a> (<a href="https://github.com/Kays3">Kays3</a>) · Public edition 2.0.1</p>
+    <p>Step 3 Trainer grew out of personal exam preparation. A missed question became a starting point for a new drill. Today, learners can reopen the original graph or study, try the decision again, or change an order in a simulated case and see what happens next.</p>
+    <p>OpenAI Codex assisted with programming, drafting practice material and testing. The questions and case scores are independent teaching exercises. They have not been validated for patient care or predicting exam results.</p>
+  </div>
+  <div class="card">
+    <h2>Project history</h2>
+    <div class="history">
+      <p><strong>4 December 2026 · First public edition</strong><br>The <a href="https://github.com/Kays3/step3-trainer-public/commit/94a4ecc">first public version</a> made the study tool available for others to use and adapt.</p>
+      <p><strong>9 December · Study sections</strong><br>Learners could <a href="https://github.com/Kays3/step3-trainer-public/pull/1">bookmark individual sections</a> and <a href="https://github.com/Kays3/step3-trainer-public/pull/2">save progress locally</a>.</p>
+      <p><strong>21 December · Offline study and faster navigation</strong><br><a href="https://github.com/Kays3/step3-trainer-public/releases/tag/v1.0.0">1.0</a> introduced the downloadable HTML and Java editions. <a href="https://github.com/Kays3/step3-trainer-public/releases/tag/v1.1.0">1.1</a> organized practice by exam day. <a href="https://github.com/Kays3/step3-trainer-public/releases/tag/v1.2.0">1.2</a> added direct starts and a way to resume unfinished questions.</p>
+      <p><strong>21 December · <a href="https://github.com/Kays3/step3-trainer-public/releases/tag/v2.0.0">Version 2.0</a></strong><br>Clinical drills, high-yield sets, simulated abstracts and drug ads joined the public trainer. Retries now reopen the relevant exhibit. The reef and <em>Astra</em> became the day and night scenes.</p>
+    </div>
+    <p class="small">Dates follow the original development commits. GitHub lists the tagged releases on 22 December in UTC.</p>
+  </div>
+  <div class="card">
+    <h2>Artwork and animation</h2>
+    <h3>Day · The Okinawan reef</h3>
+    <p>The sleeping black cat shares a desk with a microscope and a view of the reef. The framed mountains are the Kazakh Alatau. This scene adapts the <a href="https://github.com/Kays3/Kays3.github.io/blob/master/docs/clinical-practice-art.md">Clinical Practice illustration</a> created with OpenAI image generation. The trainer draws moving waves and reflections over the painting.</p>
+    <h3>Night · Astra</h3>
+    <p>The sailing ship under a crescent moon comes from the <em>H. pylori</em> presentation <em>Genomic elements across borders and time</em>. GPT Image created the twilight painting. The trainer uses the <a href="https://github.com/Kays3/step3-trainer-public/blob/main/assets/astra-sea.gif">animated sea</a> and switches to the <a href="https://github.com/Kays3/step3-trainer-public/blob/main/assets/astra-still.jpg">still painting</a> when motion is paused or reduced.</p>
+  </div>
+  <div class="card">
+    <h2>Acknowledgements</h2>
+    <p>Thank you to the clinicians, educators and researchers who make their teaching resources freely available. The references below informed specific parts of the trainer. Individual lessons link to further reading.</p>
+    <ul>
+      <li><a href="https://www.cdc.gov/field-epi-manual/php/chapters/analyze-interpret-data.html">CDC Field Epidemiology Manual</a> and the <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-15">Cochrane Handbook</a> for interpreting studies and treatment effects.</li>
+      <li><a href="https://psnet.ahrq.gov/primer/root-cause-analysis">AHRQ Patient Safety Network</a> for systems thinking and <a href="https://code-medical-ethics.ama-assn.org/ethics-opinions/informed-consent">AMA Code of Medical Ethics</a> for informed consent.</li>
+      <li><a href="https://cps.ca/en/documents/position/adrenal-suppression">Canadian Paediatric Society</a> for pediatric adrenal suppression and <a href="https://www.cdc.gov/rocky-mountain-spotted-fever/hcp/clinical-care/">CDC</a> for tick-borne disease education.</li>
+    </ul>
+    <p>For official exam information, see the <a href="https://www.usmle.org/exam-resources/step-3-materials">USMLE Step 3 materials</a>. This project is independent of USMLE, NBME and FSMB. References imply no sponsorship, review or endorsement.</p>
+    <p>Found a problem? <a href="https://github.com/Kays3/step3-trainer-public/issues/new">Report an issue</a> or <a href="https://github.com/Kays3/step3-trainer-public/blob/main/CONTRIBUTING.md">contribute a correction</a>. Include the section and a source. Keep personal progress files and patient information private.</p>
+    <p class="small">The credits and license are available offline. External links require an internet connection.</p>
+    <details><summary>MIT license · © 2026 Step 3 Trainer contributors</summary>
+      <p>The license covers the trainer’s code, original teaching material and bundled scenes. External resources and trademarks remain with their respective owners.</p>
+      <pre>MIT License
+
+Copyright (c) 2026 Step 3 Trainer contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+    </details>
+  </div>
+</section>
 <section id="tab-form" class="hidden">
   <div class="card">
     <h2>The whole sheet — everything comes from the 2×2 table and prevalence</h2>
@@ -1221,7 +1293,7 @@ body.night{color-scheme:dark;--paper:#091529;--inset:#10243f;--card:#152d49;--sa
   <div class="card" style="max-width:420px;width:100%"><p id="modalText"></p><div class="row" style="margin-top:10px"><button class="btn red" id="modalYes">Yes</button><button class="btn ghost" onclick="closeModal()">Cancel</button></div></div>
 </div>
 </div>
-<footer>Independent educational project. No affiliation with or endorsement by USMLE, NBME or FSMB. Educational use only. <a href="LICENSE">MIT license</a> · <a href="https://github.com/Kays3/step3-trainer-public/blob/main/CONTRIBUTING.md">Improve the trainer</a>.</footer>
+<footer><p>Created by <a href="https://kays3.github.io/">Kaisar Dauyey</a> · <a id="creditsLink" href="#credits">Credits, history &amp; acknowledgements</a></p>Independent educational project. No affiliation with or endorsement by USMLE, NBME or FSMB. Educational use only. © 2026 Step 3 Trainer contributors · MIT license · <a href="https://github.com/Kays3/step3-trainer-public/blob/main/CONTRIBUTING.md">Improve the trainer</a>.</footer>
 
 <script src="assets/practice-bank.js"></script>
 <script src="assets/visual-lessons.js?v=3"></script>
@@ -2237,6 +2309,13 @@ for (const link of studyLinks) {
     go(key);
   });
 }
+const creditsLink = $("creditsLink");
+creditsLink.href = studyLinks.find(link=>link.dataset.t==="credits").href;
+creditsLink.onclick = event => {
+  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  go("credits");
+};
 picker.onchange = () => go(picker.value);
 let curTab="today";
 let visualLab=null;
