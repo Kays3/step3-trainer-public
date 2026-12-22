@@ -301,7 +301,7 @@ body.night{color-scheme:dark;--paper:#091529;--inset:#10243f;--card:#152d49;--sa
 footer p{margin-bottom:.45rem;font-size:.87rem}
 </style>
 <link rel="stylesheet" href="assets/visual-lab.css?v=3">
-<link rel="stylesheet" href="assets/study-pages.css">
+<link rel="stylesheet" href="assets/study-pages.css?v=21">
 </head>
 <body>
 <header>
@@ -340,13 +340,17 @@ footer p{margin-bottom:.45rem;font-size:.87rem}
   <a class="tab" href="#insurance" data-t="insurance" data-path="insurance">Insurance</a>
   <a class="tab" href="#log" data-t="log" data-path="error-log">My mistakes</a>
   <a class="tab" href="#form" data-t="form" data-path="formulas">Formulas</a>
+  <a class="tab" href="#gallery" data-t="gallery" data-path="gallery">Photo gallery</a>
   <a class="tab" href="#credits" data-t="credits" data-path="credits">About &amp; credits</a>
 </nav>
 <p id="storageNotice" role="status" hidden>Browser storage is unavailable. Download a progress backup before leaving.</p>
 <!-- ================= TODAY ================= -->
 <section id="tab-today">
   <div class="card">
-    <h2>Start practice</h2>
+    <div class="row" style="justify-content:space-between">
+      <h2>Start practice</h2>
+      <button type="button" class="btn sm ghost" onclick="go('gallery')">Pathology &amp; island photos ↗</button>
+    </div>
     <button class="btn green" id="continueSet" hidden onclick="go(sess.section)">Resume questions</button>
 <div class="study-choices"><button onclick="go('skills')"><strong>Clinical drills</strong><span>Insulin, vectors, pediatrics, neurology, bladder and epidemiology</span></button>
 <button onclick="go('exam')"><strong>Exam practice</strong><span>Timed Day 1 and Day 2 blocks or a short systems set</span></button>
@@ -1205,10 +1209,63 @@ footer p{margin-bottom:.45rem;font-size:.87rem}
 </section>
 
 <!-- ================= FORMULAS ================= -->
+<section id="tab-gallery" class="hidden" aria-labelledby="galleryTitle">
+  <div class="card">
+    <h2 id="galleryTitle">Pathology &amp; island life</h2>
+    <p>Open a photograph for a closer look. Use the arrow keys to move between images.</p>
+    <p class="small">The micrographs are labeled teaching examples. A single image cannot establish a diagnosis.</p>
+    <h3>Pathology</h3>
+    <div class="photo-grid">
+      <figure>
+        <button type="button" aria-label="Enlarge Falciparum malaria" aria-haspopup="dialog"><img data-photo="malaria" src="assets/gallery/malaria.jpg" alt="Purple rings inside pale red blood cells on a thin smear." loading="lazy" decoding="async"></button>
+        <figcaption><strong>Falciparum malaria</strong><p>Look for a red cell containing two separate rings.</p>
+        <small><a href="https://commons.wikimedia.org/wiki/File:Rings_of_P._falciparum_in_a_thin_blood_smear.jpg">CDC</a> · Public domain (US)</small></figcaption>
+      </figure>
+      <figure>
+        <button type="button" aria-label="Enlarge Papillary thyroid carcinoma" aria-haspopup="dialog"><img data-photo="thyroid" src="assets/gallery/thyroid.jpg" alt="Pink thyroid follicles to the left of a densely cellular area." loading="lazy" decoding="async"></button>
+        <figcaption><strong>Papillary thyroid carcinoma</strong><p>Compare the rounded follicles on the left with the tissue across the pink band. This low-power H&E section shows the oncocytic variant.</p>
+        <small><a href="https://commons.wikimedia.org/wiki/File:Papillary_thyroid_carcinoma_oncocytic_variant_--_low_mag.jpg">Nephron</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · Resized</small></figcaption>
+      </figure>
+      <figure>
+        <button type="button" aria-label="Enlarge Pulmonary tuberculosis" aria-haspopup="dialog"><img data-photo="lung" src="assets/gallery/lung.jpg" alt="A pale center surrounded by a dense violet rim in a lung section." loading="lazy" decoding="async"></button>
+        <figcaption><strong>Pulmonary tuberculosis</strong><p>Follow the border between the pale center and the surrounding cells. The source identifies a necrotizing granuloma on this H&E section.</p>
+        <small><a href="https://commons.wikimedia.org/wiki/File:Pulmonary_tuberculosis%2C_intermed_mag.jpg">CoRus13</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Resized</small></figcaption>
+      </figure>
+    </div>
+    <h3>Island life</h3>
+    <div class="photo-grid">
+      <figure>
+        <button type="button" aria-label="Enlarge Green sea turtle" aria-haspopup="dialog"><img data-photo="turtle" src="assets/gallery/turtle.jpg" alt="A green sea turtle gliding above a blue reef with one front flipper raised." loading="lazy" decoding="async"></button>
+        <figcaption><strong>Green sea turtle</strong><p>Hawaiian Islands Humpback Whale National Marine Sanctuary. The turtle’s shell echoes the colors of the coral below.</p>
+        <small><a href="https://commons.wikimedia.org/wiki/File:Green_Sea_Turtle_%2837640310591%29.jpg">Claire Fackler / NOAA</a> · Public domain (US) · Resized</small></figcaption>
+      </figure>
+      <figure>
+        <button type="button" aria-label="Enlarge Nā Pali Coast" aria-haspopup="dialog"><img data-photo="coast" src="assets/gallery/coast.jpg" alt="A succession of steep green cliffs receding into mist above the sea." loading="lazy" decoding="async"></button>
+        <figcaption><strong>Nā Pali Coast</strong><p>Kauaʻi, Hawaiʻi. Each ridge fades a little more into the sea haze.</p>
+        <small><a href="https://commons.wikimedia.org/wiki/File:NaPaliCoast.jpg">Michael Oswald</a> · Public domain</small></figcaption>
+      </figure>
+      <figure>
+        <button type="button" aria-label="Enlarge Pearl wrasse" aria-haspopup="dialog"><img data-photo="wrasse" src="assets/gallery/wrasse.jpg" alt="A dark reef fish covered in small bright blue spots." loading="lazy" decoding="async"></button>
+        <figcaption><strong>Pearl wrasse</strong><p>Northwestern Hawaiian Islands. Look closely at how the rows of spots change near the tail.</p>
+        <small><a href="https://commons.wikimedia.org/wiki/File:Anampses_cuvieri.jpg">Dr. Dwayne Meadows / NOAA, NMFS, OPR</a> · Public domain (US)</small></figcaption>
+      </figure>
+    </div>
+    <p class="small">Source links lead to Wikimedia Commons. The photographs retain their individual terms. Thumbnails show a cropped view. Enlarged views show the full frame.</p>
+  </div>
+  <dialog id="photoViewer" aria-label="Photograph viewer">
+    <div class="photo-tools">
+      <button type="button" class="btn ghost" id="photoPrev" aria-label="Previous photograph">←</button>
+      <span id="photoPosition"></span>
+      <button type="button" class="btn ghost" id="photoNext" aria-label="Next photograph">→</button>
+      <form method="dialog"><button class="btn" autofocus>Close</button></form>
+    </div>
+    <figure aria-live="polite"></figure>
+  </dialog>
+</section>
 <section id="tab-credits" class="hidden" aria-labelledby="aboutTitle">
   <div class="card">
     <h2 id="aboutTitle">About Step 3 Trainer</h2>
-    <p>Created and maintained by <a href="https://kays3.github.io/">Kaisar Dauyey</a> (<a href="https://github.com/Kays3">Kays3</a>) · Public edition 2.0.1</p>
+    <p>Created and maintained by <a href="https://kays3.github.io/">Kaisar Dauyey</a> (<a href="https://github.com/Kays3">Kays3</a>) · Public edition 2.1.0</p>
     <p>Step 3 Trainer grew out of personal exam preparation. A missed question became a starting point for a new drill. Today, learners can reopen the original graph or study, try the decision again, or change an order in a simulated case and see what happens next.</p>
     <p>OpenAI Codex assisted with programming, drafting practice material and testing. The questions and case scores are independent teaching exercises. They have not been validated for patient care or predicting exam results.</p>
   </div>
@@ -1219,11 +1276,14 @@ footer p{margin-bottom:.45rem;font-size:.87rem}
       <p><strong>9 December · Study sections</strong><br>Learners could <a href="https://github.com/Kays3/step3-trainer-public/pull/1">bookmark individual sections</a> and <a href="https://github.com/Kays3/step3-trainer-public/pull/2">save progress locally</a>.</p>
       <p><strong>21 December · Offline study and faster navigation</strong><br><a href="https://github.com/Kays3/step3-trainer-public/releases/tag/v1.0.0">1.0</a> introduced the downloadable HTML and Java editions. <a href="https://github.com/Kays3/step3-trainer-public/releases/tag/v1.1.0">1.1</a> organized practice by exam day. <a href="https://github.com/Kays3/step3-trainer-public/releases/tag/v1.2.0">1.2</a> added direct starts and a way to resume unfinished questions.</p>
       <p><strong>21 December · <a href="https://github.com/Kays3/step3-trainer-public/releases/tag/v2.0.0">Version 2.0</a></strong><br>Clinical drills, high-yield sets, simulated abstracts and drug ads joined the public trainer. Retries now reopen the relevant exhibit. The reef and <em>Astra</em> became the day and night scenes.</p>
+      <p><strong>22 December · Version 2.1</strong><br>Six open photographs bring real pathology slides and Hawaiian island life to the practice menu and gallery.</p>
     </div>
     <p class="small">Dates follow the original development commits. GitHub lists the tagged releases on 22 December in UTC.</p>
   </div>
   <div class="card">
     <h2>Artwork and animation</h2>
+    <h3>Open photography</h3>
+    <p>The <button type="button" class="btn sm ghost" onclick="go('gallery')">Photo gallery</button> credits CDC, Nephron, CoRus13, Claire Fackler, Michael Oswald and Dr. Dwayne Meadows. Each photograph has its own source and reuse terms, separate from the software license.</p>
     <h3>Day · The Okinawan reef</h3>
     <p>The sleeping black cat shares a desk with a microscope and a view of the reef. The framed mountains are the Kazakh Alatau. This scene adapts the <a href="https://github.com/Kays3/Kays3.github.io/blob/master/docs/clinical-practice-art.md">Clinical Practice illustration</a> created with OpenAI image generation. The trainer draws moving waves and reflections over the painting.</p>
     <h3>Night · Astra</h3>
@@ -1241,7 +1301,7 @@ footer p{margin-bottom:.45rem;font-size:.87rem}
     <p>Found a problem? <a href="https://github.com/Kays3/step3-trainer-public/issues/new">Report an issue</a> or <a href="https://github.com/Kays3/step3-trainer-public/blob/main/CONTRIBUTING.md">contribute a correction</a>. Include the section and a source. Keep personal progress files and patient information private.</p>
     <p class="small">The credits and license are available offline. External links require an internet connection.</p>
     <details><summary>MIT license · © 2026 Step 3 Trainer contributors</summary>
-      <p>The license covers the trainer’s code, original teaching material and bundled scenes. External resources and trademarks remain with their respective owners.</p>
+      <p>The license covers the trainer’s code, original teaching material and the reef and Astra illustrations. External resources and trademarks remain with their respective owners.</p>
       <pre>MIT License
 
 Copyright (c) 2026 Step 3 Trainer contributors
@@ -1295,6 +1355,41 @@ SOFTWARE.</pre>
 </div>
 <footer><p>Created by <a href="https://kays3.github.io/">Kaisar Dauyey</a> · <a id="creditsLink" href="#credits">Credits, history &amp; acknowledgements</a></p>Independent educational project. No affiliation with or endorsement by USMLE, NBME or FSMB. Educational use only. © 2026 Step 3 Trainer contributors · MIT license · <a href="https://github.com/Kays3/step3-trainer-public/blob/main/CONTRIBUTING.md">Improve the trainer</a>.</footer>
 
+<script>
+(()=>{
+  const viewer=document.getElementById("photoViewer");
+  const photos=[...document.querySelectorAll("#tab-gallery .photo-grid figure")];
+  const display=viewer.querySelector("figure");
+  let current=0;
+  function show(index){
+    current=(index+photos.length)%photos.length;
+    const photo=photos[current];
+    const img=photo.querySelector("img").cloneNode();
+    img.loading="eager";
+    display.replaceChildren(img,photo.querySelector("figcaption").cloneNode(true));
+    document.getElementById("photoPosition").textContent=(current+1)+" / "+photos.length;
+    if(!viewer.open)viewer.showModal();
+    viewer.scrollTop=0;
+  }
+  photos.forEach((photo,i)=>photo.querySelector("button").onclick=()=>show(i));
+  document.getElementById("photoPrev").onclick=()=>show(current-1);
+  document.getElementById("photoNext").onclick=()=>show(current+1);
+  viewer.addEventListener("keydown",event=>{
+    if(event.key==="ArrowLeft"||event.key==="ArrowRight"){
+      event.preventDefault();
+      show(current+(event.key==="ArrowLeft"?-1:1));
+    }
+  });
+  const order=["malaria","turtle","thyroid","coast","lung","wrasse"];
+  document.querySelectorAll(".study-choices button").forEach((button,i)=>{
+    const original=document.querySelector('.photo-grid img[data-photo="'+order[i]+'"]');
+    if(!original)return;
+    const thumb=original.cloneNode();
+    thumb.alt="";
+    button.prepend(thumb);
+  });
+})();
+</script>
 <script src="assets/practice-bank.js"></script>
 <script src="assets/visual-lessons.js?v=3"></script>
 <script src="assets/visual-model.js?v=3"></script>
@@ -2358,6 +2453,7 @@ function go(t,modelId,questionStage,historyMode="push"){
   }
   picker.value = t;
   document.title = link.firstChild.textContent.trim() + " · Step 3 Trainer";
+  if(t!=="gallery"&&$("photoViewer").open)$("photoViewer").close();
   if(curTab==="visual"&&t!==curTab)visualLab?.close();
   curTab=t;
   document.querySelectorAll(".tab").forEach(b=>{

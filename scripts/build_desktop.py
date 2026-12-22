@@ -24,8 +24,10 @@ for asset in ('visual-lab.css','study-pages.css','practice-bank.js','visual-less
         raise ValueError('Check reference to '+asset)
 html = html.replace('assets/reef-study.webp','data:image/webp;base64,'+base64.b64encode((root/'assets/reef-study.webp').read_bytes()).decode())
 for name, mime in [('astra-sea.gif','image/gif'), ('astra-still.jpg','image/jpeg')]:
-    html = html.replace('assets/'+name,'data:'+mime+';base64,'+base64.b64encode((root/'assets'/name).read_bytes()).decode())
-if 'assets/' in html or 'step3_public_progress_v1' not in html or '/api/trainer-sync' in html:
+    html = html.replace('"assets/'+name,'"data:'+mime+';base64,'+base64.b64encode((root/'assets'/name).read_bytes()).decode())
+for name in re.findall(r'src="(assets/gallery/[a-z]+[.]jpg)"',html):
+    html = html.replace(name,'data:image/jpeg;base64,'+base64.b64encode((root/name).read_bytes()).decode())
+if re.search(r"""["'(]assets/""",html) or 'step3_public_progress_v1' not in html or '/api/trainer-sync' in html:
     raise ValueError('Expected a self-contained public trainer')
 page.write_bytes(html.encode())
 with tempfile.TemporaryDirectory() as tmp:
@@ -39,7 +41,7 @@ with tempfile.TemporaryDirectory() as tmp:
     if (work/'test profile/.step3-trainer-public/index.html').read_bytes()!=page.read_bytes():
         raise ValueError('Extracted page differs from offline build')
 with zipfile.ZipFile(bundle,'w',zipfile.ZIP_DEFLATED) as z:
-    for path in (page,app,root/'LICENSE',root/'scripts/desktop/START.txt'):
+    for path in (page,app,root/'LICENSE',root/'PHOTOS.md',root/'scripts/desktop/START.txt'):
         z.write(path,path.name)
     if z.testzip(): raise ValueError('Archive integrity check failed')
 (out/'SHA256SUMS').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.name+'\n' for p in (page,app,bundle)))

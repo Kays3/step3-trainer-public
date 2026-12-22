@@ -32,3 +32,15 @@ test('both scene assets and the reduced-motion still are available offline',()=>
    assert.ok(html.includes('assets/'+name)&&build.includes(name)&&fs.statSync(path.join(root,'assets',name)).size);
  }
 });
+test('gallery images have equivalent online and offline attribution',()=>{
+ const credits=fs.readFileSync(path.join(root,'PHOTOS.md'),'utf8');
+ const photos=[...html.matchAll(/<img data-photo="([a-z]+)" src="assets\/gallery\/([a-z]+).jpg" alt="([^"]+)"[\s\S]*?<small><a href="([^"]+)">([^<]+)<\/a>(.*?)<\/small>/g)];
+ assert.equal(photos.length,6);
+ for(const [,key,file,alt,url,author,license] of photos){
+   assert.equal(key,file);
+   assert.ok(fs.existsSync(path.join(root,'assets/gallery',file+'.jpg')));
+   assert.ok(alt.length>20 && url.startsWith('https://commons.wikimedia.org/wiki/File:'));
+   assert.ok(credits.includes(url)&&credits.includes(author));
+   assert.match(license,/Public domain|CC BY-SA/);
+ }
+});

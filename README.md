@@ -14,6 +14,10 @@ Step 3 Trainer grew out of personal exam preparation and a simple question. How 
 
 Thanks to the educators and researchers behind the CDC Field Epidemiology Manual, the Cochrane Handbook, AHRQ PSNet, the AMA Code of Medical Ethics and Canadian Paediatric Society guidance. The trainer links to these resources for further study. Their inclusion does not imply endorsement. OpenAI Codex assisted with development, drafting and tests.
 
+## Version 2.1
+
+[Pathology and island life](https://kays3.github.io/step3-trainer-public/gallery/) pairs three microscope images with three Hawaiian photographs. Select any gallery image to see its full frame, caption and source. The photographs are available offline. [Image credits and reuse terms](PHOTOS.md) apply separately from the MIT license.
+
 ## Version 2.0
 
 [Clinical drills](https://kays3.github.io/step3-trainer-public/clinical-drills/) · [Exam practice](https://kays3.github.io/step3-trainer-public/exam-practice/) · [High yield](https://kays3.github.io/step3-trainer-public/high-yield/) · [Research abstracts](https://kays3.github.io/step3-trainer-public/abstracts/) · [Drug ads](https://kays3.github.io/step3-trainer-public/drug-ads/) · [My mistakes](https://kays3.github.io/step3-trainer-public/error-log/)
