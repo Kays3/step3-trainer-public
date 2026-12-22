@@ -148,7 +148,7 @@ a{color:var(--coffee)}
 <div class="wrap">
 <label class="study-picker" for="study-section">Study section<select id="study-section"></select></label>
 <nav class="tabs" id="tabs" aria-label="Study sections">
-  <a class="tab active" href="#today" data-t="today" data-path="">Today</a>
+  <a class="tab active" href="#today" data-t="today" data-path="">Start here</a>
   <a class="tab" href="#rev" data-t="rev" data-path="review">Review <span class="badge" id="dueBadge">0</span></a>
   <a class="tab" href="#qs" data-t="qs" data-path="questions">Questions</a>
   <a class="tab" href="#ccs" data-t="ccs" data-path="ccs">CCS</a>
@@ -164,23 +164,30 @@ a{color:var(--coffee)}
 <!-- ================= TODAY ================= -->
 <section id="tab-today">
   <div class="card">
-    <h2>Choose your study session</h2>
+    <h2>Start practice</h2>
+    <button class="btn green" id="continueSet" hidden onclick="go(sess.section)">Resume questions</button>
     <div class="prep-grid">
       <section><h3>Day 1 · Foundations</h3>
-        <p class="small">Biostatistics, evidence, ethics and patient safety</p>
-        <button class="btn" onclick="chooseDay('day1')">Day 1 questions</button>
-        <button class="btn ghost" onclick="go('lab')">ROC &amp; 2×2</button>
+        <p>Biostatistics, ethics and safety</p>
+        <button class="btn" onclick="quickSet('day1')">Start 10 Day 1 questions</button>
+        <button class="btn ghost" onclick="go('lab')">ROC &amp; 2×2 lab</button>
       </section>
-      <section><h3>Day 2 · Clinical management</h3>
-        <p class="small">Next steps, emergencies and case simulations</p>
-        <button class="btn" onclick="chooseDay('day2')">Day 2 questions</button>
-        <button class="btn ghost" onclick="go('ccs')">Choose a CCS case</button>
+      <section><h3>Day 2 · Management</h3>
+        <p>Clinical decisions and emergencies</p>
+        <button class="btn" onclick="quickSet('day2')">Start 10 Day 2 questions</button>
+        <button class="btn ghost" onclick="go('visual')">3D lab &amp; ECG</button>
+      </section>
+      <section><h3>CCS · Cases</h3>
+        <p>Enter orders and advance time</p>
+        <button class="btn" id="quickCCS" onclick="go('ccs');if($('ccsPlay').classList.contains('hidden'))randomCase(true)">Start a blind case</button>
+        <button class="btn ghost" onclick="go('ccs')">Browse cases</button>
       </section>
     </div>
     <div class="row">
-      <button class="btn" onclick="go('qs');begin('practice',pick(Q,10),'Mixed practice')">Practice 10 questions</button>
-      <button class="btn ghost" onclick="go('rev')">Review due items</button>
-      <button class="btn ghost" onclick="go('log')">Revisit mistakes</button>
+      <button class="btn ghost" onclick="quickSet('mixed')">10 mixed questions</button>
+      <button class="btn ghost" onclick="go('qs')">Timed &amp; custom sets</button>
+      <button class="btn ghost" id="quickReview" onclick="go('rev');if(!RV &amp;&amp; totalDue()){$('rvTopic').value='all';startReview('all')}">Review</button>
+      <button class="btn ghost" onclick="go('log')">Mistakes</button>
     </div>
     <p class="small">Progress stays in this browser when storage is available. Back up before switching devices. Use fictional details only.</p>
   </div>
@@ -1526,6 +1533,11 @@ $("todayPractice").onclick=()=>{
   if(questions.length){go("qs");begin("practice",questions,"Today’s questions");}
 };
 function renderToday(){
+  const active=sess && !sess.done;
+  $("continueSet").hidden=!active;
+  if(active)$("continueSet").textContent="Resume "+sess.label+" · Q"+(sess.cur+1);
+  $("quickCCS").textContent=$("ccsPlay").classList.contains("hidden")?"Start a blind case":"Return to case";
+  $("quickReview").textContent=RV?"Resume review":totalDue()?"Review "+totalDue()+" due":"Review cards";
   const count=todaysQuestions().length;
   $("todayPractice").hidden=!count;
   $("todayPractice").textContent="Practice today’s "+count+(count===1?" question":" questions");
@@ -1664,7 +1676,7 @@ function quickStart(k){
 }
 function begin(mode,list,label,section="qs"){
   if(!list.length){$("qBankInfo").textContent="No questions in that set yet.";return;}
-  if(sess&&!sess.done&&sess.section!==section){
+  if(sess&&!sess.done){
     if(!confirm("Starting this set ends your current "+sess.label+" set. Start the new set?")){
       go(sess.section);
       return;
@@ -2389,17 +2401,20 @@ renderDecisionCase();
 // ===================== INIT =====================
 mergeContent([practiceBank]);
 fillErrSelects();renderCaseButtons();renderToday();updateBadge();
-function chooseDay(day, push=true){
-  if(push && location.hash!=="#"+day)history.pushState(null,"","#"+day);
-  go("qs",undefined,undefined,false);
-  if(sess?.section==="qs")return;
-  $("qTopic").value=day;
-  $("qBlockPool").value=day;
-  $("qWhich").value="unseen";
+function quickSet(day, push=true){
+  const label={day1:"Day 1",day2:"Day 2",mixed:"Mixed"}[day]+" practice";
+  go("qs",undefined,undefined,push);
+  if(sess && !sess.done && sess.label===label)return;
+  if(day!=="mixed"){
+    $("qTopic").value=day;
+    $("qBlockPool").value=day;
+    $("qWhich").value="unseen";
+  }
+  begin("practice",pick(pool(day),10),label);
 }
 function openStudyLocation() {
   const [fragment, model] = location.hash.slice(1).split("/");
-  if (fragment==="day1" || fragment==="day2") return chooseDay(fragment,false);
+  if (fragment==="day1" || fragment==="day2") return quickSet(fragment,false);
   if (fragment === "clinical-practice") { startClinicalPractice(false); return; }
   const alias = fragment === "insurance-guide" ? "insurance" : fragment;
   const byHash = studyLinks.find(link => link.dataset.t === alias);

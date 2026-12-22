@@ -12,7 +12,7 @@ Review tracks the four most recent successful grades per item locally. Four succ
 
 ## Start studying
 
-[Open the trainer](https://kays3.github.io/step3-trainer-public/) and select **Practice 10 questions** or **Choose a CCS case**. For offline use, [download the ZIP](https://github.com/Kays3/step3-trainer-public/releases/latest/download/Step3-Offline.zip), extract it, and open **Step3-Trainer.html** in your browser.
+[Open the trainer](https://kays3.github.io/step3-trainer-public/) and start [10 Day 1 questions](https://kays3.github.io/step3-trainer-public/#day1), [10 Day 2 questions](https://kays3.github.io/step3-trainer-public/#day2) or a blind CCS case. Choose **Timed & custom sets** for additional settings. For offline use, [download the ZIP](https://github.com/Kays3/step3-trainer-public/releases/latest/download/Step3-Offline.zip), extract it, and open **Step3-Trainer.html** in your browser.
 
 [Questions](https://kays3.github.io/step3-trainer-public/questions/) · [CCS cases](https://kays3.github.io/step3-trainer-public/ccs/) · [3D Lab](https://kays3.github.io/step3-trainer-public/visual-lab/) · [ROC & 2×2 lab](https://kays3.github.io/step3-trainer-public/roc/)
 
